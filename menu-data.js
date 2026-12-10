@@ -9,7 +9,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "90g",
     "tag": "看板",
-    "image": "kalbi.webp"
+    "image": "kalbi.webp",
+    "zhHans": "美国牛五花",
+    "zhHant": "美國牛五花"
   },
   {
     "id": "A002",
@@ -19,7 +21,9 @@ window.MENU_DATA = [
     "price": 799,
     "detail": "肉90g＋ねぎ塩だれ",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "葱盐美国牛五花",
+    "zhHant": "蔥鹽美國牛五花"
   },
   {
     "id": "A003",
@@ -29,7 +33,9 @@ window.MENU_DATA = [
     "price": 899,
     "detail": "120g",
     "tag": "看板",
-    "image": ""
+    "image": "",
+    "zhHans": "坛腌整条牛五花",
+    "zhHant": "壺漬整條牛五花"
   },
   {
     "id": "A004",
@@ -39,7 +45,9 @@ window.MENU_DATA = [
     "price": 799,
     "detail": "肉80g＋卵1個",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "炙烤牛五花寿喜烧",
+    "zhHant": "炙烤牛五花壽喜燒"
   },
   {
     "id": "A005",
@@ -49,7 +57,9 @@ window.MENU_DATA = [
     "price": 1999,
     "detail": "80g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "A4及以上和牛五花",
+    "zhHant": "A4以上和牛五花"
   },
   {
     "id": "A006",
@@ -59,7 +69,9 @@ window.MENU_DATA = [
     "price": 2199,
     "detail": "70g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "A4及以上和牛瘦肉",
+    "zhHant": "A4以上和牛赤身"
   },
   {
     "id": "A007",
@@ -69,7 +81,9 @@ window.MENU_DATA = [
     "price": 1599,
     "detail": "80g",
     "tag": "",
-    "image": "tongue.webp"
+    "image": "tongue.webp",
+    "zhHans": "盐烤牛舌",
+    "zhHant": "鹽烤牛舌"
   },
   {
     "id": "A008",
@@ -79,7 +93,9 @@ window.MENU_DATA = [
     "price": 1699,
     "detail": "肉80g＋ねぎ盛り",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "葱花牛舌",
+    "zhHant": "蔥花牛舌"
   },
   {
     "id": "A009",
@@ -89,7 +105,9 @@ window.MENU_DATA = [
     "price": 1999,
     "detail": "100g",
     "tag": "数量限定",
-    "image": ""
+    "image": "",
+    "zhHans": "厚切牛舌",
+    "zhHant": "厚切牛舌"
   },
   {
     "id": "A010",
@@ -99,7 +117,9 @@ window.MENU_DATA = [
     "price": 1899,
     "detail": "90g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "牛横膈膜（裙边部位）",
+    "zhHant": "牛橫膈膜（裙邊部位）"
   },
   {
     "id": "A011",
@@ -109,7 +129,9 @@ window.MENU_DATA = [
     "price": 1299,
     "detail": "90g",
     "tag": "",
-    "image": "sagari.webp"
+    "image": "sagari.webp",
+    "zhHans": "牛横膈膜（悬挂部位）",
+    "zhHant": "牛橫膈膜（懸掛部位）"
   },
   {
     "id": "A012",
@@ -119,7 +141,9 @@ window.MENU_DATA = [
     "price": 1699,
     "detail": "120g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "坛腌牛横膈膜（悬挂部位）",
+    "zhHant": "壺漬牛橫膈膜（懸掛部位）"
   },
   {
     "id": "A013",
@@ -129,7 +153,9 @@ window.MENU_DATA = [
     "price": 999,
     "detail": "80g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "牛肚（第一胃）",
+    "zhHant": "牛肚（第一胃）"
   },
   {
     "id": "A014",
@@ -139,7 +165,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "80g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "牛大肠",
+    "zhHant": "牛大腸"
   },
   {
     "id": "A015",
@@ -149,7 +177,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "80g",
     "tag": "",
-    "image": "hormone.webp"
+    "image": "hormone.webp",
+    "zhHans": "弹嫩牛小肠",
+    "zhHant": "彈嫩牛小腸"
   },
   {
     "id": "A016",
@@ -159,7 +189,9 @@ window.MENU_DATA = [
     "price": 599,
     "detail": "80g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "牛肝",
+    "zhHant": "牛肝"
   },
   {
     "id": "A017",
@@ -169,7 +201,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "80g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "牛心",
+    "zhHant": "牛心"
   },
   {
     "id": "A018",
@@ -179,7 +213,9 @@ window.MENU_DATA = [
     "price": 899,
     "detail": "100g",
     "tag": "新潟県産",
-    "image": ""
+    "image": "",
+    "zhHans": "越乃黄金猪梅花肉",
+    "zhHant": "越乃黃金豬梅花肉"
   },
   {
     "id": "A019",
@@ -189,7 +225,9 @@ window.MENU_DATA = [
     "price": 599,
     "detail": "100g",
     "tag": "",
-    "image": "pork.webp"
+    "image": "pork.webp",
+    "zhHans": "猪五花",
+    "zhHant": "豬五花"
   },
   {
     "id": "A020",
@@ -199,7 +237,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "90g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "猪颈肉",
+    "zhHant": "豬頸肉"
   },
   {
     "id": "A021",
@@ -209,7 +249,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "100g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "蒜香黄油烤猪里脊",
+    "zhHant": "蒜香奶油烤豬菲力"
   },
   {
     "id": "A022",
@@ -219,7 +261,9 @@ window.MENU_DATA = [
     "price": 599,
     "detail": "90g・1本",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "黄金猪肉香肠",
+    "zhHant": "黃金豬肉香腸"
   },
   {
     "id": "A023",
@@ -229,7 +273,9 @@ window.MENU_DATA = [
     "price": 599,
     "detail": "120g",
     "tag": "",
-    "image": "chicken.webp"
+    "image": "chicken.webp",
+    "zhHans": "盐烤日本产鸡腿肉",
+    "zhHant": "鹽烤日本產雞腿肉"
   },
   {
     "id": "A024",
@@ -239,7 +285,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "120g",
     "tag": "499円",
-    "image": ""
+    "image": "",
+    "zhHans": "梅子紫苏烤日本产鸡胸肉",
+    "zhHant": "梅子紫蘇烤日本產雞胸肉"
   },
   {
     "id": "A025",
@@ -249,7 +297,9 @@ window.MENU_DATA = [
     "price": 649,
     "detail": "120g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "香辣味噌鸡肉",
+    "zhHant": "香辣味噌雞肉"
   },
   {
     "id": "A026",
@@ -259,7 +309,9 @@ window.MENU_DATA = [
     "price": 2199,
     "detail": "450g・2〜3人向け",
     "tag": "2〜3人向け",
-    "image": "platter.webp"
+    "image": "platter.webp",
+    "zhHans": "牛猪鸡超值拼盘",
+    "zhHant": "牛豬雞超值拼盤"
   },
   {
     "id": "A027",
@@ -269,7 +321,9 @@ window.MENU_DATA = [
     "price": 3999,
     "detail": "300g・2人向け",
     "tag": "2人向け",
-    "image": ""
+    "image": "",
+    "zhHans": "含和牛的三种牛肉拼盘",
+    "zhHant": "含和牛的三種牛肉拼盤"
   },
   {
     "id": "A028",
@@ -279,7 +333,9 @@ window.MENU_DATA = [
     "price": 1599,
     "detail": "240g・2人向け",
     "tag": "2人向け",
-    "image": ""
+    "image": "",
+    "zhHans": "三种内脏拼盘",
+    "zhHant": "三種內臟拼盤"
   },
   {
     "id": "A041",
@@ -289,7 +345,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "1皿",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "锡纸烤蒜",
+    "zhHant": "鋁箔烤蒜"
   },
   {
     "id": "A042",
@@ -299,7 +357,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "1皿",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "黄油玉米",
+    "zhHant": "奶油玉米"
   },
   {
     "id": "A043",
@@ -309,7 +369,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "玉ねぎ・キャベツ・ピーマン・きのこ",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "烤蔬菜拼盘",
+    "zhHant": "烤蔬菜拼盤"
   },
   {
     "id": "A044",
@@ -319,7 +381,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "1皿",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "黄油杏鲍菇",
+    "zhHant": "奶油杏鮑菇"
   },
   {
     "id": "A045",
@@ -329,7 +393,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "1皿",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "黄油土豆",
+    "zhHant": "奶油馬鈴薯"
   },
   {
     "id": "A085",
@@ -339,7 +405,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "2尾",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "烤虾",
+    "zhHant": "烤蝦"
   },
   {
     "id": "A086",
@@ -349,7 +417,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "100g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "烤鱿鱼",
+    "zhHant": "烤魷魚"
   },
   {
     "id": "A087",
@@ -359,7 +429,9 @@ window.MENU_DATA = [
     "price": 899,
     "detail": "2個",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "黄油烤扇贝",
+    "zhHant": "奶油烤干貝"
   },
   {
     "id": "A029",
@@ -369,7 +441,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "小鉢",
     "tag": "",
-    "image": "kimchi.webp"
+    "image": "kimchi.webp",
+    "zhHans": "白菜泡菜",
+    "zhHant": "白菜泡菜"
   },
   {
     "id": "A030",
@@ -379,7 +453,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "小鉢",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "萝卜泡菜",
+    "zhHant": "蘿蔔泡菜"
   },
   {
     "id": "A031",
@@ -389,7 +465,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "小鉢",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "黄瓜泡菜",
+    "zhHant": "小黃瓜泡菜"
   },
   {
     "id": "A032",
@@ -399,7 +477,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "白菜・大根・きゅうり",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "三种泡菜拼盘",
+    "zhHant": "三種泡菜拼盤"
   },
   {
     "id": "A033",
@@ -409,7 +489,9 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "小鉢",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "韩式凉拌豆芽",
+    "zhHant": "韓式涼拌豆芽"
   },
   {
     "id": "A034",
@@ -419,7 +501,9 @@ window.MENU_DATA = [
     "price": 599,
     "detail": "もやし・ほうれん草・にんじん",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "韩式三种凉拌蔬菜拼盘",
+    "zhHant": "韓式三種涼拌蔬菜拼盤"
   },
   {
     "id": "A035",
@@ -429,7 +513,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "シェア皿",
     "tag": "",
-    "image": "salad.webp"
+    "image": "salad.webp",
+    "zhHans": "韩式沙拉",
+    "zhHant": "韓式沙拉"
   },
   {
     "id": "A036",
@@ -439,7 +525,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "小皿",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "盐味酱拌卷心菜",
+    "zhHant": "鹽味醬拌高麗菜"
   },
   {
     "id": "A037",
@@ -449,7 +537,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "包み野菜1皿",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "包肉生菜",
+    "zhHant": "包肉生菜"
   },
   {
     "id": "A038",
@@ -459,7 +549,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "小皿",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "毛豆",
+    "zhHant": "毛豆"
   },
   {
     "id": "A039",
@@ -469,7 +561,9 @@ window.MENU_DATA = [
     "price": 199,
     "detail": "1皿",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "韩式海苔",
+    "zhHant": "韓式海苔"
   },
   {
     "id": "A040",
@@ -479,7 +573,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "小皿",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "韩式凉拌豆腐",
+    "zhHant": "韓式涼拌豆腐"
   },
   {
     "id": "A088",
@@ -489,7 +585,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "1皿",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "炸薯条",
+    "zhHant": "炸薯條"
   },
   {
     "id": "A089",
@@ -499,7 +597,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "1皿",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "韩式韭菜煎饼",
+    "zhHant": "韓式韭菜煎餅"
   },
   {
     "id": "A046",
@@ -509,7 +609,9 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "中200g／大300gは399円",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "米饭",
+    "zhHant": "白飯"
   },
   {
     "id": "A047",
@@ -519,7 +621,9 @@ window.MENU_DATA = [
     "price": 899,
     "detail": "1人前",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "韩式拌饭",
+    "zhHant": "韓式拌飯"
   },
   {
     "id": "A048",
@@ -529,7 +633,9 @@ window.MENU_DATA = [
     "price": 999,
     "detail": "肉80g＋ご飯200g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "甜辣牛五花盖饭",
+    "zhHant": "甜辣牛五花丼飯"
   },
   {
     "id": "A049",
@@ -539,7 +645,9 @@ window.MENU_DATA = [
     "price": 999,
     "detail": "1人前",
     "tag": "",
-    "image": "reimen.webp"
+    "image": "reimen.webp",
+    "zhHans": "冷面",
+    "zhHant": "冷麵"
   },
   {
     "id": "A050",
@@ -549,7 +657,9 @@ window.MENU_DATA = [
     "price": 999,
     "detail": "肉60g＋ご飯150g",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "香辣牛五花汤饭",
+    "zhHant": "香辣牛五花湯飯"
   },
   {
     "id": "A051",
@@ -559,7 +669,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "1人前",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "嫩滑蛋花汤",
+    "zhHant": "滑嫩蛋花湯"
   },
   {
     "id": "A052",
@@ -569,7 +681,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "1人前",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "裙带菜汤",
+    "zhHant": "海帶芽湯"
   },
   {
     "id": "A053",
@@ -579,7 +693,9 @@ window.MENU_DATA = [
     "price": 799,
     "detail": "肉60g＋スープ",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "香辣牛五花汤",
+    "zhHant": "香辣牛五花湯"
   },
   {
     "id": "A090",
@@ -589,7 +705,9 @@ window.MENU_DATA = [
     "price": 1099,
     "detail": "1人前",
     "tag": "",
-    "image": "bibimbap.webp"
+    "image": "bibimbap.webp",
+    "zhHans": "石锅拌饭",
+    "zhHant": "石鍋拌飯"
   },
   {
     "id": "A091",
@@ -599,7 +717,9 @@ window.MENU_DATA = [
     "price": 599,
     "detail": "1人前",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "蒜香黄油饭",
+    "zhHant": "蒜香奶油飯"
   },
   {
     "id": "A092",
@@ -609,7 +729,9 @@ window.MENU_DATA = [
     "price": 1099,
     "detail": "肉60g＋麺",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "香辣牛五花汤面",
+    "zhHant": "香辣牛五花湯麵"
   },
   {
     "id": "A093",
@@ -619,7 +741,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "小丼・辛味なし",
     "tag": "辛味なし",
-    "image": ""
+    "image": "",
+    "zhHans": "儿童鸡蛋汤饭",
+    "zhHant": "兒童雞蛋湯飯"
   },
   {
     "id": "A054",
@@ -629,7 +753,9 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "1人前",
     "tag": "",
-    "image": "icecream.webp"
+    "image": "icecream.webp",
+    "zhHans": "香草冰淇淋",
+    "zhHant": "香草冰淇淋"
   },
   {
     "id": "A055",
@@ -639,7 +765,9 @@ window.MENU_DATA = [
     "price": 349,
     "detail": "1人前",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "黑芝麻冰淇淋",
+    "zhHant": "黑芝麻冰淇淋"
   },
   {
     "id": "A056",
@@ -649,7 +777,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "1人前",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "黑糖蜜黄豆粉冰淇淋",
+    "zhHant": "黑糖蜜黃豆粉冰淇淋"
   },
   {
     "id": "A057",
@@ -659,7 +789,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "1人前",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "迷你巧克力圣代",
+    "zhHant": "迷你巧克力聖代"
   },
   {
     "id": "A094",
@@ -669,7 +801,9 @@ window.MENU_DATA = [
     "price": 399,
     "detail": "1人前",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "杏仁豆腐",
+    "zhHant": "杏仁豆腐"
   },
   {
     "id": "A058",
@@ -679,7 +813,9 @@ window.MENU_DATA = [
     "price": 649,
     "detail": "中ジョッキ649円／大ジョッキ999円",
     "tag": "",
-    "image": "beer.webp"
+    "image": "beer.webp",
+    "zhHans": "生啤酒",
+    "zhHant": "生啤酒"
   },
   {
     "id": "A059",
@@ -689,7 +825,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "中瓶1本",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "瓶装啤酒",
+    "zhHant": "瓶裝啤酒"
   },
   {
     "id": "A060",
@@ -699,7 +837,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "小瓶または缶1本",
     "tag": "ノンアルコール",
-    "image": ""
+    "image": "",
+    "zhHans": "无酒精啤酒",
+    "zhHant": "無酒精啤酒"
   },
   {
     "id": "A061",
@@ -709,7 +849,9 @@ window.MENU_DATA = [
     "price": 549,
     "detail": "通常グラス549円／メガ899円",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "角瓶威士忌苏打",
+    "zhHant": "角瓶威士忌蘇打"
   },
   {
     "id": "A062",
@@ -719,7 +861,9 @@ window.MENU_DATA = [
     "price": 599,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "姜汁威士忌调酒",
+    "zhHant": "薑汁威士忌調酒"
   },
   {
     "id": "A063",
@@ -729,7 +873,9 @@ window.MENU_DATA = [
     "price": 599,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "可乐威士忌调酒",
+    "zhHant": "可樂威士忌調酒"
   },
   {
     "id": "A064",
@@ -739,7 +885,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "通常グラス499円／メガ799円",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "柠檬沙瓦",
+    "zhHant": "檸檬沙瓦"
   },
   {
     "id": "A065",
@@ -749,7 +897,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "西柚沙瓦",
+    "zhHant": "葡萄柚沙瓦"
   },
   {
     "id": "A066",
@@ -759,7 +909,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "梅子沙瓦",
+    "zhHant": "梅子沙瓦"
   },
   {
     "id": "A067",
@@ -769,7 +921,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "巨峰葡萄沙瓦",
+    "zhHant": "巨峰葡萄沙瓦"
   },
   {
     "id": "A068",
@@ -779,7 +933,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "乌龙茶烧酒",
+    "zhHant": "烏龍茶燒酎"
   },
   {
     "id": "A069",
@@ -789,7 +945,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "绿茶烧酒",
+    "zhHant": "綠茶燒酎"
   },
   {
     "id": "A096",
@@ -799,7 +957,9 @@ window.MENU_DATA = [
     "price": 549,
     "detail": "1杯",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "黑加仑利口酒苏打",
+    "zhHant": "黑醋栗利口酒蘇打"
   },
   {
     "id": "A097",
@@ -809,7 +969,9 @@ window.MENU_DATA = [
     "price": 549,
     "detail": "1杯",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "黑加仑利口酒橙汁",
+    "zhHant": "黑醋栗利口酒柳橙汁"
   },
   {
     "id": "A070",
@@ -819,7 +981,9 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "1合・冷／燗",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "日本清酒",
+    "zhHant": "日本清酒"
   },
   {
     "id": "A072",
@@ -829,7 +993,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "ロック・水割り・お湯割り",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "大麦烧酒",
+    "zhHant": "麥燒酎"
   },
   {
     "id": "A073",
@@ -839,7 +1005,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "ロック・水割り・お湯割り",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "红薯烧酒",
+    "zhHant": "芋燒酎"
   },
   {
     "id": "A074",
@@ -849,7 +1017,9 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "ロック・ソーダ割り",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "梅酒",
+    "zhHant": "梅酒"
   },
   {
     "id": "A075",
@@ -859,7 +1029,9 @@ window.MENU_DATA = [
     "price": 549,
     "detail": "120ml",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "红葡萄酒（杯）",
+    "zhHant": "紅葡萄酒（杯）"
   },
   {
     "id": "A076",
@@ -869,7 +1041,9 @@ window.MENU_DATA = [
     "price": 549,
     "detail": "120ml",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "白葡萄酒（杯）",
+    "zhHant": "白葡萄酒（杯）"
   },
   {
     "id": "A084",
@@ -879,7 +1053,9 @@ window.MENU_DATA = [
     "price": 899,
     "detail": "1合",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "新潟当地清酒",
+    "zhHant": "新潟在地清酒"
   },
   {
     "id": "A095",
@@ -889,7 +1065,9 @@ window.MENU_DATA = [
     "price": 599,
     "detail": "150ml",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "生玛格丽米酒",
+    "zhHant": "生馬格利米酒"
   },
   {
     "id": "A077",
@@ -899,7 +1077,9 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "可乐",
+    "zhHant": "可樂"
   },
   {
     "id": "A078",
@@ -909,7 +1089,9 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "姜汁汽水",
+    "zhHant": "薑汁汽水"
   },
   {
     "id": "A079",
@@ -919,7 +1101,9 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "橙汁",
+    "zhHant": "柳橙汁"
   },
   {
     "id": "A080",
@@ -929,7 +1113,9 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "乌龙茶",
+    "zhHant": "烏龍茶"
   },
   {
     "id": "A081",
@@ -939,7 +1125,9 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "绿茶",
+    "zhHant": "綠茶"
   },
   {
     "id": "A082",
@@ -949,7 +1137,9 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "可尔必思",
+    "zhHant": "可爾必思"
   },
   {
     "id": "A083",
@@ -959,7 +1149,9 @@ window.MENU_DATA = [
     "price": 349,
     "detail": "通常グラス",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "苹果汁",
+    "zhHant": "蘋果汁"
   },
   {
     "id": "A098",
@@ -969,7 +1161,9 @@ window.MENU_DATA = [
     "price": 349,
     "detail": "1杯",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "柚子蜜苏打",
+    "zhHant": "柚子蜜蘇打"
   },
   {
     "id": "A099",
@@ -979,7 +1173,9 @@ window.MENU_DATA = [
     "price": 349,
     "detail": "1杯",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "热柚子茶",
+    "zhHant": "熱柚子茶"
   },
   {
     "id": "A100",
@@ -989,7 +1185,9 @@ window.MENU_DATA = [
     "price": 349,
     "detail": "1杯・温／冷",
     "tag": "",
-    "image": ""
+    "image": "",
+    "zhHans": "咖啡",
+    "zhHant": "咖啡"
   }
 ];
 
@@ -997,21 +1195,29 @@ window.MENU_TOPPINGS = [
   {
     "name": "追加ねぎ塩",
     "en": "Extra scallion & salt topping",
-    "price": 199
+    "price": 199,
+    "zhHans": "加葱盐",
+    "zhHant": "加蔥鹽"
   },
   {
     "name": "卵黄",
     "en": "Egg yolk",
-    "price": 99
+    "price": 99,
+    "zhHans": "蛋黄",
+    "zhHant": "蛋黃"
   },
   {
     "name": "おろしポン酢",
     "en": "Grated daikon with ponzu",
-    "price": 99
+    "price": 99,
+    "zhHans": "萝卜泥柑橘醋",
+    "zhHant": "蘿蔔泥柑橘醋"
   },
   {
     "name": "チーズ",
     "en": "Cheese",
-    "price": 199
+    "price": 199,
+    "zhHans": "芝士",
+    "zhHant": "起司"
   }
 ];
