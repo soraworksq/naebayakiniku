@@ -679,7 +679,7 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "中瓶1本",
     "tag": "",
-    "image": "",
+    "image": "a059.webp",
     "zhHans": "瓶装啤酒",
     "zhHant": "瓶裝啤酒"
   },
@@ -691,7 +691,7 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "小瓶または缶1本",
     "tag": "ノンアルコール",
-    "image": "",
+    "image": "a060.webp",
     "zhHans": "无酒精啤酒",
     "zhHant": "無酒精啤酒"
   },
@@ -703,7 +703,7 @@ window.MENU_DATA = [
     "price": 549,
     "detail": "通常グラス549円／メガ899円",
     "tag": "",
-    "image": "",
+    "image": "a061.webp",
     "zhHans": "角瓶威士忌苏打",
     "zhHant": "角瓶威士忌蘇打"
   },
@@ -715,7 +715,7 @@ window.MENU_DATA = [
     "price": 599,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a062.webp",
     "zhHans": "姜汁威士忌调酒",
     "zhHant": "薑汁威士忌調酒"
   },
@@ -727,7 +727,7 @@ window.MENU_DATA = [
     "price": 599,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a063.webp",
     "zhHans": "可乐威士忌调酒",
     "zhHant": "可樂威士忌調酒"
   },
@@ -739,7 +739,7 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "通常グラス499円／メガ799円",
     "tag": "",
-    "image": "",
+    "image": "a064.webp",
     "zhHans": "柠檬沙瓦",
     "zhHant": "檸檬沙瓦"
   },
@@ -751,7 +751,7 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a065.webp",
     "zhHans": "西柚沙瓦",
     "zhHant": "葡萄柚沙瓦"
   },
@@ -763,7 +763,7 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a066.webp",
     "zhHans": "梅子沙瓦",
     "zhHant": "梅子沙瓦"
   },
@@ -775,7 +775,7 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a067.webp",
     "zhHans": "巨峰葡萄沙瓦",
     "zhHant": "巨峰葡萄沙瓦"
   },
@@ -787,7 +787,7 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a068.webp",
     "zhHans": "乌龙茶烧酒",
     "zhHant": "烏龍茶燒酎"
   },
@@ -799,7 +799,7 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a069.webp",
     "zhHans": "绿茶烧酒",
     "zhHant": "綠茶燒酎"
   },
@@ -811,7 +811,7 @@ window.MENU_DATA = [
     "price": 549,
     "detail": "1杯",
     "tag": "",
-    "image": "",
+    "image": "a096.webp",
     "zhHans": "黑加仑利口酒苏打",
     "zhHant": "黑醋栗利口酒蘇打"
   },
@@ -823,7 +823,7 @@ window.MENU_DATA = [
     "price": 549,
     "detail": "1杯",
     "tag": "",
-    "image": "",
+    "image": "a097.webp",
     "zhHans": "黑加仑利口酒橙汁",
     "zhHant": "黑醋栗利口酒柳橙汁"
   },
@@ -835,7 +835,7 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "1合・冷／燗",
     "tag": "",
-    "image": "",
+    "image": "a070.webp",
     "zhHans": "日本清酒",
     "zhHant": "日本清酒"
   },
@@ -847,7 +847,7 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "ロック・水割り・お湯割り",
     "tag": "",
-    "image": "",
+    "image": "a072.webp",
     "zhHans": "大麦烧酒",
     "zhHant": "麥燒酎"
   },
@@ -859,7 +859,7 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "ロック・水割り・お湯割り",
     "tag": "",
-    "image": "",
+    "image": "a073.webp",
     "zhHans": "红薯烧酒",
     "zhHant": "芋燒酎"
   },
@@ -871,7 +871,7 @@ window.MENU_DATA = [
     "price": 499,
     "detail": "ロック・ソーダ割り",
     "tag": "",
-    "image": "",
+    "image": "a074.webp",
     "zhHans": "梅酒",
     "zhHant": "梅酒"
   },
@@ -883,7 +883,7 @@ window.MENU_DATA = [
     "price": 549,
     "detail": "120ml",
     "tag": "",
-    "image": "",
+    "image": "a075.webp",
     "zhHans": "红葡萄酒（杯）",
     "zhHant": "紅葡萄酒（杯）"
   },
@@ -895,7 +895,7 @@ window.MENU_DATA = [
     "price": 549,
     "detail": "120ml",
     "tag": "",
-    "image": "",
+    "image": "a076.webp",
     "zhHans": "白葡萄酒（杯）",
     "zhHant": "白葡萄酒（杯）"
   },
@@ -907,7 +907,7 @@ window.MENU_DATA = [
     "price": 899,
     "detail": "1合",
     "tag": "",
-    "image": "",
+    "image": "a084.webp",
     "zhHans": "新潟当地清酒",
     "zhHant": "新潟在地清酒"
   },
@@ -919,7 +919,7 @@ window.MENU_DATA = [
     "price": 599,
     "detail": "150ml",
     "tag": "",
-    "image": "",
+    "image": "a095.webp",
     "zhHans": "生玛格丽米酒",
     "zhHant": "生馬格利米酒"
   },
@@ -931,7 +931,7 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a077.webp",
     "zhHans": "可乐",
     "zhHant": "可樂"
   },
@@ -943,7 +943,7 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a078.webp",
     "zhHans": "姜汁汽水",
     "zhHant": "薑汁汽水"
   },
@@ -955,7 +955,7 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a079.webp",
     "zhHans": "橙汁",
     "zhHant": "柳橙汁"
   },
@@ -967,7 +967,7 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a080.webp",
     "zhHans": "乌龙茶",
     "zhHant": "烏龍茶"
   },
@@ -979,7 +979,7 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a081.webp",
     "zhHans": "绿茶",
     "zhHant": "綠茶"
   },
@@ -991,7 +991,7 @@ window.MENU_DATA = [
     "price": 299,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a082.webp",
     "zhHans": "可尔必思",
     "zhHant": "可爾必思"
   },
@@ -1003,7 +1003,7 @@ window.MENU_DATA = [
     "price": 349,
     "detail": "通常グラス",
     "tag": "",
-    "image": "",
+    "image": "a083.webp",
     "zhHans": "苹果汁",
     "zhHant": "蘋果汁"
   },
@@ -1015,7 +1015,7 @@ window.MENU_DATA = [
     "price": 349,
     "detail": "1杯",
     "tag": "",
-    "image": "",
+    "image": "a098.webp",
     "zhHans": "柚子蜜苏打",
     "zhHant": "柚子蜜蘇打"
   },
@@ -1027,7 +1027,7 @@ window.MENU_DATA = [
     "price": 349,
     "detail": "1杯",
     "tag": "",
-    "image": "",
+    "image": "a099.webp",
     "zhHans": "热柚子茶",
     "zhHant": "熱柚子茶"
   },
@@ -1039,7 +1039,7 @@ window.MENU_DATA = [
     "price": 349,
     "detail": "1杯・温／冷",
     "tag": "",
-    "image": "",
+    "image": "a100.webp",
     "zhHans": "咖啡",
     "zhHant": "咖啡"
   }

@@ -15,8 +15,8 @@
 <link rel="stylesheet" href="styles.css">
 <style>.language-control{position:relative;display:inline-flex;align-items:center;gap:4px;min-height:28px}.language-control select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.language-control:focus-within{outline:2px solid currentColor;outline-offset:5px}</style>
 <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
-<script src="menu-data.js?v=food87-1214" defer></script>
-<script src="menu-photos.js?v=food87-1214" defer></script>
+<script src="menu-data.js?v=drinks32-1" defer></script>
+<script src="menu-photos.js?v=drinks32-1" defer></script>
 <script src="app.js?v=ultra-1214" defer></script>
 <style>
 @media(min-width:1100px){.menu-tabs .menu-tab{padding-inline:10px}}
@@ -32,7 +32,71 @@
 @media(max-width:640px){.menu-item.food .menu-item-body{min-height:179px}.sharing-photo{height:100vw}}
 @media(min-width:641px) and (max-width:990px){.sharing-photo img[data-food]{object-fit:contain;background:#211914}}
 </style>
-<style>.brand-name{white-space:nowrap;letter-spacing:.055em}.brand-name>span{text-align:center;letter-spacing:.24em}@media(max-width:640px){.brand-name{font-size:26px}.brand-name>span{letter-spacing:.19em}}</style></head>
+<style>.brand-name{white-space:nowrap;letter-spacing:.055em}.brand-name>span{text-align:center;letter-spacing:.24em}@media(max-width:640px){.brand-name{font-size:26px}.brand-name>span{letter-spacing:.19em}}</style>
+<style>
+/* Wordmark and lining numerals */
+.brand .brand-name,.brand .brand-seal,.store-title h3{
+  font-weight:900;
+  -webkit-text-stroke:.046em currentColor;
+  paint-order:stroke fill
+}
+.brand .brand-seal{-webkit-text-stroke:.031em currentColor}
+.brand .brand-name>span{-webkit-text-stroke:0;font-weight:800}
+.quick-number,.hero-price strong,.price-yen,.menu-item-price,.product-price,.sharing-price,.list-item-price,.list-total-row strong,.per-person-row strong{
+  font-family:Arial,"Helvetica Neue",sans-serif;
+  font-variant-numeric:lining-nums tabular-nums;
+  font-feature-settings:"lnum" 1,"tnum" 1;
+  font-weight:700;
+  letter-spacing:-.025em
+}
+.quick-number{display:inline-flex;align-items:baseline;justify-content:center;line-height:1.12}
+.quick-number>span,.menu-item-price small,.sharing-price small,.product-price small{letter-spacing:0}
+@media(max-width:1200px){
+  .quick-facts{align-items:stretch}
+  .quick-facts>div{justify-content:flex-start;display:grid;grid-template-rows:auto 1fr;justify-items:center;align-items:start;align-content:start;grid-template-columns:minmax(0,1fr)}
+  .quick-facts>div .quick-number,.quick-facts>div .quick-word{display:flex;align-items:baseline;justify-content:center;align-self:center;min-height:40px;line-height:40px}
+  .quick-facts>div .quick-word{align-items:center;line-height:1.35}
+  .quick-facts p{text-wrap:balance}
+}
+@media(max-width:640px){
+  .quick-facts{grid-template-columns:1fr .85fr 1.22fr}
+  .quick-facts>div,.quick-facts:lang(en)>div{gap:8px;padding:0 6px}
+  .quick-facts>div .quick-number,.quick-facts>div .quick-word{min-height:34px}
+  .quick-facts>div .quick-number{line-height:34px;font-size:clamp(23px,7.25vw,30px)}
+  .quick-facts>div .quick-number>span{font-size:clamp(10px,2.86vw,12px);line-height:1}
+  .quick-facts>div .quick-word{font-size:clamp(13px,3.8vw,16px)}
+  .quick-facts p{line-height:1.7}
+}
+/* The whole label uses one scale, including the inside clearances. */
+.hero .hero-price{
+  --badge:188px;
+  width:var(--badge);height:var(--badge);font-size:calc(var(--badge) / 10);
+  transform:none;text-align:center;line-height:1.15;gap:0;
+  padding-top:.2em;white-space:nowrap;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+.hero .hero-price .price-ribbon{font-size:.65em;letter-spacing:0;line-height:1.3;padding:0 0 .3em;margin:0 0 .37em}
+.hero .hero-price .hero-price-name{font-size:1.13em;line-height:1.3;margin:0}
+.hero .hero-price>div:not(.price-ribbon){align-items:center;justify-content:center;gap:.12em;line-height:1;margin:.12em 0}
+.hero .hero-price .price-yen{font-size:1.2em;line-height:1;align-self:flex-end;padding-bottom:.27em}
+.hero .hero-price strong{font-size:3em;line-height:1;letter-spacing:-.045em}
+.hero .hero-price .hero-tax{font-size:.66em;line-height:1.15;position:static;writing-mode:vertical-rl;padding:0;letter-spacing:.04em}
+.hero .hero-price .hero-weight{font-size:.71em;line-height:1.3;margin:0}
+html[lang=en] .hero .hero-price .hero-tax{writing-mode:horizontal-tb;font-size:.59em;max-width:3.2em;white-space:normal;letter-spacing:0}
+html[lang=en] .hero .hero-price strong{font-size:2.72em}
+html[lang=en] .hero .hero-price .hero-price-name{font-size:1em}
+@media(max-width:1200px){.hero .hero-price{--badge:170px}}
+@media(max-width:960px){.hero .hero-price{--badge:156px}}
+@media(max-width:640px){.hero .hero-price{--badge:clamp(140px,36vw,154px);bottom:76px}}
+@media(max-width:360px){.hero .hero-price{--badge:134px}}
+/* Keep drink glasses fully in view. */
+.menu-item:not(.food) .menu-item-photo{height:auto;aspect-ratio:1;object-fit:cover}
+.product-image:not(.food-photo){width:100%;height:auto;max-height:45svh;object-fit:contain;background:#201713}
+@media(max-width:640px){
+  .menu-item:not(.food).has-photo .menu-item-body{min-height:205px}
+}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#main" data-ja="本文へスキップ" data-en="Skip to content">本文へスキップ</a>
 <div class="announcement"><span class="announcement-label">COMING SOON</span><span data-ja="苗場に、気軽に集まれる焼肉を。新店舗オープン準備中。" data-en="A new place to gather over yakiniku in Naeba. Opening details coming soon.">苗場に、気軽に集まれる焼肉を。新店舗オープン準備中。</span></div>
