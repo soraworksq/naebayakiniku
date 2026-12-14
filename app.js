@@ -1,4 +1,4 @@
-/* YAKINIKU NAEBA — visitor menu, language and local meal planner. */
+/* YAKINIKU ULTRA — visitor menu, language and local meal planner. */
 (() => {
   'use strict';
 
@@ -11,45 +11,78 @@
   const storageKey = 'naeba-meal-list-v1';
   const languageKey = 'naeba-language-v1';
   const categories = [
-    ['all', 'すべて', 'All'],
-    ['recommended', 'おすすめ', 'Highlights'],
-    ['beef', '牛肉・盛り合わせ', 'Beef & platters'],
-    ['pork-chicken', '豚肉・鶏肉', 'Pork & chicken'],
-    ['hormone', 'ホルモン', 'Offal'],
-    ['seafood-vegetables', '海鮮・焼き野菜', 'Seafood & vegetables'],
-    ['side', 'サラダ・一品', 'Salads & sides'],
-    ['rice-soup', 'ご飯・麺・スープ', 'Rice, noodles & soup'],
-    ['kids-dessert', 'お子様・デザート', 'Kids & desserts'],
-    ['drinks', 'ドリンク', 'Drinks']
-  ];
+  [
+    "all",
+    "すべて",
+    "All"
+  ],
+  [
+    "recommended",
+    "おすすめ",
+    "Highlights"
+  ],
+  [
+    "beef",
+    "牛肉・盛り合わせ",
+    "Beef & platters"
+  ],
+  [
+    "pork-chicken",
+    "豚肉・鶏肉",
+    "Pork & chicken"
+  ],
+  [
+    "tongue",
+    "タン",
+    "Tongue"
+  ],
+  [
+    "hormone",
+    "ホルモン",
+    "Offal"
+  ],
+  [
+    "grill",
+    "その他の焼き物",
+    "Other grill items"
+  ],
+  [
+    "side",
+    "サラダ・一品",
+    "Salads & sides"
+  ],
+  [
+    "rice",
+    "ご飯",
+    "Rice"
+  ],
+  [
+    "soup",
+    "スープ",
+    "Soups"
+  ],
+  [
+    "noodles",
+    "麺",
+    "Noodles"
+  ],
+  [
+    "dessert",
+    "デザート",
+    "Desserts"
+  ],
+  [
+    "drinks",
+    "ドリンク",
+    "Drinks"
+  ]
+];
+  const photoURL = file => window.FOOD_PHOTOS?.[file] || 'assets/' + file;
+  document.querySelectorAll('[data-food]').forEach(img => { img.src = photoURL(img.dataset.food); });
   const plus = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   const minus = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14"/></svg>';
   const remove = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg>';
   const detailEnglish = {
-    '肉90g＋ねぎ塩だれ': '90g beef with scallion & salt sauce',
-    '肉80g＋卵1個': '80g beef with one egg',
-    '肉80g＋ねぎ盛り': '80g beef with scallions',
-    '90g・1本': 'One sausage · 90g',
-    '450g・2〜3人向け': '450g · for 2–3 people',
-    '300g・2人向け': '300g · for 2 people',
-    '240g・2人向け': '240g · for 2 people',
-    '1皿': 'One plate',
-    '玉ねぎ・キャベツ・ピーマン・きのこ': 'Onion, cabbage, green pepper & mushrooms',
-    '2尾': 'Two prawns',
-    '2個': 'Two pieces',
-    '小鉢': 'Small bowl',
-    '白菜・大根・きゅうり': 'Cabbage, radish & cucumber',
-    'もやし・ほうれん草・にんじん': 'Bean sprouts, spinach & carrots',
-    'シェア皿': 'Sharing plate',
-    '小皿': 'Small plate',
-    '包み野菜1皿': 'One plate of lettuce for wrapping',
-    '中200g／大300gは399円': 'Regular 200g · large 300g ¥399',
-    '1人前': 'One serving',
-    '肉80g＋ご飯200g': '80g beef with 200g rice',
-    '肉60g＋ご飯150g': '60g beef with 150g rice',
-    '肉60g＋スープ': '60g beef with soup',
-    '肉60g＋麺': '60g beef with noodles',
-    '小丼・辛味なし': 'Small bowl · non-spicy',
     '中ジョッキ649円／大ジョッキ999円': 'Regular mug ¥649 · large mug ¥999',
     '中瓶1本': 'One medium bottle',
     '小瓶または缶1本': 'One small bottle or can',
@@ -63,7 +96,7 @@
     '1合': '180ml',
     '1杯・温／冷': 'One cup · hot or iced'
   };
-  const tagEnglish = { '看板': 'Signature', '数量限定': 'Limited', '新潟県産': 'From Niigata', '499円': '¥499', '2〜3人向け': 'For 2–3', '2人向け': 'For 2', '辛味なし': 'Non-spicy', 'ノンアルコール': 'Alcohol-free' };
+  const tagEnglish = { 'ノンアルコール': 'Alcohol-free', '新潟県産': 'From Niigata' };
   const chinese = {
   "Skip to content": [
     "跳转到正文",
@@ -117,17 +150,9 @@
     "先来这一盘。",
     "先來這一盤。"
   ],
-  "US beef kalbi": [
-    "美国牛五花",
-    "美國牛五花"
-  ],
   "incl. tax": [
     "含税",
     "含稅"
-  ],
-  "90g per plate": [
-    "每盘 90g",
-    "每盤 90g"
   ],
   "From snowy slopes to a warm table.": [
     "雪山畅玩一天，围坐温暖餐桌。",
@@ -185,33 +210,13 @@
     "烤肉的第一口",
     "燒肉的第一口"
   ],
-  "Salted beef tongue": [
-    "盐烤牛舌",
-    "鹽烤牛舌"
-  ],
-  "A quick sear and a squeeze of lemon.\nThe perfect way to get started.": [
-    "稍加烤制，挤上柠檬汁。\n从第一片起，尽享美好时光。",
-    "稍加烤製，擠上檸檬汁。\n從第一片起，盡享美好時光。"
-  ],
   "ONE LAST BOWL": [
     "美味直到最后",
     "美味直到最後"
   ],
-  "Hot stone bibimbap": [
-    "石锅拌饭",
-    "石鍋拌飯"
-  ],
-  "Mix it hot and listen to the sizzle.\nStay for the delicious crispy rice.": [
-    "在热腾腾的石锅中拌匀，听那滋滋声。\n连锅巴都美味，为一餐画上满足的句号。",
-    "在熱騰騰的石鍋中拌勻，聽那滋滋聲。\n連鍋巴都美味，為一餐畫上滿足的句號。"
-  ],
   "1 serving": [
     "1人份",
     "1人份"
-  ],
-  "Images are AI-generated illustrations. Actual products, portions and presentation will differ.": [
-    "所展示的图片均为AI生成的示意图，与实际商品、分量及摆盘不同。",
-    "所展示的圖片均為AI生成的示意圖，與實際商品、份量及擺盤不同。"
   ],
   "MADE TO": [
     "大家一起",
@@ -233,18 +238,6 @@
     "牛五花、猪肉、鸡肉，一盘尽享。\n满足“每样都想尝”的丰盛拼盘。\n摆在桌子中间，美食与欢笑一起分享。",
     "牛五花、豬肉、雞肉，一盤盡享。\n滿足「每樣都想嚐」的豐盛拼盤。\n擺在桌子中間，美食與歡笑一起分享。"
   ],
-  "Beef, pork & chicken platter": [
-    "牛猪鸡超值拼盘",
-    "牛豬雞超值拼盤"
-  ],
-  "450g / Share between 2–3 people": [
-    "450g / 适合2～3人分享",
-    "450g / 適合2～3人分享"
-  ],
-  "US kalbi, pork belly and Japanese chicken thigh · 150g each": [
-    "美国牛五花、猪五花、日本产鸡腿肉，各150g",
-    "美國牛五花、豬五花、日本產雞腿肉，各150g"
-  ],
   "Explore the platter": [
     "查看拼盘详情",
     "查看拼盤詳情"
@@ -252,10 +245,6 @@
   "What are you craving?": [
     "今天，想烤什么？",
     "今天，想烤什麼？"
-  ],
-  "99 choices, from your first bite to your last sip.": [
-    "从烤肉到甜品，共99款。",
-    "從燒肉到甜點，共99款。"
   ],
   "All prices include tax": [
     "所有标价均含税",
@@ -281,10 +270,6 @@
     "清除搜索",
     "清除搜尋"
   ],
-  "Weights are approximate before cooking. Sharing platters are priced per plate, not per person.": [
-    "※重量为烹调前的参考值。拼盘按一盘供应，并非按人数配置的套餐。",
-    "※重量為烹調前的參考值。拼盤按一盤供應，並非按人數配置的套餐。"
-  ],
   "This is a proposed pre-opening menu. Products, prices and ingredients may change before opening.": [
     "※本菜单为开业筹备阶段的提案。商品、价格及原料可能在正式营业时调整。",
     "※本菜單為開幕籌備階段的提案。商品、價格及原料可能在正式營業時調整。"
@@ -305,9 +290,9 @@
     "喜欢什么，就点什么。",
     "喜歡什麼，就點什麼。"
   ],
-  "From ¥699 kalbi to a little wagyu indulgence. Order à la carte to suit your appetite.": [
-    "从699日元的牛五花，到犒劳自己的和牛。单点自由选择，刚好满足今天的食欲。",
-    "從699日圓的牛五花，到犒勞自己的和牛。單點自由選擇，剛好滿足今天的食慾。"
+  "From ¥799 kalbi to a little wagyu indulgence. Order à la carte to suit your appetite.": [
+    "从799日元的牛五花，到犒劳自己的和牛。单点自由选择，刚好满足今天的食欲。",
+    "從799日圓的牛五花，到犒勞自己的和牛。單點自由選擇，剛好滿足今天的食慾。"
   ],
   "Good times belong around the grill.": [
     "围着同一张烤网，更添乐趣。",
@@ -320,10 +305,6 @@
   "Save room for the finale.": [
     "美味，不止烤肉。",
     "美味，不只燒肉。"
-  ],
-  "Stone-bowl bibimbap, chilled noodles, kids' dishes and desserts. Something to enjoy until the very last bite.": [
-    "石锅拌饭、冷面、儿童餐和甜品。直到最后一口，每个人都能尽兴。",
-    "石鍋拌飯、冷麵、兒童餐和甜點。直到最後一口，每個人都能盡興。"
   ],
   "Cheers to a day well spent.": [
     "为今天的滑雪时光，干杯。",
@@ -365,14 +346,11 @@
     "新店计划地址",
     "新店預定地址"
   ],
-  "Yakiniku Naeba": [
-    "焼肉 苗場",
-    "焼肉 苗場"
+  "Yakiniku Ultra": [
+    "焼肉うるとら",
+    "焼肉うるとら"
   ],
-  "Working name": [
-    "※店名暂定",
-    "※店名暫定"
-  ],
+
   "Address": [
     "地址",
     "地址"
@@ -421,18 +399,6 @@
     "这里是自助不限量烤肉店吗？",
     "這裡是燒肉吃到飽嗎？"
   ],
-  "Our proposed menu is à la carte. Choose individual plates or a platter to share between 2–3 people. There is no all-you-can-eat plan.": [
-    "计划菜单以单点为主。您可以逐盘选择喜欢的肉类，也计划提供适合2～3人分享的拼盘。目前没有自助不限量方案。",
-    "規劃中的菜單以單點為主。您可以逐盤選擇喜歡的肉類，也計畫提供適合2～3人分享的拼盤。目前沒有吃到飽方案。"
-  ],
-  "Are there dishes for children?": [
-    "有儿童餐吗？",
-    "有兒童餐嗎？"
-  ],
-  "The proposed menu includes kids’ egg rice soup and ice cream. Browse the Kids & desserts category.": [
-    "菜单中有儿童鸡蛋汤饭、冰淇淋等。可在“儿童餐与甜品”分类中查看。",
-    "菜單中有兒童雞蛋湯飯、冰淇淋等。可在「兒童餐與甜點」分類中查看。"
-  ],
   "What about food allergies?": [
     "可以确认过敏原信息吗？",
     "可以確認過敏原資訊嗎？"
@@ -476,10 +442,6 @@
   "About this site": [
     "关于本网站",
     "關於本網站"
-  ],
-  "Yakiniku Naeba is a working name. This site presents a pre-opening concept. Menu and prices are proposed; images are AI-generated illustrations.": [
-    "“焼肉 苗場”为暂定店名。本网站介绍开业筹备中的计划。菜单及价格处于提案阶段，图片为AI生成的示意图。",
-    "「焼肉 苗場」為暫定店名。本網站介紹開幕籌備中的計畫。菜單及價格處於提案階段，圖片為AI生成的示意圖。"
   ],
   "Location": [
     "交通",
@@ -561,21 +523,9 @@
     "：加入想吃清单",
     "：加入想吃清單"
   ],
-  "150g each of US kalbi, pork belly and Japanese chicken thigh. A 450g platter made for sharing.": [
-    "美国牛五花、猪五花、日本产鸡腿肉各150g。牛、猪、鸡三种肉类共450g，适合大家分享。",
-    "美國牛五花、豬五花、日本產雞腿肉各150g。牛、豬、雞三種肉類共450g，適合大家分享。"
-  ],
-  "US kalbi 120g, beef hanger steak 100g and wagyu 80g. Three beef cuts to enjoy together.": [
-    "美国牛五花120g、牛横膈膜100g、和牛80g。一次享用三种美味的牛肉拼盘。",
-    "美國牛五花120g、牛橫膈膜100g、和牛80g。一次享用三種美味的牛肉拼盤。"
-  ],
   "Add to my meal list": [
     "加入想吃清单",
     "加入想吃清單"
-  ],
-  "Prices are planned, tax-inclusive prices. Photos are serving concepts. Meat weights are approximate, before cooking. Confirm allergy information before service begins.": [
-    "所示为计划中的含税价格。图片为摆盘示意。肉类重量为加热前的参考值。请在开始供应前确认过敏原信息。",
-    "所示為規劃中的含稅價格。圖片為擺盤示意。肉類重量為加熱前的參考值。請在開始供應前確認過敏原資訊。"
   ],
   "The meal list uses the regular-size price.": [
     "加入想吃清单时按普通份价格计算。",
@@ -621,9 +571,9 @@
     "关闭",
     "關閉"
   ],
-  "YAKINIKU NAEBA | My meal list": [
-    "焼肉 苗場｜想吃清单",
-    "焼肉 苗場｜想吃清單"
+  "YAKINIKU ULTRA | My meal list": [
+    "焼肉うるとら｜想吃清单",
+    "焼肉うるとら｜想吃清單"
   ],
   "Planned menu and prices. This list does not place an order or reservation.": [
     "※菜单与价格仍在计划中。本清单不会发送订单或预约。",
@@ -669,53 +619,13 @@
     "内脏",
     "內臟"
   ],
-  "Seafood & vegetables": [
-    "海鲜与烤蔬菜",
-    "海鮮與烤蔬菜"
-  ],
   "Salads & sides": [
     "沙拉与小菜",
     "沙拉與小菜"
   ],
-  "Rice, noodles & soup": [
-    "米饭、面与汤",
-    "米飯、麵與湯"
-  ],
-  "Kids & desserts": [
-    "儿童餐与甜品",
-    "兒童餐與甜點"
-  ],
   "Drinks": [
     "饮品",
     "飲品"
-  ],
-  "90g beef with scallion & salt sauce": [
-    "肉90g＋葱盐酱",
-    "肉90g＋蔥鹽醬"
-  ],
-  "80g beef with one egg": [
-    "肉80g＋鸡蛋1个",
-    "肉80g＋雞蛋1顆"
-  ],
-  "80g beef with scallions": [
-    "肉80g＋葱花",
-    "肉80g＋蔥花"
-  ],
-  "One sausage · 90g": [
-    "1根・90g",
-    "1根・90g"
-  ],
-  "450g · for 2–3 people": [
-    "450g・适合2～3人",
-    "450g・適合2～3人"
-  ],
-  "300g · for 2 people": [
-    "300g・适合2人",
-    "300g・適合2人"
-  ],
-  "240g · for 2 people": [
-    "240g・适合2人",
-    "240g・適合2人"
   ],
   "One plate": [
     "1盘",
@@ -757,29 +667,9 @@
     "包肉用生菜1盘",
     "包肉用生菜1盤"
   ],
-  "Regular 200g · large 300g ¥399": [
-    "中份200g／大份300g为399日元",
-    "中份200g／大份300g為399日圓"
-  ],
   "One serving": [
     "1人份",
     "1人份"
-  ],
-  "80g beef with 200g rice": [
-    "肉80g＋米饭200g",
-    "肉80g＋白飯200g"
-  ],
-  "60g beef with 150g rice": [
-    "肉60g＋米饭150g",
-    "肉60g＋白飯150g"
-  ],
-  "60g beef with soup": [
-    "肉60g＋汤",
-    "肉60g＋湯"
-  ],
-  "60g beef with noodles": [
-    "肉60g＋面",
-    "肉60g＋麵"
   ],
   "Small bowl · non-spicy": [
     "小碗・不辣",
@@ -864,6 +754,106 @@
   "Alcohol-free": [
     "无酒精",
     "無酒精"
+  ],
+  "Beef kalbi": [
+    "牛五花",
+    "牛五花"
+  ],
+  "Per plate": [
+    "每盘",
+    "每盤"
+  ],
+  "Salted beef tongue": [
+    "盐烤牛舌",
+    "鹽烤牛舌"
+  ],
+  "Grill until fragrant and take a bite.\nA perfect start to the meal.": [
+    "烤至飘香，尝上一口。\n从第一片起，尽享美好时光。",
+    "烤至飄香，嚐上一口。\n從第一片起，盡享美好時光。"
+  ],
+  "Bibimbap": [
+    "韩式拌饭",
+    "韓式拌飯"
+  ],
+  "Mix colorful namul and kimchi with rice.\nEnjoy every flavor in a single bite.": [
+    "把各色拌菜和泡菜拌入米饭，\n一口尝遍丰富滋味。",
+    "將各色拌菜和泡菜拌入白飯，\n一口嚐遍豐富滋味。"
+  ],
+  "Some images are AI-generated. Products, portions and presentation may vary.": [
+    "部分图片由AI生成。实际菜品、分量和摆盘可能有所不同。",
+    "部分圖片由AI生成。實際餐點、份量和擺盤可能有所不同。"
+  ],
+  "Platter A": [
+    "拼盘A",
+    "拼盤A"
+  ],
+  "Four cuts of beef, pork & chicken": [
+    "牛、猪、鸡四种烤肉",
+    "牛、豬、雞四種燒肉"
+  ],
+  "Beef kalbi, skirt steak, pork belly & chicken neck": [
+    "牛五花、牛横膈膜、猪五花、鸡颈肉",
+    "牛五花、牛橫膈膜、豬五花、雞頸肉"
+  ],
+  "55 dishes and 32 drinks. 87 choices in all.": [
+    "55款菜品，32款饮品，共87款。",
+    "55款餐點，32款飲品，共87款。"
+  ],
+  "Platters are priced per plate.": [
+    "※拼盘按盘计价。",
+    "※拼盤按盤計價。"
+  ],
+  "Bibimbap, Morioka cold noodles, ice cream and almond jelly. Something for everyone until the last bite.": [
+    "韩式拌饭、盛冈冷面、冰淇淋和杏仁豆腐。直到最后一口，每个人都能尽兴。",
+    "韓式拌飯、盛岡冷麵、冰淇淋和杏仁豆腐。直到最後一口，每個人都能盡興。"
+  ],
+  "There is no all-you-can-eat plan. Choose individual cuts or share Platter A or B.": [
+    "本店不提供自助不限量套餐。可以单点喜欢的肉类，也可以选择拼盘A或B。",
+    "本店沒有吃到飽方案。可單點喜歡的肉類，也可選擇拼盤A或B。"
+  ],
+  "What can children enjoy?": [
+    "有哪些适合孩子的菜品？",
+    "有哪些適合小朋友的餐點？"
+  ],
+  "There is no separate kids’ menu. Options include small rice, egg drop soup, sausages and ice cream.": [
+    "没有单独的儿童菜单，可选择小份米饭、蛋花汤、香肠或冰淇淋等。",
+    "沒有獨立的兒童菜單，可選擇小碗白飯、蛋花湯、香腸或冰淇淋等。"
+  ],
+  "Yakiniku Ultra is preparing to open. Menu and prices are proposed. Some images are AI-generated.": [
+    "本网站介绍正在筹备开业的“焼肉うるとら”。菜单与价格为暂定，部分图片由AI生成。",
+    "本網站介紹正在籌備開幕的「焼肉うるとら」。菜單與價格為暫定，部分圖片由AI生成。"
+  ],
+  " plate": [
+    "盘",
+    "盤"
+  ],
+  "Tongue": [
+    "牛舌与猪舌",
+    "牛舌與豬舌"
+  ],
+  "Other grill items": [
+    "其他烤物",
+    "其他烤物"
+  ],
+  "Rice": [
+    "米饭",
+    "飯類"
+  ],
+  "Soups": [
+    "汤类",
+    "湯品"
+  ],
+  "Noodles": [
+    "面食",
+    "麵食"
+  ],
+  "Desserts": [
+    "甜品",
+    "甜點"
+  ],
+  "Prices are planned, tax-inclusive prices. Photos are serving concepts. Confirm allergy information before service begins.": [
+    "所示为暂定含税价格。图片仅供参考。请在开始供应前确认过敏原信息。",
+    "所示為暫定含稅價格。圖片僅供參考。請在開始供應前確認過敏原資訊。"
   ]
 };
   const languages = ['ja', 'en', 'zh-Hans', 'zh-Hant'];
@@ -945,7 +935,7 @@
       });
     }
     if (activeCategory === 'all') return items;
-    if (activeCategory === 'recommended') return items.filter(item => item.tag || ['A001', 'A003', 'A026', 'A007', 'A090'].includes(item.id));
+    if (activeCategory === 'recommended') return items.filter(item => item.tag || ['F004','F008','F009','F021','F022','F027','F055','F068'].includes(item.id));
     return items.filter(item => item.category === activeCategory);
   }
 
@@ -955,8 +945,8 @@
     const visible = filteredItems();
     target.innerHTML = visible.map(item => {
       const label = item.tag ? `<span class="menu-item-label">${esc(tagOf(item))}</span>` : '';
-      const photo = item.image ? `<img class="menu-item-photo" src="assets/${esc(item.image)}" alt="${esc(nameOf(item))}${t('のイメージ', ' concept image')}" loading="lazy" width="720" height="480">` : '';
-      return `<article class="menu-item${item.image ? ' has-photo' : ''}">
+      const photo = item.image ? `<img class="menu-item-photo" src="${photoURL(item.image)}" alt="${esc(nameOf(item))}${t('のイメージ', ' concept image')}" loading="lazy" width="720" height="480">` : '';
+      return `<article class="menu-item${item.category === 'drinks' ? '' : ' food'}${item.image ? ' has-photo' : ''}">
         <button class="item-main" type="button" data-detail="${esc(item.id)}" aria-label="${esc(nameOf(item))}${t('の詳細を見る', ': view details')}">
           ${photo}<span class="menu-item-body">${label}<span class="menu-item-title">${esc(nameOf(item))}</span>
           <span class="menu-item-en" lang="${lang === 'en' ? 'ja' : 'en'}">${esc(lang === 'en' ? item.name : item.en)}</span>
@@ -977,21 +967,16 @@
     const item = byId.get(activeProduct);
     const target = $('product-content');
     if (!item || !target) return;
-    const description = item.id === 'A026'
-      ? t('USカルビ・豚カルビ・国産鶏ももを各150g。みんなで楽しめる、牛・豚・鶏の450g盛り合わせ。', '150g each of US kalbi, pork belly and Japanese chicken thigh. A 450g platter made for sharing.')
-      : item.id === 'A027'
-        ? t('USカルビ120g、牛サガリ100g、和牛80g。3つのおいしさを楽しめる牛肉盛り合わせ。', 'US kalbi 120g, beef hanger steak 100g and wagyu 80g. Three beef cuts to enjoy together.')
-        : '';
-    target.innerHTML = `${item.image ? `<img class="product-image" src="assets/${esc(item.image)}" alt="${esc(nameOf(item))}${t('のイメージ', ' concept image')}" width="720" height="480">` : ''}
+    target.innerHTML = `${item.image ? `<img class="product-image${item.category === 'drinks' ? '' : ' food-photo'}" src="${photoURL(item.image)}" alt="${esc(nameOf(item))}${t('のイメージ', ' concept image')}" width="720" height="480">` : ''}
       <div class="product-info"><span class="product-kicker">${esc(categoryOf(item.category))}</span>
       <h2 class="product-name" id="product-title">${esc(nameOf(item))}</h2>
       <p class="product-english" lang="${lang === 'en' ? 'ja' : 'en'}">${esc(lang === 'en' ? item.name : item.en)}</p>
       <p class="product-detail">${esc(portionOf(item))}</p>
-      ${description ? `<p class="product-description">${esc(description)}</p>` : ''}
+
       <p class="product-price">${yen(item.price)} <small>${t('税込', 'incl. tax')}</small></p>
       <button class="product-add btn btn-red" type="button" data-add="${esc(item.id)}">${plus}<span>${t('食べたいリストに追加', 'Add to my meal list')}</span></button>
-      <p class="product-note">${t('表示価格は計画中の税込価格です。写真は盛り付けのイメージです。肉の重量は加熱前の目安です。アレルギー情報は提供開始前にご確認ください。', 'Prices are planned, tax-inclusive prices. Photos are serving concepts. Meat weights are approximate, before cooking. Confirm allergy information before service begins.')}</p>
-      ${/大|メガ/.test(item.detail) ? `<p class="product-note">${t('食べたいリストには通常サイズの価格で追加されます。', 'The meal list uses the regular-size price.')}</p>` : ''}</div>`;
+      <p class="product-note">${t('表示価格は計画中の税込価格です。写真は盛り付けのイメージです。アレルギー情報は提供開始前にご確認ください。', 'Prices are planned, tax-inclusive prices. Photos are serving concepts. Confirm allergy information before service begins.')}</p>
+      ${item.category === 'drinks' && /大|メガ/.test(item.detail) ? `<p class="product-note">${t('食べたいリストには通常サイズの価格で追加されます。', 'The meal list uses the regular-size price.')}</p>` : ''}</div>`;
     $('product-dialog')?.setAttribute('aria-labelledby', 'product-title');
   }
 
@@ -1044,7 +1029,7 @@
     if (!$('list-items')) return;
     $('list-items').innerHTML = entries.map(([id, quantity]) => {
       const item = byId.get(id);
-      return `<div class="list-item" data-list-item="${esc(id)}"><div class="list-item-info"><h3 class="list-item-name">${esc(nameOf(item))}</h3><p class="list-item-detail">${esc(portionOf(item))} · ${yen(item.price)}</p></div>
+      return `<div class="list-item" data-list-item="${esc(id)}"><div class="list-item-info"><h3 class="list-item-name">${esc(nameOf(item))}</h3><p class="list-item-detail">${item.detail ? esc(portionOf(item)) + ' · ' : ''}${yen(item.price)}</p></div>
       <button class="remove-item" type="button" data-remove="${esc(id)}" aria-label="${esc(nameOf(item))}${t('を削除', ': remove')}">${remove}</button>
       <div class="quantity-control"><button class="quantity-button" type="button" data-decrement="${esc(id)}" aria-label="${esc(nameOf(item))}${t('の数量を減らす', ': decrease quantity')}">${minus}</button><span aria-label="${t('数量', 'Quantity')}">${quantity}</span><button class="quantity-button" type="button" data-increment="${esc(id)}" ${quantity >= 99 ? 'disabled' : ''} aria-label="${esc(nameOf(item))}${t('の数量を増やす', ': increase quantity')}">${plus}</button></div><strong class="list-item-price">${yen(item.price * quantity)}</strong></div>`;
     }).join('');
@@ -1070,7 +1055,7 @@
 
   function applyLanguage() {
     document.documentElement.lang = lang;
-    document.title = t('焼肉 苗場｜滑ったあとは、焼肉でしょ。', '焼肉 苗場｜滑ったあとは、焼肉でしょ。', '焼肉 苗場｜滑雪之后，就吃烤肉吧。', '焼肉 苗場｜滑雪之後，就吃燒肉吧。');
+    document.title = t('焼肉うるとら｜滑ったあとは、焼肉でしょ。', 'Yakiniku Ultra | After the slopes, fire up your night.', '焼肉うるとら｜滑雪之后，就吃烤肉吧。', '焼肉うるとら｜滑雪之後，就吃燒肉吧。');
     document.querySelectorAll('[data-ja][data-en]').forEach(element => {
       element.textContent = t(element.dataset.ja, element.dataset.en);
     });
@@ -1083,7 +1068,7 @@
     document.querySelectorAll('[data-alt-ja]').forEach(element => {
       element.alt = t(element.dataset.altJa, element.dataset.altEn, element.dataset.altHans, element.dataset.altHant);
     });
-    document.querySelectorAll('.brand').forEach(element => element.setAttribute('aria-label', t('焼肉 苗場 ホーム', 'Yakiniku Naeba home', '苗场烤肉 首页', '苗場燒肉 首頁')));
+    document.querySelectorAll('.brand').forEach(element => element.setAttribute('aria-label', t('焼肉うるとら ホーム', 'Yakiniku Ultra home', '焼肉うるとら 首页', '焼肉うるとら 首頁')));
     if ($('menu-search')) {
       $('menu-search').placeholder = t('カルビ、冷麺、ビール…', 'Search kalbi, noodles, beer…');
       $('menu-search').setAttribute('aria-label', t('メニューを検索', 'Search the menu'));
@@ -1111,7 +1096,7 @@
 
   async function copyList() {
     if (!Object.keys(meal).length) return;
-    const lines = [t('焼肉 苗場｜食べたいリスト', 'YAKINIKU NAEBA | My meal list')];
+    const lines = [t('焼肉うるとら｜食べたいリスト', 'YAKINIKU ULTRA | My meal list')];
     Object.entries(meal).forEach(([id, quantity]) => {
       const item = byId.get(id);
       if (item) lines.push(`${nameOf(item)} × ${quantity}  ${yen(item.price * quantity)}`);
