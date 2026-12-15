@@ -499,7 +499,7 @@ window.MENU_DATA = [
     "price": 1199,
     "detail": "",
     "tag": "",
-    "image": "f055.webp",
+    "image": "f055-egg.webp",
     "zhHans": "韩式拌饭",
     "zhHant": "韓式拌飯"
   },
