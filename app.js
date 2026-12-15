@@ -785,13 +785,13 @@
     "拼盘A",
     "拼盤A"
   ],
-  "Four cuts of beef, pork & chicken": [
-    "牛、猪、鸡四种烤肉",
-    "牛、豬、雞四種燒肉"
+  "Three cuts of beef, pork & chicken": [
+    "牛、猪、鸡三种烤肉",
+    "牛、豬、雞三種燒肉"
   ],
-  "Beef kalbi, skirt steak, pork belly & chicken neck": [
-    "牛五花、牛横膈膜、猪五花、鸡颈肉",
-    "牛五花、牛橫膈膜、豬五花、雞頸肉"
+  "Beef kalbi, Japanese pork belly & chicken neck": [
+    "牛五花、日本产猪五花、鸡颈肉",
+    "牛五花、日本產豬五花、雞頸肉"
   ],
   "55 dishes and 43 drinks. 98 choices in all.": [
     "55款菜品，43款饮品，共98款。",

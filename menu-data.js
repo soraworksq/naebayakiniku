@@ -7,7 +7,7 @@ window.MENU_DATA = [
     "price": 799,
     "detail": "",
     "tag": "",
-    "image": "f004.webp",
+    "image": "f004-gm1216.webp",
     "zhHans": "牛五花",
     "zhHant": "牛五花"
   },
@@ -31,7 +31,7 @@ window.MENU_DATA = [
     "price": 899,
     "detail": "",
     "tag": "",
-    "image": "f006.webp",
+    "image": "f006-gm1216.webp",
     "zhHans": "瘦牛肉",
     "zhHant": "瘦牛肉"
   },
@@ -43,7 +43,7 @@ window.MENU_DATA = [
     "price": 899,
     "detail": "",
     "tag": "",
-    "image": "f007.webp",
+    "image": "f007-gm1216.webp",
     "zhHans": "鲜盐瘦牛肉",
     "zhHant": "鮮鹽瘦牛肉"
   },
@@ -139,7 +139,7 @@ window.MENU_DATA = [
     "price": 2799,
     "detail": "",
     "tag": "",
-    "image": "f015.webp",
+    "image": "f015-gm1216.webp",
     "zhHans": "山葵和牛肋条",
     "zhHant": "山葵和牛肋條"
   },
@@ -206,38 +206,38 @@ window.MENU_DATA = [
   {
     "id": "F021",
     "category": "beef",
-    "name": "盛り合わせA（牛カルビ・ハラミ・豚バラ・鶏せせり）",
-    "en": "Platter A (beef kalbi, skirt steak, pork belly & chicken neck)",
+    "name": "盛り合わせA（牛カルビ・国産豚バラ・鶏せせり）",
+    "en": "Platter A (beef kalbi, Japanese pork belly & chicken neck)",
     "price": 2499,
     "detail": "",
     "tag": "",
-    "image": "f021.webp",
-    "zhHans": "拼盘A（牛五花、牛横膈膜、猪五花、鸡颈肉）",
-    "zhHant": "拼盤A（牛五花、牛橫膈膜、豬五花、雞頸肉）"
+    "image": "f021-gm1216.webp",
+    "zhHans": "拼盘A（牛五花、日本产猪五花、鸡颈肉）",
+    "zhHant": "拼盤A（牛五花、日本產豬五花、雞頸肉）"
   },
   {
     "id": "F022",
     "category": "beef",
-    "name": "盛り合わせB（和牛カルビ・中落ちわさび・特上カルビ・和牛上赤身）",
-    "en": "Platter B (wagyu kalbi, rib fingers with wasabi, deluxe kalbi & premium lean wagyu)",
+    "name": "黒毛和牛四種盛り（和牛カルビ・中落ちわさび・特上カルビ・和牛上赤身）",
+    "en": "Japanese Black wagyu platter (kalbi, rib fingers with wasabi, deluxe kalbi & premium lean wagyu)",
     "price": 6499,
     "detail": "",
     "tag": "",
-    "image": "f022.webp",
-    "zhHans": "拼盘B（和牛五花、山葵牛肋条、特上牛五花、上等和牛瘦肉）",
-    "zhHant": "拼盤B（和牛五花、山葵牛肋條、特上牛五花、上等和牛赤身）"
+    "image": "f022-gm1216.webp",
+    "zhHans": "黑毛和牛四种拼盘（和牛五花、山葵牛肋条、特上和牛五花、上等和牛瘦肉）",
+    "zhHant": "黑毛和牛四種拼盤（和牛五花、山葵牛肋條、特上和牛五花、上等和牛赤身）"
   },
   {
     "id": "F026",
     "category": "tongue",
-    "name": "上タン塩",
-    "en": "Premium salted beef tongue",
+    "name": "花咲たん塩",
+    "en": "Thick-cut flower-cut salted beef tongue",
     "price": 2799,
     "detail": "",
     "tag": "",
-    "image": "f026.webp",
-    "zhHans": "上等盐烤牛舌",
-    "zhHant": "上等鹽烤牛舌"
+    "image": "f026-gm1216.webp",
+    "zhHans": "厚切花刀盐烤牛舌",
+    "zhHant": "厚切花刀鹽烤牛舌"
   },
   {
     "id": "F027",
@@ -259,7 +259,7 @@ window.MENU_DATA = [
     "price": 1699,
     "detail": "",
     "tag": "",
-    "image": "f028.webp",
+    "image": "f028-gm1216.webp",
     "zhHans": "葱盐牛舌",
     "zhHant": "蔥鹽牛舌"
   },
@@ -271,7 +271,7 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "",
     "tag": "",
-    "image": "f029.webp",
+    "image": "f029-gm1216.webp",
     "zhHans": "猪舌",
     "zhHant": "豬舌"
   },
@@ -331,7 +331,7 @@ window.MENU_DATA = [
     "price": 1799,
     "detail": "",
     "tag": "",
-    "image": "f035.webp",
+    "image": "f035-gm1216.webp",
     "zhHans": "内脏拼盘（双人份）",
     "zhHant": "內臟拼盤（雙人份）"
   },
@@ -343,7 +343,7 @@ window.MENU_DATA = [
     "price": 549,
     "detail": "",
     "tag": "",
-    "image": "f037.webp",
+    "image": "f037-gm1216.webp",
     "zhHans": "香肠",
     "zhHant": "香腸"
   },
@@ -367,7 +367,7 @@ window.MENU_DATA = [
     "price": 549,
     "detail": "",
     "tag": "",
-    "image": "f039.webp",
+    "image": "f039-gm1216.webp",
     "zhHans": "烤洋葱",
     "zhHant": "烤洋蔥"
   },
@@ -379,7 +379,7 @@ window.MENU_DATA = [
     "price": 549,
     "detail": "",
     "tag": "",
-    "image": "f040.webp",
+    "image": "f040-gm1216.webp",
     "zhHans": "杏鲍菇",
     "zhHant": "杏鮑菇"
   },
@@ -446,14 +446,14 @@ window.MENU_DATA = [
   {
     "id": "F047",
     "category": "side",
-    "name": "塩キャベツ",
-    "en": "Salted cabbage",
+    "name": "塩昆布キャベツ",
+    "en": "Cabbage with salted kelp",
     "price": 999,
     "detail": "",
     "tag": "",
-    "image": "f047.webp",
-    "zhHans": "盐拌卷心菜",
-    "zhHant": "鹽拌高麗菜"
+    "image": "f047-gm1216.webp",
+    "zhHans": "盐昆布卷心菜",
+    "zhHant": "鹽昆布高麗菜"
   },
   {
     "id": "F048",
@@ -470,14 +470,14 @@ window.MENU_DATA = [
   {
     "id": "F049",
     "category": "side",
-    "name": "きゅうりの一本漬け",
-    "en": "Whole pickled cucumber",
+    "name": "塩昆布きゅうり",
+    "en": "Cucumber with salted kelp",
     "price": 399,
     "detail": "",
     "tag": "",
-    "image": "f049.webp",
-    "zhHans": "整根腌黄瓜",
-    "zhHant": "整條醃小黃瓜"
+    "image": "f049-gm1216.webp",
+    "zhHans": "盐昆布黄瓜",
+    "zhHant": "鹽昆布小黃瓜"
   },
   {
     "id": "F050",
@@ -523,7 +523,7 @@ window.MENU_DATA = [
     "price": 300,
     "detail": "",
     "tag": "",
-    "image": "f058.webp",
+    "image": "f058-gm1216.webp",
     "zhHans": "米饭（小）",
     "zhHant": "白飯（小）"
   },
@@ -535,7 +535,7 @@ window.MENU_DATA = [
     "price": 340,
     "detail": "",
     "tag": "",
-    "image": "f059.webp",
+    "image": "f059-gm1216.webp",
     "zhHans": "米饭（中）",
     "zhHant": "白飯（中）"
   },
@@ -547,7 +547,7 @@ window.MENU_DATA = [
     "price": 480,
     "detail": "",
     "tag": "",
-    "image": "f060.webp",
+    "image": "f060-gm1216.webp",
     "zhHans": "米饭（大）",
     "zhHant": "白飯（大）"
   },
@@ -619,7 +619,7 @@ window.MENU_DATA = [
     "price": 1199,
     "detail": "",
     "tag": "",
-    "image": "f068.webp",
+    "image": "f068-gm1216.webp",
     "zhHans": "盛冈冷面",
     "zhHant": "盛岡冷麵"
   },
@@ -655,7 +655,7 @@ window.MENU_DATA = [
     "price": 699,
     "detail": "",
     "tag": "",
-    "image": "f072.webp",
+    "image": "f072-gm1216.webp",
     "zhHans": "杏仁豆腐",
     "zhHant": "杏仁豆腐"
   },
