@@ -330,9 +330,9 @@
     "新潟县・苗场",
     "新潟縣・苗場"
   ],
-  "At the former Yakiniku Kenji location": [
-    "原“焼肉けんじ”所在地",
-    "原「焼肉けんじ」所在地"
+  "J-TRIP Main Building, 2F": [
+    "J-TRIP 主楼2层",
+    "J-TRIP 主樓2樓"
   ],
   "View on Google Maps": [
     "在Google地图中查看位置",
@@ -342,9 +342,9 @@
     "插画仅为区域示意，并非路线图",
     "插畫僅為區域示意，並非路線圖"
   ],
-  "PLANNED LOCATION": [
-    "新店计划地址",
-    "新店預定地址"
+  "STORE INFORMATION": [
+    "店铺信息",
+    "店舖資訊"
   ],
   "Yakiniku Ultra": [
     "焼肉うるとら",
@@ -355,9 +355,9 @@
     "地址",
     "地址"
   ],
-  "Former J TRIP, main building 2F\n181-1 Mikuni, Yuzawa, Niigata 949-6212": [
-    "〒949-6212 日本新潟县南鱼沼郡汤泽町\n三国181-1 原J TRIP 本馆2楼",
-    "〒949-6212 日本新潟縣南魚沼郡湯澤町\n三國181-1 原J TRIP 本館2樓"
+  "J-TRIP Main Building, 2F\n181-1 Mikuni, Yuzawa, Niigata 949-6212": [
+    "〒949-6212 日本新潟县南鱼沼郡汤泽町\n三国181-1 J-TRIP 主楼2层",
+    "〒949-6212 日本新潟縣南魚沼郡湯澤町\n三國181-1 J-TRIP 主樓2樓"
   ],
   "Copy address": [
     "复制地址",
@@ -386,10 +386,6 @@
   "Check Google Maps for directions from the ski area or your accommodation.": [
     "从滑雪场或住宿地点前来的路线，请在Google地图中确认。",
     "從滑雪場或住宿地點前來的路線，請在Google地圖中確認。"
-  ],
-  "Location reference: former restaurant listing": [
-    "地址参考：原店铺介绍",
-    "地址參考：原店舖介紹"
   ],
   "Before you visit.": [
     "到店之前。",
@@ -1189,7 +1185,7 @@
   $('copy-list')?.addEventListener('click', copyList);
   $('privacy-button')?.addEventListener('click', event => showDialog($('about-dialog'), event.currentTarget));
   $('copy-address')?.addEventListener('click', async () => {
-    const address = '〒949-6212 新潟県南魚沼郡湯沢町三国字下ヨリヘ181番地1 旧J TRIP 本館2F';
+    const address = '〒949-6212 新潟県南魚沼郡湯沢町三国181-1 J-TRIP 本館2F';
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(address);
