@@ -83,6 +83,7 @@
   const minus = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14"/></svg>';
   const remove = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg>';
   const detailEnglish = {
+    'ロック／水割り／ソーダ割り': 'On the rocks, with water or with soda',
     '中ジョッキ649円／大ジョッキ999円': 'Regular mug ¥649 · large mug ¥999',
     '中瓶1本': 'One medium bottle',
     '小瓶または缶1本': 'One small bottle or can',
@@ -98,6 +99,7 @@
   };
   const tagEnglish = { 'ノンアルコール': 'Alcohol-free', '新潟県産': 'From Niigata' };
   const chinese = {
+  "On the rocks, with water or with soda": ["可加冰、兑水或兑苏打", "可加冰、加水或加蘇打水"],
   "Skip to content": [
     "跳转到正文",
     "跳至主要內容"
@@ -310,9 +312,9 @@
     "为今天的滑雪时光，干杯。",
     "為今天的滑雪時光，乾杯。"
   ],
-  "Draft beer ¥649. Highballs and sours, too.": [
-    "生啤酒649日元，还有威士忌苏打和沙瓦。",
-    "生啤酒649日圓，還有威士忌蘇打和沙瓦。"
+  "Draft beer ¥750. Highballs and sours, too.": [
+    "生啤酒750日元，还有威士忌苏打和沙瓦。",
+    "生啤酒750日圓，還有威士忌蘇打和沙瓦。"
   ],
   "Explore drinks": [
     "查看饮品菜单",
@@ -791,9 +793,9 @@
     "牛五花、牛横膈膜、猪五花、鸡颈肉",
     "牛五花、牛橫膈膜、豬五花、雞頸肉"
   ],
-  "55 dishes and 32 drinks. 87 choices in all.": [
-    "55款菜品，32款饮品，共87款。",
-    "55款餐點，32款飲品，共87款。"
+  "55 dishes and 43 drinks. 98 choices in all.": [
+    "55款菜品，43款饮品，共98款。",
+    "55款餐點，43款飲品，共98款。"
   ],
   "Platters are priced per plate.": [
     "※拼盘按盘计价。",
