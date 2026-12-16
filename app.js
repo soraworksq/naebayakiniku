@@ -103,6 +103,7 @@
   };
   const tagEnglish = { 'ノンアルコール': 'Alcohol-free', '新潟県産': 'From Niigata' };
   const chinese = {
+  "Draft beer": ["生啤酒", "生啤酒"],
   "On the rocks, with water or with soda": ["可加冰、兑水或兑苏打", "可加冰、加水或加蘇打水"],
   "Skip to content": [
     "跳转到正文",
@@ -859,7 +860,8 @@
   ]
 };
   const languages = ['ja', 'en', 'zh-Hans', 'zh-Hant'];
-  let lang = 'ja';
+  // The current URL identifies the language; do not override it with storage.
+  let lang = languages.includes(document.documentElement.lang) ? document.documentElement.lang : 'ja';
   let activeCategory = 'beef';
   let query = '';
   let meal = {};
@@ -870,8 +872,6 @@
   let observer;
 
   try {
-    const savedLanguage = localStorage.getItem(languageKey);
-    if (languages.includes(savedLanguage)) lang = savedLanguage;
     const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
     if (saved && typeof saved === 'object') {
       people = clamp(saved.people || 2, 1, 12);
@@ -1057,7 +1057,6 @@
 
   function applyLanguage() {
     document.documentElement.lang = lang;
-    document.title = t('焼肉うるとら｜滑ったあとは、焼肉でしょ。', 'Yakiniku Ultra | After the slopes, fire up your night.', '焼肉うるとら｜滑雪之后，就吃烤肉吧。', '焼肉うるとら｜滑雪之後，就吃燒肉吧。');
     document.querySelectorAll('[data-ja][data-en]').forEach(element => {
       element.textContent = t(element.dataset.ja, element.dataset.en);
     });
@@ -1180,8 +1179,14 @@
   });
   $('lang-toggle')?.addEventListener('change', event => {
     if (!languages.includes(event.target.value)) return;
-    lang = event.target.value;
-    applyLanguage();
+    const paths = { ja: './', en: 'en.html', 'zh-Hans': 'zh-hans.html', 'zh-Hant': 'zh-hant.html' };
+    const next = event.target.value;
+    if (next === lang) return;
+    // Store the selection, but a direct localized URL must always control rendering.
+    try { localStorage.setItem(languageKey, next); } catch (_) {}
+    const destination = new URL(paths[next], window.location.href);
+    destination.hash = window.location.hash;
+    window.location.assign(destination.href);
   });
   $('mobile-menu-toggle')?.addEventListener('click', () => {
     const open = $('mobile-menu-toggle').getAttribute('aria-expanded') !== 'true';

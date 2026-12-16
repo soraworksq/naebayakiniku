@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Validate generated SEO files without a network connection or dependencies.
+
+Run from any folder: python3 scripts/check_seo.py
+For a review-copy elsewhere: python3 scripts/check_seo.py --root PATH
+Does not make any external requests or modify the site.
+"""
+import argparse
+from collections import Counter, defaultdict
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+from urllib.parse import urljoin
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGES = {"ja": "index.html", "en": "en.html", "zh-Hans": "zh-hans.html", "zh-Hant": "zh-hant.html"}
+LOCALES = {"ja": "ja_JP", "en": "en_US", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW"}
+NAME_FIELDS = {"ja": "name", "en": "en", "zh-Hans": "zhHans", "zh-Hant": "zhHant"}
+PROVISIONAL_STATUS_FIELDS = {"telephone", "openingHours", "openingHoursSpecification", "priceRange",
+                             "aggregateRating", "review", "geo", "acceptsReservations"}
+SM = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+XH = "{http://www.w3.org/1999/xhtml}"
+
+class Scan(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.lang = ""
+        self.ids = Counter()
+        self.metadata = defaultdict(list)
+        self.links = []
+        self.langlinks = []
+        self.title = []
+        self.schemas = []
+        self.selected = []
+        self.menu_cards = 0
+        self.fallback_count = 0
+        self.fallback_entries = []
+        self.in_head = False
+        self.in_title = False
+        self.in_json = False
+        self.in_fallback = False
+        self.in_li = False
+        self.buf = ""
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("id"):
+            self.ids[attrs["id"]] += 1
+        if tag == "html":
+            self.lang = attrs.get("lang")
+        if tag == "head":
+            self.in_head = True
+        if tag == "title":
+            self.in_title = self.in_head
+            self.buf = ""
+        if tag == "meta" and self.in_head:
+            key = attrs.get("name") or attrs.get("property")
+            if key:
+                self.metadata[key.lower()].append(attrs.get("content", ""))
+        if tag == "link" and self.in_head:
+            self.links.append(attrs)
+        if tag == "a" and attrs.get("hreflang"):
+            self.langlinks.append(attrs)
+        if tag == "script" and self.in_head and attrs.get("type") == "application/ld+json":
+            self.in_json = True
+            self.buf = ""
+        if tag == "option" and "selected" in attrs:
+            self.selected.append(attrs.get("value"))
+        if tag == "article" and "menu-item" in attrs.get("class", "").split():
+            self.menu_cards += 1
+        if tag == "noscript" and attrs.get("id") == "seo-menu-fallback":
+            self.in_fallback = True
+        if self.in_fallback and tag == "li":
+            self.fallback_count += 1
+            self.in_li = True
+            self.buf = ""
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+        if tag == "title" and self.in_title:
+            self.title.append(self.buf.strip())
+            self.in_title = False
+        if tag == "script" and self.in_json:
+            self.schemas.append(json.loads(self.buf))
+            self.in_json = False
+        if tag == "li" and self.in_li:
+            self.fallback_entries.append(self.buf.strip())
+            self.in_li = False
+        if tag == "noscript" and self.in_fallback:
+            self.in_fallback = False
+
+    def handle_data(self, data):
+        if self.in_title or self.in_json or self.in_li:
+            self.buf += data
+
+
+def require(condition, why):
+    if not condition:
+        raise ValueError(why)
+
+
+def jpeg_size(path):
+    # Read JPEG SOF dimensions without optional imaging libraries.
+    data = path.read_bytes()
+    require(data[:2] == b"\xff\xd8", "OG asset is not a JPEG")
+    i = 2
+    while i < len(data):
+        require(data[i] == 0xFF, "Malformed JPEG segment")
+        while i < len(data) and data[i] == 0xFF:
+            i += 1
+        code = data[i]
+        i += 1
+        if code in (0xD9, 0xDA):
+            break
+        if code in range(0xD0, 0xD8) or code == 0x01:
+            continue
+        length = int.from_bytes(data[i:i+2], "big")
+        require(length >= 2 and i + length <= len(data), "Malformed JPEG segment length")
+        if code in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            return int.from_bytes(data[i+5:i+7], "big"), int.from_bytes(data[i+3:i+5], "big")
+        i += length
+    raise ValueError("Cannot read JPEG dimensions")
+
+
+def verify_sitemap(file, urls):
+    tree = ET.parse(file)
+    root = tree.getroot()
+    require(root.tag == SM+"urlset", f"{file}: wrong XML root")
+    expected = dict(urls, **{"x-default": urls["ja"]})
+    rows = root.findall(SM+"url")
+    locations = [row.findtext(SM+"loc") for row in rows]
+    require(len(rows) == len(urls) and set(locations) == set(urls.values()),
+            f"{file}: missing/duplicate/unexpected loc URLs: {locations}")
+    for row in rows:
+        alternate = [node.attrib for node in row.findall(XH+"link")]
+        require(len(alternate) == len(expected) and
+                {n.get("hreflang"): n.get("href") for n in alternate} == expected and
+                all(n.get("rel")=="alternate" for n in alternate),
+                f"{file}: wrong hreflang links for {row.findtext(SM+'loc')}")
+
+
+def validate(root):
+    config = json.loads((root/"seo-publication.json").read_text(encoding="utf-8"))
+    mode = config["publication"]
+    require(mode in ("preopen", "public"), f"Unknown publication mode: {mode}")
+    public = mode == "public"
+    base = config["siteUrl"]
+    require(base.startswith("https://") and base.endswith("/"), "Invalid config siteUrl")
+    urls = {lang: base if lang == "ja" else base+filename for lang, filename in PAGES.items()}
+    expected_alt = dict(urls, **{"x-default": urls["ja"]})
+    menu = (root/"menu-data.js").read_text(encoding="utf-8")
+    items = json.loads(re.search(r"window\.MENU_DATA\s*=\s*(\[.*?\]);", menu, re.S).group(1))
+    require(items, "Menu data is empty")
+    beef = sum(item["category"] == "beef" for item in items)
+    seen_titles, seen_desc = set(), set()
+    image_url = base+"assets/seo-og.jpg"
+
+    for lang, filename in PAGES.items():
+        path = root/filename
+        content = path.read_text(encoding="utf-8")
+        page = Scan()
+        page.feed(content)
+        def check(condition, what):
+            require(condition, f"{filename}: {what}")
+        def one_meta(key):
+            values = page.metadata.get(key, [])
+            check(len(values)==1 and bool(values[0].strip()), f"{key}: expected 1 populated tag, got {len(values)}")
+            return values[0]
+        check(page.lang == lang, f"Wrong document lang: {page.lang!r}")
+        check(page.selected == [lang], f"Wrong initially selected language: {page.selected}")
+        check(len(page.title)==1 and bool(page.title[0]) and page.title[0] not in seen_titles, "Missing/duplicate localized title")
+        seen_titles.add(page.title[0])
+        desc = one_meta("description")
+        check(desc not in seen_desc, "Description not localized")
+        seen_desc.add(desc)
+        directives = {part.strip().lower() for part in one_meta("robots").split(",")}
+        check("follow" in directives and "nofollow" not in directives, "Crawler follows requirement not met")
+        check(("index" in directives and "noindex" not in directives) if public else ("noindex" in directives and "index" not in directives),
+              f"Meta robots does not match publication={mode}")
+        canonical = [a.get("href") for a in page.links if "canonical" in a.get("rel", "").split()]
+        check(canonical == [urls[lang]], f"Expected self canonical, got {canonical}")
+        alternate = [a for a in page.links if "alternate" in a.get("rel", "").split() and "hreflang" in a]
+        check(len(alternate)==len(expected_alt) and
+              {a["hreflang"]:a.get("href") for a in alternate}==expected_alt, "Incorrect reciprocal hreflang")
+        footer = [a for a in page.langlinks if a.get("hreflang") in PAGES]
+        check(len(footer)==len(PAGES) and {a.get("hreflang"):urljoin(urls[lang],a.get("href","")) for a in footer}==urls,
+              "Missing usable four-language links")
+        check([a.get("hreflang") for a in footer if a.get("aria-current")=="page"]==[lang], "Current locale marker missing")
+        for key,value in {
+            "og:type":"website", "og:url":urls[lang], "og:locale":LOCALES[lang],
+            "og:image":image_url, "og:image:secure_url":image_url, "og:image:type":"image/jpeg",
+            "og:image:width":"1200", "og:image:height":"630", "twitter:card":"summary_large_image",
+            "twitter:image":image_url, "og:description":desc, "twitter:description":desc
+        }.items():
+            check(one_meta(key)==value, f"{key}: does not match expected value")
+        for key in ("og:title", "og:site_name", "og:image:alt", "twitter:title", "twitter:image:alt"):
+            one_meta(key)
+        check(set(page.metadata["og:locale:alternate"])==set(LOCALES.values())-{LOCALES[lang]} and
+              len(page.metadata["og:locale:alternate"])==len(PAGES)-1, "Wrong alternate social locales")
+        check("naeba-yakiniku.leeee333333.chatgpt.site" not in content, "Legacy OG URL remains")
+        check(len(page.schemas)==1 and page.schemas[0].get("@context")=="https://schema.org", "Missing/invalid JSON-LD")
+        graph=page.schemas[0].get("@graph", [])
+        by_type={node.get("@type"):node for node in graph}
+        check(len(graph)==3 and set(by_type)=={"Restaurant","WebSite","WebPage"}, "Wrong graph types")
+        restaurant=by_type["Restaurant"]
+        info=config["restaurant"]
+        check(restaurant.get("name")==info["name"] and restaurant.get("alternateName")==info["alternateName"] and
+              restaurant.get("url")==base and restaurant.get("@id")==base+"#restaurant" and
+              restaurant.get("hasMap")==info["mapUrl"] and restaurant.get("hasMenu")==base+"#menu", "Restaurant identity/links mismatch")
+        address=restaurant.get("address", {})
+        check(address.get("@type")=="PostalAddress" and all(address.get(key)==info[key] for key in
+              ("postalCode","addressRegion","addressLocality","streetAddress","addressCountry")), "Restaurant address mismatch")
+        check(bool(restaurant.get("servesCuisine")), "Missing cuisine in Restaurant data")
+        # Unverified business fields are forbidden until this validator is
+        # intentionally updated together with verified facts.
+        check(not PROVISIONAL_STATUS_FIELDS.intersection(restaurant), "Unverified operating field in Restaurant data")
+        webpage=by_type["WebPage"]
+        check(webpage.get("inLanguage")==lang and webpage.get("url")==urls[lang] and
+              webpage.get("name")==page.title[0] and webpage.get("description")==desc and
+              webpage.get("mainEntity", {}).get("@id")==restaurant["@id"] and
+              webpage.get("primaryImageOfPage",{}).get("url")==image_url, "WebPage details mismatch")
+        check(set(by_type["WebSite"].get("inLanguage", []))==set(PAGES), "WebSite language list mismatch")
+        check(all(n==1 for n in page.ids.values()), f"Duplicate ids: {[k for k,n in page.ids.items() if n>1]}")
+        for required_id in ("menu","access","visit","menu-results","lang-toggle","seo-menu-fallback"):
+            check(page.ids[required_id]==1, f"Missing required id: {required_id}")
+        check(page.menu_cards==beef, f"Static default beef category has {page.menu_cards}, expected {beef}")
+        check(page.fallback_count==len(items), f"JS-disabled menu has {page.fallback_count}, expected {len(items)}")
+        expected_names = Counter(item.get(NAME_FIELDS[lang]) or item["name"] for item in items)
+        actual_names = Counter(entry.rsplit(" — ",1)[0] for entry in page.fallback_entries)
+        check(actual_names == expected_names, "JS-disabled menu names differ from current locale data")
+        print(f"PASS {filename}: {lang}, title/metadata, reciprocal language links, JSON-LD, {beef} static cards, {len(items)} fallback dishes")
+
+    robots=(root/"robots.txt").read_text(encoding="utf-8")
+    require("User-agent: *" in robots and "Allow: /" in robots and "Disallow: /" not in robots, "Robots file blocks crawling")
+    verify_sitemap(root/"seo/sitemap-launch.xml",urls)
+    if public:
+        require(f"Sitemap: {base}sitemap.xml" in robots, "Launch sitemap missing in robots file")
+        verify_sitemap(root/"sitemap.xml",urls)
+    else:
+        require("Sitemap:" not in robots and not (root/"sitemap.xml").exists(), "Pre-opening sitemap must not be advertised as active")
+    print(f"PASS robots/sitemap: publication={mode}, four-language XML validated")
+    asset=root/"assets/seo-og.jpg"
+    require(asset.is_file(), "Missing assets/seo-og.jpg")
+    require(jpeg_size(asset)==(1200,630), f"Wrong OG JPEG dimensions: {jpeg_size(asset)}")
+    print(f"PASS OG image: JPEG 1200×630, {asset.stat().st_size:,} bytes")
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", type=Path, default=ROOT)
+    args=p.parse_args()
+    try:
+        validate(args.root.resolve())
+    except (ValueError, KeyError, OSError, ET.ParseError) as exc:
+        p.exit(1, f"FAIL: {exc}\n")
+    print("All local SEO validation checks passed.")
+if __name__=="__main__":
+    main()
