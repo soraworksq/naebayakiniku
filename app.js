@@ -7,6 +7,10 @@
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const yen = value => `¥${Number(value).toLocaleString('ja-JP')}`;
+  // Base amounts are tax-exclusive; match the grand menu's whole-yen round-down.
+  const withTax = base => Math.floor(base * 110 / 100);
+  const taxCaption = value => t(`（税込${yen(value)}）`, `(${yen(value)} incl. tax)`, `（含税${yen(value)}）`, `（含稅${yen(value)}）`);
+  const pricePair = base => `${yen(base)}<small class="with-tax">${taxCaption(withTax(base))}</small>`;
   const clamp = (value, min, max) => Math.max(min, Math.min(max, Number.isFinite(Number(value)) ? Math.floor(Number(value)) : min));
   const storageKey = 'naeba-meal-list-v1';
   const languageKey = 'naeba-language-v1';
@@ -292,9 +296,9 @@
     "喜欢什么，就点什么。",
     "喜歡什麼，就點什麼。"
   ],
-  "From ¥799 kalbi to a little wagyu indulgence. Order à la carte to suit your appetite.": [
-    "从799日元的牛五花，到犒劳自己的和牛。单点自由选择，刚好满足今天的食欲。",
-    "從799日圓的牛五花，到犒勞自己的和牛。單點自由選擇，剛好滿足今天的食慾。"
+  "From kalbi to a little wagyu indulgence. Order à la carte to suit your appetite.": [
+    "从牛五花，到犒劳自己的和牛。单点自由选择，刚好满足今天的食欲。",
+    "從牛五花，到犒勞自己的和牛。單點自由選擇，剛好滿足今天的食慾。"
   ],
   "Good times belong around the grill.": [
     "围着同一张烤网，更添乐趣。",
@@ -312,17 +316,17 @@
     "为今天的滑雪时光，干杯。",
     "為今天的滑雪時光，乾杯。"
   ],
-  "Draft beer ¥750. Highballs and sours, too.": [
-    "生啤酒750日元，还有威士忌苏打和沙瓦。",
-    "生啤酒750日圓，還有威士忌蘇打和沙瓦。"
+  "Highballs and sours, too.": [
+    "还有威士忌苏打和沙瓦。",
+    "還有威士忌蘇打和沙瓦。"
   ],
   "Explore drinks": [
     "查看饮品菜单",
     "查看飲品菜單"
   ],
-  "Tax included. Soft drinks are also on the menu.": [
-    "价格含税，也提供软饮料。",
-    "價格含稅，也提供無酒精飲料。"
+  "Soft drinks are also on the menu.": [
+    "也提供软饮料。",
+    "也提供無酒精飲料。"
   ],
   "Meet us in Naeba.": [
     "雪山旁，等你来。",
@@ -477,9 +481,9 @@
     "每人参考金额",
     "每人參考金額"
   ],
-  "An estimate based on selected items only. Extra orders and any unconfirmed charges are not included.": [
-    "此金额为所选商品按人数平摊的估算，不含追加点单及尚未确定的费用。",
-    "此金額為所選商品按人數平攤的估算，不含追加點餐及尚未確定的費用。"
+  "Estimated by adding the tax-inclusive price of each selected item. Extra orders and unconfirmed charges are not included.": [
+    "按每件商品的含税价格合计估算，不含追加点单及尚未确定的费用。",
+    "按每件商品的含稅價格合計估算，不含追加點餐及尚未確定的費用。"
   ],
   "Copy my picks": [
     "复制清单",
@@ -849,9 +853,9 @@
     "甜品",
     "甜點"
   ],
-  "Prices are planned, tax-inclusive prices. Photos are serving concepts. Confirm allergy information before service begins.": [
-    "所示为暂定含税价格。图片仅供参考。请在开始供应前确认过敏原信息。",
-    "所示為暫定含稅價格。圖片僅供參考。請在開始供應前確認過敏原資訊。"
+  "Photos are serving concepts. Confirm allergy information before service begins.": [
+    "图片仅供参考。请在开始供应前确认过敏原信息。",
+    "圖片僅供參考。請在開始供應前確認過敏原資訊。"
   ]
 };
   const languages = ['ja', 'en', 'zh-Hans', 'zh-Hant'];
@@ -949,7 +953,7 @@
           ${photo}<span class="menu-item-body">${label}<span class="menu-item-title">${esc(nameOf(item))}</span>
           <span class="menu-item-en" lang="${lang === 'en' ? 'ja' : 'en'}">${esc(lang === 'en' ? item.name : item.en)}</span>
           <span class="menu-item-detail">${esc(portionOf(item))}</span>
-          <span class="menu-item-bottom"><span class="menu-item-price">${yen(item.price)}<small>${t('税込', 'incl. tax')}</small></span></span></span>
+          <span class="menu-item-bottom"><span class="menu-item-price">${pricePair(item.price)}</span></span></span>
         </button>
         <button class="item-add" type="button" data-add="${esc(item.id)}" aria-label="${esc(nameOf(item))}${t('を食べたいリストに追加', ': add to my meal list')}">${plus}</button>
       </article>`;
@@ -971,9 +975,9 @@
       <p class="product-english" lang="${lang === 'en' ? 'ja' : 'en'}">${esc(lang === 'en' ? item.name : item.en)}</p>
       <p class="product-detail">${esc(portionOf(item))}</p>
 
-      <p class="product-price">${yen(item.price)} <small>${t('税込', 'incl. tax')}</small></p>
+      <p class="product-price">${pricePair(item.price)}</p>
       <button class="product-add btn btn-red" type="button" data-add="${esc(item.id)}">${plus}<span>${t('食べたいリストに追加', 'Add to my meal list')}</span></button>
-      <p class="product-note">${t('表示価格は計画中の税込価格です。写真は盛り付けのイメージです。アレルギー情報は提供開始前にご確認ください。', 'Prices are planned, tax-inclusive prices. Photos are serving concepts. Confirm allergy information before service begins.')}</p>
+      <p class="product-note">${t('写真は盛り付けのイメージです。アレルギー情報は提供開始前にご確認ください。', 'Photos are serving concepts. Confirm allergy information before service begins.')}</p>
       ${item.category === 'drinks' && /大|メガ/.test(item.detail) ? `<p class="product-note">${t('食べたいリストには通常サイズの価格で追加されます。', 'The meal list uses the regular-size price.')}</p>` : ''}</div>`;
     $('product-dialog')?.setAttribute('aria-labelledby', 'product-title');
   }
@@ -1010,7 +1014,7 @@
   }
 
   function total() {
-    return Object.entries(meal).reduce((sum, [id, quantity]) => sum + (byId.get(id)?.price || 0) * quantity, 0);
+    return Object.entries(meal).reduce((sum, [id, quantity]) => sum + withTax(byId.get(id)?.price || 0) * quantity, 0);
   }
 
   function renderList() {
@@ -1027,9 +1031,9 @@
     if (!$('list-items')) return;
     $('list-items').innerHTML = entries.map(([id, quantity]) => {
       const item = byId.get(id);
-      return `<div class="list-item" data-list-item="${esc(id)}"><div class="list-item-info"><h3 class="list-item-name">${esc(nameOf(item))}</h3><p class="list-item-detail">${item.detail ? esc(portionOf(item)) + ' · ' : ''}${yen(item.price)}</p></div>
+      return `<div class="list-item" data-list-item="${esc(id)}"><div class="list-item-info"><h3 class="list-item-name">${esc(nameOf(item))}</h3><p class="list-item-detail">${item.detail ? esc(portionOf(item)) + ' · ' : ''}${yen(item.price)} ${taxCaption(withTax(item.price))}</p></div>
       <button class="remove-item" type="button" data-remove="${esc(id)}" aria-label="${esc(nameOf(item))}${t('を削除', ': remove')}">${remove}</button>
-      <div class="quantity-control"><button class="quantity-button" type="button" data-decrement="${esc(id)}" aria-label="${esc(nameOf(item))}${t('の数量を減らす', ': decrease quantity')}">${minus}</button><span aria-label="${t('数量', 'Quantity')}">${quantity}</span><button class="quantity-button" type="button" data-increment="${esc(id)}" ${quantity >= 99 ? 'disabled' : ''} aria-label="${esc(nameOf(item))}${t('の数量を増やす', ': increase quantity')}">${plus}</button></div><strong class="list-item-price">${yen(item.price * quantity)}</strong></div>`;
+      <div class="quantity-control"><button class="quantity-button" type="button" data-decrement="${esc(id)}" aria-label="${esc(nameOf(item))}${t('の数量を減らす', ': decrease quantity')}">${minus}</button><span aria-label="${t('数量', 'Quantity')}">${quantity}</span><button class="quantity-button" type="button" data-increment="${esc(id)}" ${quantity >= 99 ? 'disabled' : ''} aria-label="${esc(nameOf(item))}${t('の数量を増やす', ': increase quantity')}">${plus}</button></div><strong class="list-item-price">${yen(withTax(item.price) * quantity)}</strong></div>`;
     }).join('');
   }
 
@@ -1081,6 +1085,18 @@
     $('main-nav')?.setAttribute('aria-label', t('メインナビゲーション', 'Main navigation'));
     document.querySelectorAll('.dialog-close').forEach(button => button.setAttribute('aria-label', t('閉じる', 'Close')));
     document.querySelectorAll('.list-open').forEach(button => button.setAttribute('aria-label', t('食べたいリストを開く', 'Open my picks')));
+    document.querySelectorAll('[data-display-price]').forEach(element => {
+      const item = byId.get(element.dataset.displayPrice);
+      if (item) element.textContent = yen(item.price);
+    });
+    document.querySelectorAll('[data-base-number]').forEach(element => {
+      const item = byId.get(element.dataset.baseNumber);
+      if (item) element.textContent = item.price.toLocaleString('ja-JP');
+    });
+    document.querySelectorAll('[data-tax-amount]').forEach(element => {
+      const item = byId.get(element.dataset.taxAmount);
+      if (item) element.textContent = taxCaption(withTax(item.price));
+    });
     renderTabs();
     renderMenu();
     document.querySelectorAll('[data-detail]').forEach(button => {
@@ -1097,7 +1113,7 @@
     const lines = [t('焼肉うるとら｜食べたいリスト', 'YAKINIKU ULTRA | My meal list')];
     Object.entries(meal).forEach(([id, quantity]) => {
       const item = byId.get(id);
-      if (item) lines.push(`${nameOf(item)} × ${quantity}  ${yen(item.price * quantity)}`);
+      if (item) lines.push(`${nameOf(item)} × ${quantity}  ${yen(withTax(item.price) * quantity)}`);
     });
     lines.push('', t(`合計目安（税込）：${yen(total())}`, `Estimated total (incl. tax): ${yen(total())}`, `预计合计（含税）：${yen(total())}`, `預估合計（含稅）：${yen(total())}`));
     lines.push(t(`${people}人で1人あたり約${yen(Math.ceil(total() / people))}`, `For ${people}: approx. ${yen(Math.ceil(total() / people))} per person`, `${people}人分享，每人约${yen(Math.ceil(total() / people))}`, `${people}人分享，每人約${yen(Math.ceil(total() / people))}`));

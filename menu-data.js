@@ -208,7 +208,7 @@ window.MENU_DATA = [
     "category": "beef",
     "name": "盛り合わせA（牛カルビ・国産豚バラ・鶏せせり）",
     "en": "Platter A (beef kalbi, Japanese pork belly & chicken neck)",
-    "price": 2499,
+    "price": 1899,
     "detail": "",
     "tag": "",
     "image": "f021-gm1216.webp",
