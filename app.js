@@ -797,9 +797,9 @@
     "牛五花、日本产猪五花、鸡颈肉",
     "牛五花、日本產豬五花、雞頸肉"
   ],
-  "55 dishes and 43 drinks. 98 choices in all.": [
-    "55款菜品，43款饮品，共98款。",
-    "55款餐點，43款飲品，共98款。"
+  "56 dishes and 43 drinks. 99 choices in all.": [
+    "56款菜品，43款饮品，共99款。",
+    "56款餐點，43款飲品，共99款。"
   ],
   "Platters are priced per plate.": [
     "※拼盘按盘计价。",
@@ -889,7 +889,9 @@
     return (lang === 'zh-Hans' ? hans : hant) ?? chinese[en]?.[lang === 'zh-Hans' ? 0 : 1] ?? en;
   };
   const nameOf = item => ({ en: item.en, 'zh-Hans': item.zhHans, 'zh-Hant': item.zhHant }[lang] || item.name);
-  const portionOf = item => t(item.detail, detailEnglish[item.detail] || item.detail);
+  const portionOf = item => item.id === 'F022'
+    ? t(item.detail, 'Wagyu kalbi, wasabi rib meat, deluxe kalbi & premium lean wagyu', '和牛五花、山葵牛肋条、特上和牛五花、上等和牛瘦肉', '和牛五花、山葵牛肋條、特上和牛五花、上等和牛赤身')
+    : t(item.detail, detailEnglish[item.detail] || item.detail);
   const tagOf = item => t(item.tag, tagEnglish[item.tag] || item.tag);
   const categoryOf = key => {
     const category = categories.find(c => c[0] === key);
