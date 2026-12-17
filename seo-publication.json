@@ -15,6 +15,12 @@
     "opens": "16:30",
     "closes": "23:30",
     "lastOrder": "23:00",
-    "acceptsReservations": true
+    "acceptsReservations": true,
+    "seasonEnd": null,
+    "paymentAccepted": [
+      "Credit cards",
+      "Electronic payments",
+      "QR code payments"
+    ]
   }
 }

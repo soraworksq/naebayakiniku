@@ -218,7 +218,23 @@ def validate(root):
         # intentionally updated together with verified facts.
         check(not PROVISIONAL_STATUS_FIELDS.intersection(restaurant), "Unverified operating field in Restaurant data")
         hours=restaurant.get("openingHoursSpecification", [])
-        check(hours==[{"@type":"OpeningHoursSpecification","opens":info["opens"],"closes":info["closes"],"validFrom":info["openingDay"]}], "Wrong opening hours or unconfirmed regular weekdays")
+        if info.get("seasonEnd"):
+            check(hours==[{"@type":"OpeningHoursSpecification","opens":info["opens"],"closes":info["closes"],
+                      "dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+                      "validFrom":info["openingDay"], "validThrough":info["seasonEnd"]}], "Incorrect seasonal schedule")
+        else:
+            check("openingHoursSpecification" not in restaurant, "Cannot publish unbounded hours for a seasonal restaurant")
+        check(restaurant.get("paymentAccepted")==info["paymentAccepted"], "Incorrect payment methods")
+        check(restaurant.get("description")==desc, "Missing seasonal restaurant description")
+        rendered_access=re.sub(r"<[^>]*>", "",content.split('<div class="access-info">',1)[1].split('</dl>',1)[0])
+        season, card, electronic, qr, lot={
+            "ja":("スキーシーズン限定・期間中無休","クレジットカード","電子決済","QRコード決済","砂利の駐車場"),
+            "en":("Open daily during ski season only","Credit cards","electronic payments","QR code payments","gravel lot"),
+            "zh-Hans":("仅在滑雪季营业，期间每天营业","信用卡","电子支付","扫码支付","碎石停车场"),
+            "zh-Hant":("僅於滑雪季營業，期間天天營業","信用卡","電子支付","掃碼支付","碎石停車場")
+        }[lang]
+        check(all(key in rendered_access for key in (season,card,electronic,qr,"ゲストハウスハイジ",lot)), "Localized access details incomplete")
+        check(season.split("・")[0] in desc, "Season missing from search description")
         check(restaurant.get("telephone")==info["telephone"] and restaurant.get("acceptsReservations") is True, "Phone booking data missing")
         check(content.count('href="tel:'+info["telephone"]+'"')>=3 and 'datetime="'+info["openingDay"]+'"' in content, "Phone CTA or opening date missing")
         check(not any(old in content for old in ("COMING SOON","オープン準備中","提案メニュー","pre-opening menu","former Yakiniku","menu-photos.js?")), "Obsolete pre-launch text or photo bundle")

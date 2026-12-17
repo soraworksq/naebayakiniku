@@ -839,10 +839,6 @@
     "电话预约",
     "電話訂位"
   ],
-  "Grand opening on December 18, 2026.\n4:30–11:30 pm · Last orders at 11 pm. Phone bookings only.": [
-    "2026年12月18日开业。\n16:30–23:30（最后点餐 23:00），仅接受电话预约。",
-    "2026年12月18日開幕。\n16:30–23:30（最後點餐 23:00），僅接受電話訂位。"
-  ],
   "Call +81 50-1786-1515": [
     "电话预约 +81 50-1786-1515",
     "電話訂位 +81 50-1786-1515"
@@ -878,6 +874,34 @@
   "Photos are illustrative. Please check with staff about allergies before ordering.": [
     "图片仅供参考。如有食物过敏，请在点餐前向店员确认。",
     "圖片僅供參考。如有食物過敏，請在點餐前向店員確認。"
+  ],
+  "Season": [
+    "营业季节",
+    "營業期間"
+  ],
+  "Open daily during ski season only": [
+    "仅在滑雪季营业，期间每天营业",
+    "僅於滑雪季營業，期間天天營業"
+  ],
+  "Payment": [
+    "支付方式",
+    "付款方式"
+  ],
+  "Credit cards, electronic payments and QR code payments": [
+    "信用卡、电子支付、扫码支付",
+    "信用卡、電子支付、掃碼支付"
+  ],
+  "Parking": [
+    "停车场",
+    "停車場"
+  ],
+  "You can park in the gravel lot at nearby Guest House Heidi (ゲストハウスハイジ).": [
+    "可使用附近「ゲストハウスハイジ」的碎石停车场。",
+    "可使用附近「ゲストハウスハイジ」的碎石停車場。"
+  ],
+  "Open daily during ski season only.\n4:30–11:30 pm · Last orders at 11 pm. Phone bookings only.": [
+    "仅在滑雪季营业，期间每天营业。\n16:30–23:30（最后点餐 23:00），仅接受电话预约。",
+    "僅於滑雪季營業，期間天天營業。\n16:30–23:30（最後點餐 23:00），僅接受電話訂位。"
   ]
 };
   const languages = ['ja', 'en', 'zh-Hans', 'zh-Hant'];

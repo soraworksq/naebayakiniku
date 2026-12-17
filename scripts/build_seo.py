@@ -6,6 +6,7 @@ import argparse
 import html
 import json
 from pathlib import Path
+from datetime import date
 import re
 from xml.etree import ElementTree as ET
 from localize import localize_html
@@ -15,7 +16,7 @@ LANGS = {
     "ja": {
         "file": "index.html", "path": "", "locale": "ja_JP", "label": "日本語",
         "title": "焼肉うるとら｜苗場スキー場周辺の焼肉店・メニューと電話予約",
-        "description": "新潟県湯沢町・苗場の焼肉うるとらは、J-TRIP 本館2階。牛カルビや黒毛和牛の盛り合わせ、盛岡冷麺を囲んで、スキーの後の夕食を。営業時間は16:30〜23:30（L.O. 23:00）。ご予約はお電話で 050-1786-1515。",
+        "description": "新潟県湯沢町・苗場の焼肉うるとらはスキーシーズン限定、期間中は無休です。J-TRIP 本館2階で黒毛和牛や牛カルビを。16:30〜23:30（L.O. 23:00）。電話予約は050-1786-1515。駐車場のご案内と税込メニューはこちら。",
         "og_title": "苗場の焼肉｜焼肉うるとら YAKINIKU ULTRA",
         "image_alt": "焼き上がる牛カルビのイメージ",
         "footer_label": "言語を選択"
@@ -23,7 +24,7 @@ LANGS = {
     "en": {
         "file": "en.html", "path": "en.html", "locale": "en_US", "label": "English",
         "title": "Yakiniku Ultra | Japanese BBQ in Naeba, Yuzawa, Niigata",
-        "description": "Japanese BBQ near Naeba Ski Resort in Yuzawa, Niigata. See the wagyu menu, prices and directions. Hours 4:30–11:30 pm. Phone reservations at +81 50-1786-1515.",
+        "description": "Japanese BBQ near Naeba Ski Resort, Yuzawa. Open daily during ski season only, 4:30–11:30 pm. Menu, parking and directions. Call +81 50-1786-1515 to book.",
         "og_title": "Yakiniku Ultra | Naeba Japanese BBQ",
         "image_alt": "An illustrative image of beef kalbi grilling",
         "footer_label": "Choose language"
@@ -31,7 +32,7 @@ LANGS = {
     "zh-Hans": {
         "file": "zh-hans.html", "path": "zh-hans.html", "locale": "zh_CN", "label": "简体中文",
         "title": "苗场日式烤肉｜焼肉うるとら Yakiniku Ultra｜新潟汤泽",
-        "description": "新潟县汤泽町苗场滑雪场附近的日式烤肉店，位于 J-TRIP 主楼2层。查看黑毛和牛拼盘、冷面、含税价格和交通路线。营业时间 16:30–23:30（最后点餐 23:00），仅接受电话预约 +81 50-1786-1515。",
+        "description": "苗场滑雪场附近的日式烤肉店，仅在滑雪季营业，期间每天营业。16:30–23:30（最后点餐 23:00）。查看黑毛和牛菜单、含税价格和停车信息。仅接受电话预约 +81 50-1786-1515。",
         "og_title": "苗场日式烤肉｜焼肉うるとら Yakiniku Ultra",
         "image_alt": "烤制牛五花的示意图片",
         "footer_label": "选择语言"
@@ -39,7 +40,7 @@ LANGS = {
     "zh-Hant": {
         "file": "zh-hant.html", "path": "zh-hant.html", "locale": "zh_TW", "label": "繁體中文",
         "title": "苗場日式燒肉｜焼肉うるとら Yakiniku Ultra｜新潟湯澤",
-        "description": "新潟縣湯澤町苗場滑雪場附近的日式燒肉店，位於 J-TRIP 主樓2樓。查看黑毛和牛拼盤、冷麵、含稅價格與交通路線。營業時間 16:30–23:30（最後點餐 23:00），僅接受電話訂位 +81 50-1786-1515。",
+        "description": "苗場滑雪場附近的日式燒肉店，僅於滑雪季營業，期間天天營業。16:30–23:30（最後點餐 23:00）。查看黑毛和牛菜單、含稅價格與停車資訊。僅接受電話訂位 +81 50-1786-1515。",
         "og_title": "苗場日式燒肉｜焼肉うるとら Yakiniku Ultra",
         "image_alt": "烤製牛五花的示意圖片",
         "footer_label": "選擇語言"
@@ -79,8 +80,7 @@ def seo_head(config, lang, public):
              "hasMap": details["mapUrl"], "hasMenu":base+"#menu",
              "image":[base+"assets/hero.webp", base+"assets/f021-gm1216.webp"],
              "telephone":details["telephone"], "acceptsReservations":details["acceptsReservations"],
-             "openingHoursSpecification":[{"@type":"OpeningHoursSpecification",
-                  "opens":details["opens"],"closes":details["closes"],"validFrom":details["openingDay"]}]},
+             "description":current["description"], "paymentAccepted":details["paymentAccepted"]},
             {"@type":"WebSite", "@id":base+"#website", "url":base, "name":details["name"],
              "alternateName":details["alternateName"], "inLanguage":list(LANGS), "publisher":{"@id":base+"#restaurant"}},
             {"@type":"WebPage", "@id":url+"#webpage", "url":url, "name":current["title"],
@@ -89,6 +89,17 @@ def seo_head(config, lang, public):
              "primaryImageOfPage":{"@type":"ImageObject", "url":image, "width":1200,"height":630,"caption":current["image_alt"]}}
         ]
     }
+    # A start date alone could be read as a year-round daily schedule.
+    # Publish exact seasonal dates only once the final operating day is known.
+    if details.get("seasonEnd"):
+        if date.fromisoformat(details["seasonEnd"]) < date.fromisoformat(details["openingDay"]):
+            raise ValueError("The season cannot end before opening day")
+        schema["@graph"][0]["openingHoursSpecification"] = [{
+            "@type":"OpeningHoursSpecification",
+            "dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+            "opens":details["opens"], "closes":details["closes"],
+            "validFrom":details["openingDay"], "validThrough":details["seasonEnd"]
+        }]
     lines = [HEAD_START,
         "<title>"+esc(current["title"])+"</title>",
         meta("name", "description", current["description"]),
