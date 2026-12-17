@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://soraworksq.github.io/naebayakiniku/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soraworksq.github.io/naebayakiniku/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://soraworksq.github.io/naebayakiniku/en.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://soraworksq.github.io/naebayakiniku/zh-hans.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://soraworksq.github.io/naebayakiniku/zh-hant.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soraworksq.github.io/naebayakiniku/" />
+  </url>
+  <url>
+    <loc>https://soraworksq.github.io/naebayakiniku/en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soraworksq.github.io/naebayakiniku/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://soraworksq.github.io/naebayakiniku/en.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://soraworksq.github.io/naebayakiniku/zh-hans.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://soraworksq.github.io/naebayakiniku/zh-hant.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soraworksq.github.io/naebayakiniku/" />
+  </url>
+  <url>
+    <loc>https://soraworksq.github.io/naebayakiniku/zh-hans.html</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soraworksq.github.io/naebayakiniku/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://soraworksq.github.io/naebayakiniku/en.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://soraworksq.github.io/naebayakiniku/zh-hans.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://soraworksq.github.io/naebayakiniku/zh-hant.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soraworksq.github.io/naebayakiniku/" />
+  </url>
+  <url>
+    <loc>https://soraworksq.github.io/naebayakiniku/zh-hant.html</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soraworksq.github.io/naebayakiniku/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://soraworksq.github.io/naebayakiniku/en.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://soraworksq.github.io/naebayakiniku/zh-hans.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://soraworksq.github.io/naebayakiniku/zh-hant.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soraworksq.github.io/naebayakiniku/" />
+  </url>
+</urlset>

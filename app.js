@@ -81,7 +81,7 @@
     "Drinks"
   ]
 ];
-  const photoURL = file => window.FOOD_PHOTOS?.[file] || 'assets/' + file;
+  const photoURL = file => 'assets/' + file;
   document.querySelectorAll('[data-food]').forEach(img => { img.src = photoURL(img.dataset.food); });
   const plus = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   const minus = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14"/></svg>';
@@ -103,14 +103,13 @@
   };
   const tagEnglish = { 'ノンアルコール': 'Alcohol-free', '新潟県産': 'From Niigata' };
   const chinese = {
-  "On the rocks, with water or with soda": ["可加冰、兑水或兑苏打", "可加冰、加水或加蘇打水"],
+  "On the rocks, with water or with soda": [
+    "可加冰、兑水或兑苏打",
+    "可加冰、加水或加蘇打水"
+  ],
   "Skip to content": [
     "跳转到正文",
     "跳至主要內容"
-  ],
-  "A new place to gather over yakiniku in Naeba. Opening details coming soon.": [
-    "在苗场，轻松相聚吃烤肉。新店开业筹备中。",
-    "在苗場，輕鬆相聚吃燒肉。新店開幕籌備中。"
   ],
   "Our story": [
     "我们的烤肉",
@@ -131,10 +130,6 @@
   "My picks": [
     "想吃清单",
     "想吃清單"
-  ],
-  "Opening info": [
-    "营业与预约",
-    "營業與訂位"
   ],
   "After the slopes,": [
     "滑雪之后，",
@@ -276,10 +271,6 @@
     "清除搜索",
     "清除搜尋"
   ],
-  "This is a proposed pre-opening menu. Products, prices and ingredients may change before opening.": [
-    "※本菜单为开业筹备阶段的提案。商品、价格及原料可能在正式营业时调整。",
-    "※本菜單為開幕籌備階段的提案。商品、價格及原料可能在正式營業時調整。"
-  ],
   "A day to remember.": [
     "特别的一天，",
     "特別的一天，"
@@ -288,10 +279,6 @@
     "也能轻松相聚。",
     "也能輕鬆相聚。"
   ],
-  "Whether you spent all day on the slopes\nor took it easy at your lodge,\nend the day around a table together.": [
-    "无论从早开始尽情滑雪，\n还是在住处悠闲度过一天。\n一天结束时，来这里轻松相聚。",
-    "無論從早開始盡情滑雪，\n還是在住處悠閒度過一天。\n一天結束時，來這裡輕鬆相聚。"
-  ],
   "Your favorites, your way.": [
     "喜欢什么，就点什么。",
     "喜歡什麼，就點什麼。"
@@ -299,10 +286,6 @@
   "From kalbi to a little wagyu indulgence. Order à la carte to suit your appetite.": [
     "从牛五花，到犒劳自己的和牛。单点自由选择，刚好满足今天的食欲。",
     "從牛五花，到犒勞自己的和牛。單點自由選擇，剛好滿足今天的食慾。"
-  ],
-  "Good times belong around the grill.": [
-    "围着同一张烤网，更添乐趣。",
-    "圍著同一張烤網，更添樂趣。"
   ],
   "Share a platter and the day's best runs. Even the time spent grilling becomes part of the trip.": [
     "分享一盘烤肉，聊聊今天滑雪的精彩瞬间。烤肉和等待的时光，也成为旅途的回忆。",
@@ -356,7 +339,6 @@
     "焼肉うるとら",
     "焼肉うるとら"
   ],
-
   "Address": [
     "地址",
     "地址"
@@ -368,10 +350,6 @@
   "Copy address": [
     "复制地址",
     "複製地址"
-  ],
-  "Opening": [
-    "开业日期",
-    "開幕日期"
   ],
   "To be announced": [
     "确定后另行公布",
@@ -385,14 +363,6 @@
     "驾车到店",
     "開車到店"
   ],
-  "Parking details will be announced before opening": [
-    "停车场详情将在确定后公布",
-    "停車場詳情將在確定後公布"
-  ],
-  "Check Google Maps for directions from the ski area or your accommodation.": [
-    "从滑雪场或住宿地点前来的路线，请在Google地图中确认。",
-    "從滑雪場或住宿地點前來的路線，請在Google地圖中確認。"
-  ],
   "Before you visit.": [
     "到店之前。",
     "到店之前。"
@@ -405,10 +375,6 @@
     "可以确认过敏原信息吗？",
     "可以確認過敏原資訊嗎？"
   ],
-  "Ingredient and allergen information is being confirmed. Please check with the restaurant after opening rather than relying on dish names. Shared kitchen equipment means cross-contact cannot be completely ruled out.": [
-    "原料及过敏原信息目前正在确认中。请勿仅凭菜名判断，请在正式营业后向店铺确认。由于使用同一厨房及烹饪器具，无法完全避免过敏原交叉接触。",
-    "原料及過敏原資訊目前正在確認中。請勿僅憑菜名判斷，請在正式營業後向店舖確認。由於使用同一廚房及烹調器具，無法完全避免過敏原交叉接觸。"
-  ],
   "Does My picks place an order?": [
     "“想吃清单”可以下单吗？",
     "「想吃清單」可以點餐嗎？"
@@ -417,25 +383,9 @@
     "想吃清单用于到店前挑选菜品和估算预算，不会发送订单或预约。添加菜品后，可查看含税总额及按人数平摊的参考金额。",
     "想吃清單用於到店前挑選餐點和估算預算，不會傳送訂單或訂位。加入餐點後，可查看含稅總額及按人數平攤的參考金額。"
   ],
-  "Can I make a reservation?": [
-    "可以预约吗？",
-    "可以訂位嗎？"
-  ],
-  "Reservations are not open yet. We will announce opening dates, reservation options and contact information here once confirmed.": [
-    "目前仍在筹备开业，尚未接受预约。营业日期、预约方式及联系方式确定后，将在本网站公布。",
-    "目前仍在籌備開幕，尚未接受訂位。營業日期、訂位方式及聯絡資訊確定後，將在本網站公布。"
-  ],
   "Make yakiniku part of your Naeba trip.": [
     "下一次苗场之旅，别忘了烤肉。",
     "下一次苗場之旅，別忘了燒肉。"
-  ],
-  "We are getting ready to welcome you.\nOpening dates and reservation details will be announced here.": [
-    "我们正在筹备开业。\n开业日期及预约方式确定后，将在这里公布。",
-    "我們正在籌備開幕。\n開幕日期及訂位方式確定後，將在這裡公布。"
-  ],
-  "Get a taste of the menu": [
-    "提前看看菜单",
-    "提前看看菜單"
   ],
   "Open my picks": [
     "打开想吃清单",
@@ -496,10 +446,6 @@
   "Saved on this device only. No order or reservation is sent.": [
     "清单仅保存在本设备中，不会发送订单或预约。",
     "清單僅儲存在本裝置中，不會傳送訂單或訂位。"
-  ],
-  "This site presents a proposed new restaurant. It is not the operating website or booking service for the former Yakiniku Kenji.": [
-    "本网站介绍新店开业筹备计划，并非原“焼肉けんじ”的营业网站或预约渠道。",
-    "本網站介紹新店開幕籌備計畫，並非原「焼肉けんじ」的營業網站或訂位管道。"
   ],
   "Your picks and language preference are stored locally in this browser. We do not ask for names or phone numbers, or send order or reservation data. You can clear your picks in the list.": [
     "“想吃清单”和语言设置保存在当前浏览器的本地存储中。无需输入姓名、电话号码等信息，也不会发送订单或预约数据。您可以在清单中清除已选商品。",
@@ -576,10 +522,6 @@
   "YAKINIKU ULTRA | My meal list": [
     "焼肉うるとら｜想吃清单",
     "焼肉うるとら｜想吃清單"
-  ],
-  "Planned menu and prices. This list does not place an order or reservation.": [
-    "※菜单与价格仍在计划中。本清单不会发送订单或预约。",
-    "※菜單與價格仍在規劃中。本清單不會傳送訂單或訂位。"
   ],
   "Meal list copied": [
     "已复制想吃清单",
@@ -821,10 +763,6 @@
     "没有单独的儿童菜单，可选择小份米饭、蛋花汤、香肠或冰淇淋等。",
     "沒有獨立的兒童菜單，可選擇小碗白飯、蛋花湯、香腸或冰淇淋等。"
   ],
-  "Yakiniku Ultra is preparing to open. Menu and prices are proposed. Some images are AI-generated.": [
-    "本网站介绍正在筹备开业的“焼肉うるとら”。菜单与价格为暂定，部分图片由AI生成。",
-    "本網站介紹正在籌備開幕的「焼肉うるとら」。菜單與價格為暫定，部分圖片由AI生成。"
-  ],
   " plate": [
     "盘",
     "盤"
@@ -853,13 +791,98 @@
     "甜品",
     "甜點"
   ],
-  "Photos are serving concepts. Confirm allergy information before service begins.": [
-    "图片仅供参考。请在开始供应前确认过敏原信息。",
-    "圖片僅供參考。請在開始供應前確認過敏原資訊。"
+  "Draft beer": [
+    "生啤酒",
+    "生啤酒"
+  ],
+  "Naeba · Friday, December 18, 2026": [
+    "2026年12月18日（周五）苗场开业",
+    "2026年12月18日（週五）苗場開幕"
+  ],
+  "Opening date": [
+    "开业日期",
+    "開幕日期"
+  ],
+  "Friday, December 18, 2026": [
+    "2026年12月18日（周五）",
+    "2026年12月18日（週五）"
+  ],
+  "Menu items and prices may change depending on availability.": [
+    "※菜品和价格可能因供货情况而变动。",
+    "※餐點與價格可能因供貨狀況而變動。"
+  ],
+  "After a day at Naeba Ski Resort\nor a quiet afternoon at your lodge,\ngather around the grill for dinner.": [
+    "在苗场滑雪场尽情滑雪，\n或在旅馆悠闲度过午后，\n晚餐一起吃日式烤肉吧。",
+    "在苗場滑雪場盡情滑雪，\n或在旅館悠閒度過午後，\n晚餐一起吃日式燒肉吧。"
+  ],
+  "Use Google Maps for directions from Naeba Ski Resort or your accommodation.": [
+    "从苗场滑雪场或住宿地点出发，请使用 Google 地图查看路线。",
+    "從苗場滑雪場或住宿地點出發，請使用 Google 地圖查看路線。"
+  ],
+  "Good times belong around the grill.": [
+    "围着同一块烤盘，吃得更开心。",
+    "圍著同一塊烤盤，吃得更開心。"
+  ],
+  "If you have a food allergy, ask our staff before ordering. Shared kitchen equipment means we cannot rule out cross-contact.": [
+    "如有食物过敏，请在点餐前向店员确认。由于共用厨房和炊具，无法完全避免过敏原交叉接触。",
+    "如有食物過敏，請在點餐前向店員確認。由於共用廚房與烹調器具，無法完全避免過敏原交叉接觸。"
+  ],
+  "How can I reserve a table?": [
+    "如何订位？",
+    "如何訂位？"
+  ],
+  "Reservations are by phone only. Use the call button below to reserve a table.": [
+    "仅接受电话预约。请点击下方的电话预约按钮。",
+    "僅接受電話訂位。請點選下方的電話訂位按鈕。"
+  ],
+  "Call to book": [
+    "电话预约",
+    "電話訂位"
+  ],
+  "Grand opening on December 18, 2026.\\n4:30–11:30 pm · Last orders at 11 pm. Phone bookings only.": [
+    "2026年12月18日开业。\\n16:30–23:30（最后点餐 23:00），仅接受电话预约。",
+    "2026年12月18日開幕。\\n16:30–23:30（最後點餐 23:00），僅接受電話訂位。"
+  ],
+  "Call +81 50-1786-1515": [
+    "电话预约 +81 50-1786-1515",
+    "電話訂位 +81 50-1786-1515"
+  ],
+  "Yakiniku Ultra in Naeba, Yuzawa, Niigata. Some images are AI-generated.": [
+    "焼肉うるとら位于新潟县汤泽町苗场。部分图片由 AI 生成。",
+    "焼肉うるとら位於新潟縣湯澤町苗場。部分圖片由 AI 生成。"
+  ],
+  "This is the official website of Yakiniku Ultra, a Japanese BBQ restaurant in Naeba, Yuzawa, Niigata.": [
+    "这里是新潟县汤泽町苗场日式烤肉店「焼肉うるとら」的官方网站。",
+    "這裡是新潟縣湯澤町苗場日式燒肉店「焼肉うるとら」的官方網站。"
+  ],
+  "4:30–11:30 pm (last orders at 11 pm)": [
+    "16:30–23:30（最后点餐 23:00）",
+    "16:30–23:30（最後點餐 23:00）"
+  ],
+  "Reservations by phone only": [
+    "仅接受电话预约",
+    "僅接受電話訂位"
+  ],
+  "Phone reservations": [
+    "电话预约",
+    "電話訂位"
+  ],
+  "+81 50-1786-1515": [
+    "+81 50-1786-1515",
+    "+81 50-1786-1515"
+  ],
+  "This list does not place an order or reservation.": [
+    "此清单不会提交订单或预约。",
+    "此清單不會送出訂單或訂位。"
+  ],
+  "Photos are illustrative. Please check with staff about allergies before ordering.": [
+    "图片仅供参考。如有食物过敏，请在点餐前向店员确认。",
+    "圖片僅供參考。如有食物過敏，請在點餐前向店員確認。"
   ]
 };
   const languages = ['ja', 'en', 'zh-Hans', 'zh-Hant'];
-  let lang = 'ja';
+  // A shared language URL takes precedence over any previous preference.
+  const lang = languages.includes(document.documentElement.lang) ? document.documentElement.lang : 'ja';
   let activeCategory = 'beef';
   let query = '';
   let meal = {};
@@ -870,8 +893,6 @@
   let observer;
 
   try {
-    const savedLanguage = localStorage.getItem(languageKey);
-    if (languages.includes(savedLanguage)) lang = savedLanguage;
     const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
     if (saved && typeof saved === 'object') {
       people = clamp(saved.people || 2, 1, 12);
@@ -979,7 +1000,7 @@
 
       <p class="product-price">${pricePair(item.price)}</p>
       <button class="product-add btn btn-red" type="button" data-add="${esc(item.id)}">${plus}<span>${t('食べたいリストに追加', 'Add to my meal list')}</span></button>
-      <p class="product-note">${t('写真は盛り付けのイメージです。アレルギー情報は提供開始前にご確認ください。', 'Photos are serving concepts. Confirm allergy information before service begins.')}</p>
+      <p class="product-note">${t('写真はイメージです。アレルギーのある方はご注文前にご確認ください。', 'Photos are illustrative. Please check with staff about allergies before ordering.')}</p>
       ${item.category === 'drinks' && /大|メガ/.test(item.detail) ? `<p class="product-note">${t('食べたいリストには通常サイズの価格で追加されます。', 'The meal list uses the regular-size price.')}</p>` : ''}</div>`;
     $('product-dialog')?.setAttribute('aria-labelledby', 'product-title');
   }
@@ -1059,7 +1080,6 @@
 
   function applyLanguage() {
     document.documentElement.lang = lang;
-    document.title = t('焼肉うるとら｜滑ったあとは、焼肉でしょ。', 'Yakiniku Ultra | After the slopes, fire up your night.', '焼肉うるとら｜滑雪之后，就吃烤肉吧。', '焼肉うるとら｜滑雪之後，就吃燒肉吧。');
     document.querySelectorAll('[data-ja][data-en]').forEach(element => {
       element.textContent = t(element.dataset.ja, element.dataset.en);
     });
@@ -1119,7 +1139,7 @@
     });
     lines.push('', t(`合計目安（税込）：${yen(total())}`, `Estimated total (incl. tax): ${yen(total())}`, `预计合计（含税）：${yen(total())}`, `預估合計（含稅）：${yen(total())}`));
     lines.push(t(`${people}人で1人あたり約${yen(Math.ceil(total() / people))}`, `For ${people}: approx. ${yen(Math.ceil(total() / people))} per person`, `${people}人分享，每人约${yen(Math.ceil(total() / people))}`, `${people}人分享，每人約${yen(Math.ceil(total() / people))}`));
-    lines.push(t('※計画中のメニュー・価格です。注文・予約は送信されません。', 'Planned menu and prices. This list does not place an order or reservation.'));
+    lines.push(t('※注文・予約は送信されません。', 'This list does not place an order or reservation.'));
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(lines.join('\n'));
@@ -1182,8 +1202,14 @@
   });
   $('lang-toggle')?.addEventListener('change', event => {
     if (!languages.includes(event.target.value)) return;
-    lang = event.target.value;
-    applyLanguage();
+    const paths = { ja: './', en: 'en.html', 'zh-Hans': 'zh-hans.html', 'zh-Hant': 'zh-hant.html' };
+    const next = event.target.value;
+    if (next === lang) return;
+    // Store the selection, but a direct localized URL must always control rendering.
+    try { localStorage.setItem(languageKey, next); } catch (_) {}
+    const destination = new URL(paths[next], window.location.href);
+    destination.hash = window.location.hash;
+    window.location.assign(destination.href);
   });
   $('mobile-menu-toggle')?.addEventListener('click', () => {
     const open = $('mobile-menu-toggle').getAttribute('aria-expanded') !== 'true';
