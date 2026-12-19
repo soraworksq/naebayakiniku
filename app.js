@@ -307,6 +307,7 @@
     "查看饮品菜单",
     "查看飲品菜單"
   ],
+  "A ¥500 appetizer charge applies to each guest who orders alcohol.": ["点酒精饮品的顾客每位收取500日元小菜费。", "點酒精飲品的顧客每位收取500日圓小菜費。"],
   "Soft drinks are also on the menu.": [
     "也提供软饮料。",
     "也提供無酒精飲料。"
@@ -431,9 +432,9 @@
     "每人参考金额",
     "每人參考金額"
   ],
-  "Estimated by adding the tax-inclusive price of each selected item. Extra orders and unconfirmed charges are not included.": [
-    "按每件商品的含税价格合计估算，不含追加点单及尚未确定的费用。",
-    "按每件商品的含稅價格合計估算，不含追加點餐及尚未確定的費用。"
+  "Estimated by adding the tax-inclusive price of each selected item. Extra orders and charges such as the appetizer charge are not included.": [
+    "按每件商品的含税价格合计估算，不含追加点单和小菜费等。",
+    "按每件商品的含稅價格合計估算，不含追加點餐和小菜費等。"
   ],
   "Copy my picks": [
     "复制清单",
@@ -739,9 +740,9 @@
     "牛五花、日本产猪五花、鸡颈肉",
     "牛五花、日本產豬五花、雞頸肉"
   ],
-  "56 dishes and 43 drinks. 99 choices in all.": [
-    "56款菜品，43款饮品，共99款。",
-    "56款餐點，43款飲品，共99款。"
+  "56 dishes and 47 drinks. 103 choices in all.": [
+    "56款菜品，47款饮品，共103款。",
+    "56款餐點，47款飲品，共103款。"
   ],
   "Platters are priced per plate.": [
     "※拼盘按盘计价。",
@@ -1163,6 +1164,7 @@
     });
     lines.push('', t(`合計目安（税込）：${yen(total())}`, `Estimated total (incl. tax): ${yen(total())}`, `预计合计（含税）：${yen(total())}`, `預估合計（含稅）：${yen(total())}`));
     lines.push(t(`${people}人で1人あたり約${yen(Math.ceil(total() / people))}`, `For ${people}: approx. ${yen(Math.ceil(total() / people))} per person`, `${people}人分享，每人约${yen(Math.ceil(total() / people))}`, `${people}人分享，每人約${yen(Math.ceil(total() / people))}`));
+    lines.push(t("商品ごとの税込価格を合計した目安です。追加注文やお通し代などは含みません。", "Estimated by adding the tax-inclusive price of each selected item. Extra orders and charges such as the appetizer charge are not included.", "按每件商品的含税价格合计估算，不含追加点单和小菜费等。", "按每件商品的含稅價格合計估算，不含追加點餐和小菜費等。"));
     lines.push(t('※注文・予約は送信されません。', 'This list does not place an order or reservation.'));
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
