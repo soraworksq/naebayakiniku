@@ -1412,33 +1412,5 @@ window.MENU_DATA = [
     "zhHant": "冰紅茶",
     "ko": "아이스티",
     "th": "ชาเย็น"
-  },
-  {
-    "id": "A145",
-    "category": "drinks",
-    "name": "アイスコーヒー",
-    "en": "Iced coffee",
-    "price": 490,
-    "detail": "",
-    "tag": "ノンアルコール",
-    "image": "drink-1216-a145.webp",
-    "zhHans": "冰咖啡",
-    "zhHant": "冰咖啡",
-    "ko": "아이스커피",
-    "th": "กาแฟเย็น"
-  },
-  {
-    "id": "A100",
-    "category": "drinks",
-    "name": "ホットコーヒー",
-    "en": "Hot coffee",
-    "price": 490,
-    "detail": "",
-    "tag": "ノンアルコール",
-    "image": "a100.webp",
-    "zhHans": "热咖啡",
-    "zhHant": "熱咖啡",
-    "ko": "따뜻한 커피",
-    "th": "กาแฟร้อน"
   }
 ];

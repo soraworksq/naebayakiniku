@@ -110,3 +110,18 @@ html .header-actions .language-control{min-height:44px;gap:6px;white-space:nowra
 .price-directory details summary{color:var(--ink)}
 .price-directory ul{list-style:none;padding:0 0 20px;line-height:1.65;columns:2 24rem;column-gap:36px}
 .price-directory li{break-inside:avoid;padding:7px 0;border-bottom:1px dashed var(--line)}
+
+/* The printed menu is optional and opens above the text filters. */
+.photo-menu{margin:-12px 0 22px;border-block:1px solid var(--line);font-size:.9rem}
+.photo-menu summary{padding:14px 4px;cursor:pointer;color:var(--red-dark);font-weight:700}
+.photo-pages,.photo-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 0 12px}
+.photo-pages a,.photo-menu button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:6px 12px;background:var(--soft);color:var(--red-dark);font-weight:700}
+.photo-reader output{display:block;font-weight:700;margin-bottom:12px}
+.photo-counter{font-variant-numeric:tabular-nums;min-width:4.5em}
+.photo-reader{text-align:center;padding:0 0 14px}
+.photo-zoom{display:block;width:min(100%,640px);margin:auto;color:var(--red-dark);cursor:zoom-in}
+.photo-zoom img{width:100%;height:auto;aspect-ratio:1120 / 1584;background:var(--soft)}
+.photo-zoom span{display:inline-block;padding:12px;text-decoration:underline;text-underline-offset:3px}
+.photo-menu .photo-close{margin:auto}
+@media(max-width:460px){.photo-controls{font-size:.81rem;gap:5px}.photo-controls button{padding-inline:8px}}
+@media print{.photo-menu{display:none}}

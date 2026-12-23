@@ -264,7 +264,22 @@
     "Platter A": ["拼盘A", "拼盤A", "모둠 A", "ชุดรวม A"],
     "Three cuts of beef, pork & chicken": ["牛、猪、鸡三种烤肉", "牛、豬、雞三種燒肉", "소고기·돼지고기·닭고기 3종", "เนื้อย่าง 3 อย่าง ทั้งเนื้อวัว หมู และไก่"],
     "Beef kalbi, Japanese pork belly & chicken neck": ["牛五花、日本产猪五花、鸡颈肉", "牛五花、日本產豬五花、雞頸肉", "소갈비·일본산 삼겹살·닭목살", "เนื้อคารุบิ หมูสามชั้นญี่ปุ่น และเนื้อคอไก่"],
-    "56 dishes and 47 drinks. 103 choices in all.": ["56款菜品，47款饮品，共103款。", "56款餐點，47款飲品，共103款。", "음식 56종과 음료·주류 47종, 총 103종입니다.", "อาหาร 56 รายการ เครื่องดื่ม 47 รายการ รวม 103 รายการ"],
+    "56 dishes and 45 drinks. 101 choices in all.": ["56款菜品，45款饮品，共101款。", "56款餐點，45款飲品，共101款。", "음식 56종과 음료·주류 45종, 총 101종입니다.", "อาหาร 56 รายการ เครื่องดื่ม 45 รายการ รวม 101 รายการ"],
+    "1 · Two signature dishes": ["1 · 两大招牌菜", "1 · 兩大招牌菜", "1 · 대표 메뉴 2종", "1 · สองเมนูขึ้นชื่อ"],
+    "2 · Sharing platters": ["2 · 拼盘", "2 · 拼盤", "2 · 모둠 메뉴", "2 · ชุดเนื้อรวม"],
+    "3 · Kalbi, rosu and harami": ["3 · 牛五花、牛里脊和横膈膜", "3 · 牛五花、牛里肌和橫膈膜", "3 · 갈비·로스·안창살", "3 · คารุบิ โรสุ และฮารามิ"],
+    "4 · Wagyu beef": ["4 · 和牛", "4 · 和牛", "4 · 와규", "4 · เนื้อวากิว"],
+    "5 · Tongue and sausages": ["5 · 舌肉和香肠", "5 · 舌肉與香腸", "5 · 우설·돼지 혀·소시지", "5 · ลิ้นและไส้กรอก"],
+    "6 · Chicken neck and pork": ["6 · 鸡颈肉和烤猪肉", "6 · 雞頸肉與烤豬肉", "6 · 닭목살·돼지고기", "6 · เนื้อคอไก่และหมูย่าง"],
+    "7 · Grilled offal": ["7 · 烤内脏", "7 · 烤內臟", "7 · 곱창·내장 구이", "7 · เครื่องในย่าง"],
+    "8 · Kimchi, salads and sides": ["8 · 泡菜、沙拉和小菜", "8 · 泡菜、沙拉與小菜", "8 · 김치·샐러드·곁들임 요리", "8 · กิมจิ สลัด และเครื่องเคียง"],
+    "9 · Rice dishes and soups": ["9 · 米饭和汤", "9 · 飯類與湯品", "9 · 밥·국물 요리", "9 · ข้าวและซุป"],
+    "10 · Noodles and desserts": ["10 · 面食和甜品", "10 · 麵食與甜點", "10 · 면·디저트", "10 · เมนูเส้นและของหวาน"],
+    "View the in-store photo menu": ["查看店内图文菜单", "查看店內圖文菜單", "매장 사진 메뉴판 보기", "ดูเมนูพร้อมภาพของทางร้าน"],
+    "Previous page": ["上一页", "上一頁", "이전 페이지", "หน้าก่อนหน้า"],
+    "Next page": ["下一页", "下一頁", "다음 페이지", "หน้าถัดไป"],
+    "Open full-size image": ["查看大图", "查看大圖", "크게 보기", "ดูภาพขนาดเต็ม"],
+    "Close photo menu": ["收起图文菜单", "收合圖文菜單", "사진 메뉴판 닫기", "ปิดเมนูรูปภาพ"],
     "Platters are priced per plate.": ["※拼盘按盘计价。", "※拼盤按盤計價。", "모둠 메뉴는 한 접시 기준 가격입니다.", "ชุดรวมคิดราคาต่อจาน"],
     "Bibimbap, Morioka cold noodles, ice cream and almond jelly. Something for everyone until the last bite.": ["韩式拌饭、盛冈冷面、冰淇淋和杏仁豆腐。直到最后一口，每个人都能尽兴。", "韓式拌飯、盛岡冷麵、冰淇淋和杏仁豆腐。直到最後一口，每個人都能盡興。", "비빔밥, 모리오카 냉면, 아이스크림, 안닌도후까지. 마지막 한입도 취향에 맞게 골라 보세요.", "ปิดท้ายมื้อได้ตามใจ ทั้งบิบิมบับ บะหมี่เย็นโมริโอกะ ไอศกรีม และเต้าฮวยอัลมอนด์"],
     "There is no all-you-can-eat plan. Choose individual cuts or share Platter A or B.": ["本店不提供自助不限量套餐。可以单点喜欢的肉类，也可以选择拼盘A或B。", "本店沒有吃到飽方案。可單點喜歡的肉類，也可選擇拼盤A或B。", "무한 리필은 제공하지 않습니다. 원하는 부위를 한 접시씩 주문하시거나 모둠 A 또는 B를 함께 즐겨 보세요.", "ไม่มีบุฟเฟต์ เลือกสั่งเนื้อเป็นจาน หรือสั่งชุดรวม A หรือ B มาแบ่งกันได้"],
@@ -748,6 +763,43 @@
   });
   const desktop = window.matchMedia('(min-width: 1024px)');
   desktop.addEventListener?.('change', event => { if (event.matches) closeMobileMenu(); });
+
+  // The static page links work without JavaScript. Load just the selected sheet on demand.
+  const photoMenu = $('photo-menu');
+  if (photoMenu) {
+    const directory = photoMenu.querySelector('.photo-pages');
+    const pages = directory.querySelectorAll('a');
+    const reader = photoMenu.querySelector('.photo-reader');
+    const [prev, next] = reader.querySelectorAll('.photo-controls button');
+    const zoom = reader.querySelector('.photo-zoom');
+    const image = new Image(1120, 1584);
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    zoom.prepend(image);
+    let current = 0;
+    function showPage(index) {
+      if (!photoMenu.open || !pages[index]) return;
+      current = index;
+      const counter = (index + 1) + ' / ' + pages.length;
+      reader.querySelector('.photo-counter').textContent = counter;
+      reader.querySelector('output').textContent = pages[index].textContent;
+      prev.disabled = index === 0;
+      next.disabled = index === pages.length - 1;
+      image.alt = pages[index].textContent;
+      zoom.href = pages[index].href;
+      if (image.src !== zoom.href) image.src = zoom.href;
+      reader.hidden = false;
+      directory.hidden = true;
+    }
+    prev.addEventListener('click', () => showPage(current - 1));
+    next.addEventListener('click', () => showPage(current + 1));
+    photoMenu.addEventListener('toggle', () => showPage(current));
+    reader.querySelector('.photo-close').addEventListener('click', () => {
+      photoMenu.open = false;
+      photoMenu.querySelector('summary').focus();
+    });
+    showPage(current);
+  }
 
   applyLanguage();
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
