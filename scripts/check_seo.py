@@ -176,6 +176,72 @@ def validate(root):
     for item in items:
         for field in NAME_FIELDS.values():
             require(item.get(field, "").strip(), f"Missing {field} translation for {item['id']}")
+    # Cross-check against the dish IDs, plate names and photos in the printed menu.
+    printed_menu = {
+        'F008': ('ドラゴンカルビ', 'grand/01-dragon-kalbi.webp'),  # p. 1
+        'F009': ('うるとら焼きすき（卵付き）', 'grand/02-ultra-yakisuki.webp'),  # p. 1
+        'F021': ('盛り合わせA（牛カルビ・国産豚バラ・鶏せせり）', 'grand/03-platter-a.webp'),  # p. 2
+        'F022': ('盛り合わせB（黒毛和牛四種盛り）', 'grand/04-platter-b.webp'),  # p. 2
+        'F006': ('牛ロース', 'grand/05-gyu-rosu.webp'),  # p. 3
+        'F007': ('うま塩牛ロース', 'grand/06-umashio-gyu-rosu.webp'),  # p. 3
+        'F010': ('うるとらハラミ', 'grand/07-ultra-harami.webp'),  # p. 3
+        'F011': ('ねぎ塩ハラミ', 'grand/08-negi-shio-harami.webp'),  # p. 3
+        'F004': ('牛カルビ', 'grand/09-gyu-kalbi.webp'),  # p. 3
+        'F005': ('うま塩牛カルビ', 'grand/10-umashio-gyu-kalbi.webp'),  # p. 3
+        'F013': ('和牛特上カルビ', 'grand/11-wagyu-tokujo-kalbi.webp'),  # p. 4
+        'F012': ('和牛カルビ', 'grand/12-wagyu-kalbi.webp'),  # p. 4
+        'F014': ('和牛上赤身', 'grand/13-wagyu-jo-akami.webp'),  # p. 4
+        'F015': ('和牛中落ちわさび', 'grand/14-wagyu-nakaochi-wasabi.webp'),  # p. 4
+        'F026': ('花咲たん塩（1枚）', 'grand/15-hanasaki-tan-shio.webp'),  # p. 5
+        'F029': ('タン塩（豚）', 'grand/16-pork-tan-shio.webp'),  # p. 5
+        'F028': ('ネギタン塩', 'grand/17-negi-tan-shio.webp'),  # p. 5
+        'F027': ('牛タン塩', 'grand/18-gyu-tan-shio.webp'),  # p. 5
+        'F037': ('ソーセージ', 'grand/19-sausages.webp'),  # p. 5
+        'F018': ('ねぎ塩せせり', 'grand/20-seseri-negi-shio.webp'),  # p. 6
+        'F019': ('にんにくタレせせり', 'grand/21-seseri-garlic.webp'),  # p. 6
+        'F020': ('旨辛味噌せせり', 'grand/22-seseri-spicy-miso.webp'),  # p. 6
+        'F016': ('国産豚バラ', 'grand/23-pork-belly.webp'),  # p. 6
+        'F017': ('豚トロ', 'grand/24-pork-neck.webp'),  # p. 6
+        'F035': ('生ホルモンMIX（辛口・二人前）', 'grand/25-spicy-horumon-mix.webp'),  # p. 7
+        'F035-S': ('生ホルモンMIX（辛口・一人前）', 'grand/25-spicy-horumon-mix.webp'),  # p. 7
+        'F031': ('小腸', 'grand/26-small-intestine.webp'),  # p. 7
+        'F033': ('レバー', 'grand/27-liver.webp'),  # p. 7
+        'F032': ('ハツ', 'grand/28-heart.webp'),  # p. 7
+        'F034': ('上ミノ', 'grand/29-premium-tripe.webp'),  # p. 7
+        'F042': ('白菜キムチ', 'grand/30-cabbage-kimchi.webp'),  # p. 8
+        'F043': ('カクテキ', 'grand/31-kakuteki.webp'),  # p. 8
+        'F044': ('キムチ2種盛り', 'grand/32-kimchi-duo.webp'),  # p. 8
+        'F046': ('チョレギサラダ', 'grand/33-choregi-salad.webp'),  # p. 8
+        'F048': ('サンチュ', 'grand/34-lettuce-wraps.webp'),  # p. 8
+        'F049': ('塩昆布きゅうり', 'grand/35-salted-kelp-cucumber.webp'),  # p. 8
+        'F047': ('塩昆布キャベツ', 'grand/36-salted-kelp-cabbage.webp'),  # p. 8
+        'F050': ('枝豆', 'grand/37-edamame.webp'),  # p. 8
+        'F061': ('韓国海苔', 'grand/38-korean-seaweed.webp'),  # p. 8
+        'F045': ('ナムル4種盛り', 'grand/39-namul.webp'),  # p. 8
+        'F038': ('ニンニクホイル焼き', 'grand/40-garlic-foil.webp'),  # p. 8
+        'F040': ('エリンギ', 'grand/41-king-oyster-mushrooms.webp'),  # p. 8
+        'F039': ('たまねぎ焼き', 'grand/42-grilled-onion.webp'),  # p. 8
+        'F058': ('ライス小', 'grand/43-rice.webp'),  # p. 9
+        'F059': ('ライス中', 'grand/43-rice.webp'),  # p. 9
+        'F060': ('ライス大', 'grand/43-rice.webp'),  # p. 9
+        'F055': ('ビビンバ', 'grand/44-bibimbap.webp'),  # p. 9
+        'F057': ('ユッケジャンクッパ', 'grand/45-yukgaejang-rice.webp'),  # p. 9
+        'F066': ('ユッケジャンスープ', 'grand/46-yukgaejang-soup.webp'),  # p. 9
+        'F063': ('わかめスープ', 'grand/47-seaweed-soup.webp'),  # p. 9
+        'F064': ('卵スープ', 'grand/48-egg-soup.webp'),  # p. 9
+        'F065': ('わかたまスープ', 'grand/49-seaweed-egg-soup.webp'),  # p. 9
+        'F068': ('盛岡冷麺', 'grand/50-morioka-cold-noodles.webp'),  # p. 10
+        'F069': ('ユッケジャンラーメン', 'grand/51-yukgaejang-ramen.webp'),  # p. 10
+        'F071': ('アイス', 'grand/52-ice-cream.webp'),  # p. 10
+        'F072': ('杏仁豆腐', 'grand/53-almond-pudding.webp'),  # p. 10
+    }
+    photo_index = {key: value[1] for key, value in printed_menu.items()}
+    for item in items:
+        if item['category'] == 'drinks':
+            continue
+        dish_id = item['id']
+        require(printed_menu.get(dish_id)==(item['name'],item['image']), f"Check printed menu photo for {dish_id}")
+        require((root/"assets"/item["image"]).is_file(), f"Missing photo for {dish_id}")
     beef_ids = [item["id"] for item in items if item["category"] == "beef"]
     require(beef_ids[:5] == ["F022","F012","F013","F014","F015"], "Wagyu platter and cuts must lead the beef menu")
     beef = sum(item["category"] == "beef" for item in items)
@@ -193,6 +259,10 @@ def validate(root):
             values = page.metadata.get(key, [])
             check(len(values)==1 and bool(values[0].strip()), f"{key}: expected 1 populated tag, got {len(values)}")
             return values[0]
+        for key in ('F012','F013','F014'):
+            featured = re.search(r'<img [^>]*data-dish="' + key + r'"[^>]*>', content)
+            check(featured and 'src="assets/'+photo_index[key]+'"' in featured.group(), f"Featured photo mismatch for {key}")
+        check(content.count('src="assets/'+photo_index["F022"]+'"') >= 3, "Check platter hero, sharing and menu card")
         check(page.lang == lang, f"Wrong document lang: {page.lang!r}")
         check(Counter(page.options) == Counter(PAGES.keys()), "Language picker must list each language once")
         check(page.selected == [lang], f"Wrong initially selected language: {page.selected}")
@@ -249,7 +319,7 @@ def validate(root):
         check(any(href.startswith("https://www.google.com/maps/dir/?api=1&destination=") for href in page.hrefs),
               "Missing Google Maps directions")
         check(restaurant.get("image")==[base+"assets/"+name for name in
-              ("f022-gm1216.webp","hero.webp","f012.webp")], "Incorrect restaurant images")
+              (photo_index[k] for k in ("F022","F012","F013","F014","F015"))], "Incorrect restaurant images")
         address=restaurant.get("address", {})
         check(address.get("@type")=="PostalAddress" and all(address.get(key)==info[key] for key in
               ("postalCode","addressRegion","addressLocality","streetAddress","addressCountry")), "Restaurant address mismatch")

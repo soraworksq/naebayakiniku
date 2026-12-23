@@ -82,7 +82,10 @@
   ]
 ];
   const photoURL = file => 'assets/' + file;
-  document.querySelectorAll('[data-food]').forEach(img => { img.src = photoURL(img.dataset.food); });
+  document.querySelectorAll('img[data-dish]').forEach(img => {
+    const item = byId.get(img.dataset.dish);
+    if (item?.image && img.getAttribute('src') !== photoURL(item.image)) img.src = photoURL(item.image);
+  });
   const plus = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   const minus = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14"/></svg>';
   const remove = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg>';
@@ -346,7 +349,7 @@
     "Wagyu kalbi on a plate, illustrative image": ["和牛五花示意图", "和牛五花示意圖", "와규 갈비 연출 이미지", "คารุบิวากิว (ภาพประกอบ)"],
     "Wagyu kalbi": ["和牛五花", "和牛五花", "와규 갈비", "คารุบิวากิว"],
     "Pair the rich, marbled beef with a bowl of hot rice.": ["烤到表面焦香，配一碗热米饭。", "烤至表面焦香，配一碗熱飯。", "노릇하게 구운 와규 갈비에 따뜻한 밥을 곁들여 보세요.", "ย่างคารุบิวากิวให้หอม กินคู่กับข้าวสวยร้อน ๆ"],
-    "Deluxe wagyu kalbi on a plate, illustrative image": ["特上和牛五花示意图", "特上和牛五花示意圖", "와규 특상 갈비 연출 이미지", "คารุบิวากิวเกรดพิเศษ (ภาพประกอบ)"],
+    "Deluxe Wagyu kalbi over the grill, illustrative image": ["特上和牛五花示意图", "特上和牛五花示意圖", "와규 특상 갈비 연출 이미지", "คารุบิวากิวเกรดพิเศษ (ภาพประกอบ)"],
     "Deluxe wagyu kalbi": ["特上和牛五花", "特上和牛五花", "와규 특상 갈비", "คารุบิวากิวเกรดพิเศษ"],
     "Fine marbling gives this cut a rich, buttery finish.": ["细腻的雪花纹，入口能尝到油脂的甘甜。", "細緻的油花，入口能嚐到脂香與甘甜。", "섬세한 마블링과 고소한 풍미를 즐겨 보세요.", "ไขมันแทรกละเอียด ให้รสหวานมันและกลิ่นหอม"],
     "Premium lean wagyu on a plate, illustrative image": ["上等和牛瘦肉示意图", "上等和牛赤身示意圖", "와규 상급 살코기 연출 이미지", "เนื้อแดงวากิวพรีเมียม (ภาพประกอบ)"],

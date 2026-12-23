@@ -125,3 +125,13 @@ html .header-actions .language-control{min-height:44px;gap:6px;white-space:nowra
 .photo-menu .photo-close{margin:auto}
 @media(max-width:460px){.photo-controls{font-size:.81rem;gap:5px}.photo-controls button{padding-inline:8px}}
 @media print{.photo-menu{display:none}}
+
+/* The photos follow the printed menu. Preserve the original framing in details. */
+.signature-photo > img[data-dish]{height:auto;min-height:0;aspect-ratio:1/1;object-fit:cover}
+.signature-photo > img[data-dish="F013"]{object-position:50% 15%}
+.product-dialog .product-image.food-photo{width:100%;height:auto;max-height:46vh;max-height:46svh;object-fit:contain;background:#151210}
+.food .menu-item-photo[src$="/43-rice.webp"]{object-fit:contain;background:#151210}
+@media(max-width:640px){
+  .signature-photo > img[data-dish]{aspect-ratio:1.18}
+  .sharing .sharing-photo{height:auto;aspect-ratio:1200 / 689}
+}

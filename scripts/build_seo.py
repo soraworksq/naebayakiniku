@@ -95,7 +95,7 @@ def seo_head(config, lang, public):
              "servesCuisine":["Japanese barbecue (yakiniku)", "焼肉"],
              "hasMap": details["mapUrl"], "menu":url+"#menu", "hasMenu":url+"#menu",
              "sameAs":["https://www.instagram.com/yakiniku.urutora/"],
-             "image":[base+"assets/f022-gm1216.webp", base+"assets/hero.webp", base+"assets/f012.webp"],
+             "image":[base+"assets/grand/04-platter-b.webp", base+"assets/grand/12-wagyu-kalbi.webp", base+"assets/grand/11-wagyu-tokujo-kalbi.webp", base+"assets/grand/13-wagyu-jo-akami.webp", base+"assets/grand/14-wagyu-nakaochi-wasabi.webp"],
              "telephone":details["telephone"], "acceptsReservations":details["acceptsReservations"],
              "description":current["description"], "paymentAccepted":details["paymentAccepted"]},
             {"@type":"WebSite", "@id":base+"#website", "url":base, "name":details["name"],
