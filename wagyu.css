@@ -133,5 +133,5 @@ html .header-actions .language-control{min-height:44px;gap:6px;white-space:nowra
 .food .menu-item-photo[src$="/43-rice.webp"]{object-fit:contain;background:#151210}
 @media(max-width:640px){
   .signature-photo > img[data-dish]{aspect-ratio:1.18}
-  .sharing .sharing-photo{height:auto;aspect-ratio:1200 / 689}
+  .sharing .sharing-photo{width:100%;min-width:0;min-height:0;height:auto;aspect-ratio:1200 / 689}
 }
