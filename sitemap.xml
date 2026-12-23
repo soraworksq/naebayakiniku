@@ -6,6 +6,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://soraworksq.github.io/naebayakiniku/en.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://soraworksq.github.io/naebayakiniku/zh-hans.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://soraworksq.github.io/naebayakiniku/zh-hant.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://soraworksq.github.io/naebayakiniku/ko.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://soraworksq.github.io/naebayakiniku/th.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://soraworksq.github.io/naebayakiniku/" />
   </url>
   <url>
@@ -14,6 +16,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://soraworksq.github.io/naebayakiniku/en.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://soraworksq.github.io/naebayakiniku/zh-hans.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://soraworksq.github.io/naebayakiniku/zh-hant.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://soraworksq.github.io/naebayakiniku/ko.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://soraworksq.github.io/naebayakiniku/th.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://soraworksq.github.io/naebayakiniku/" />
   </url>
   <url>
@@ -22,6 +26,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://soraworksq.github.io/naebayakiniku/en.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://soraworksq.github.io/naebayakiniku/zh-hans.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://soraworksq.github.io/naebayakiniku/zh-hant.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://soraworksq.github.io/naebayakiniku/ko.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://soraworksq.github.io/naebayakiniku/th.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://soraworksq.github.io/naebayakiniku/" />
   </url>
   <url>
@@ -30,6 +36,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://soraworksq.github.io/naebayakiniku/en.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://soraworksq.github.io/naebayakiniku/zh-hans.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://soraworksq.github.io/naebayakiniku/zh-hant.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://soraworksq.github.io/naebayakiniku/ko.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://soraworksq.github.io/naebayakiniku/th.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soraworksq.github.io/naebayakiniku/" />
+  </url>
+  <url>
+    <loc>https://soraworksq.github.io/naebayakiniku/ko.html</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soraworksq.github.io/naebayakiniku/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://soraworksq.github.io/naebayakiniku/en.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://soraworksq.github.io/naebayakiniku/zh-hans.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://soraworksq.github.io/naebayakiniku/zh-hant.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://soraworksq.github.io/naebayakiniku/ko.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://soraworksq.github.io/naebayakiniku/th.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soraworksq.github.io/naebayakiniku/" />
+  </url>
+  <url>
+    <loc>https://soraworksq.github.io/naebayakiniku/th.html</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soraworksq.github.io/naebayakiniku/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://soraworksq.github.io/naebayakiniku/en.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://soraworksq.github.io/naebayakiniku/zh-hans.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://soraworksq.github.io/naebayakiniku/zh-hant.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://soraworksq.github.io/naebayakiniku/ko.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://soraworksq.github.io/naebayakiniku/th.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://soraworksq.github.io/naebayakiniku/" />
   </url>
 </urlset>

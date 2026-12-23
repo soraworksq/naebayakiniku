@@ -1,99 +1,17 @@
 window.MENU_DATA = [
   {
-    "id": "F004",
+    "id": "F022",
     "category": "beef",
-    "name": "牛カルビ",
-    "en": "Beef kalbi",
-    "price": 799,
-    "detail": "",
+    "name": "盛り合わせB（黒毛和牛四種盛り）",
+    "en": "Platter B (four cuts of Japanese Black wagyu)",
+    "price": 6499,
+    "detail": "和牛カルビ・中落ちわさび・特上カルビ・和牛上赤身",
     "tag": "",
-    "image": "f004-gm1216.webp",
-    "zhHans": "牛五花",
-    "zhHant": "牛五花"
-  },
-  {
-    "id": "F005",
-    "category": "beef",
-    "name": "うま塩牛カルビ",
-    "en": "Savory salt-seasoned beef kalbi",
-    "price": 799,
-    "detail": "",
-    "tag": "",
-    "image": "f005.webp",
-    "zhHans": "鲜盐牛五花",
-    "zhHant": "鮮鹽牛五花"
-  },
-  {
-    "id": "F006",
-    "category": "beef",
-    "name": "牛ロース",
-    "en": "Lean beef (rosu)",
-    "price": 899,
-    "detail": "",
-    "tag": "",
-    "image": "f006-gm1216.webp",
-    "zhHans": "瘦牛肉",
-    "zhHant": "瘦牛肉"
-  },
-  {
-    "id": "F007",
-    "category": "beef",
-    "name": "うま塩牛ロース",
-    "en": "Savory salt-seasoned lean beef",
-    "price": 899,
-    "detail": "",
-    "tag": "",
-    "image": "f007-gm1216.webp",
-    "zhHans": "鲜盐瘦牛肉",
-    "zhHant": "鮮鹽瘦牛肉"
-  },
-  {
-    "id": "F008",
-    "category": "beef",
-    "name": "ドラゴンカルビ",
-    "en": "Dragon kalbi",
-    "price": 1199,
-    "detail": "",
-    "tag": "",
-    "image": "f008.webp",
-    "zhHans": "龙腾牛五花",
-    "zhHant": "龍騰牛五花"
-  },
-  {
-    "id": "F009",
-    "category": "beef",
-    "name": "うるとら焼きすき（卵付き）",
-    "en": "Ultra Sukiyaki-Style Beef with Egg",
-    "price": 1299,
-    "detail": "",
-    "tag": "",
-    "image": "f009.webp",
-    "zhHans": "招牌寿喜烧风味牛肉（配蛋）",
-    "zhHant": "招牌壽喜燒風味牛肉（配蛋）"
-  },
-  {
-    "id": "F010",
-    "category": "beef",
-    "name": "うるとらハラミ",
-    "en": "Ultra harami (beef diaphragm)",
-    "price": 1199,
-    "detail": "",
-    "tag": "",
-    "image": "f010.webp",
-    "zhHans": "招牌牛横膈膜肉",
-    "zhHant": "招牌牛橫膈膜肉"
-  },
-  {
-    "id": "F011",
-    "category": "beef",
-    "name": "ねぎ塩ハラミ",
-    "en": "Harami (beef diaphragm) with scallions & salt",
-    "price": 1199,
-    "detail": "",
-    "tag": "",
-    "image": "f011.webp",
-    "zhHans": "葱盐牛横膈膜",
-    "zhHant": "蔥鹽牛橫膈膜"
+    "image": "f022-gm1216.webp",
+    "zhHans": "拼盘B（黑毛和牛四种拼盘）",
+    "zhHant": "拼盤B（黑毛和牛四種拼盤）",
+    "ko": "모둠 B (구로게 와규 4종)",
+    "th": "ชุดรวม B (เนื้อคุโรเกะวากิว 4 แบบ)"
   },
   {
     "id": "F012",
@@ -105,7 +23,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f012.webp",
     "zhHans": "和牛五花",
-    "zhHant": "和牛五花"
+    "zhHant": "和牛五花",
+    "ko": "와규 갈비",
+    "th": "คารุบิวากิว"
   },
   {
     "id": "F013",
@@ -117,7 +37,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f013.webp",
     "zhHans": "特上和牛五花",
-    "zhHant": "特上和牛五花"
+    "zhHant": "特上和牛五花",
+    "ko": "와규 특상 갈비",
+    "th": "คารุบิวากิวเกรดพิเศษ"
   },
   {
     "id": "F014",
@@ -129,7 +51,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f014.webp",
     "zhHans": "上等和牛瘦肉",
-    "zhHant": "上等和牛赤身"
+    "zhHant": "上等和牛赤身",
+    "ko": "와규 상급 살코기",
+    "th": "เนื้อแดงวากิวพรีเมียม"
   },
   {
     "id": "F015",
@@ -141,7 +65,121 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f015-gm1216.webp",
     "zhHans": "山葵和牛肋条",
-    "zhHant": "山葵和牛肋條"
+    "zhHant": "山葵和牛肋條",
+    "ko": "와사비 와규 갈빗살",
+    "th": "เนื้อร่องซี่โครงวากิวกับวาซาบิ"
+  },
+  {
+    "id": "F004",
+    "category": "beef",
+    "name": "牛カルビ",
+    "en": "Beef kalbi",
+    "price": 799,
+    "detail": "",
+    "tag": "",
+    "image": "f004-gm1216.webp",
+    "zhHans": "牛五花",
+    "zhHant": "牛五花",
+    "ko": "소갈비",
+    "th": "เนื้อคารุบิ"
+  },
+  {
+    "id": "F005",
+    "category": "beef",
+    "name": "うま塩牛カルビ",
+    "en": "Savory salt-seasoned beef kalbi",
+    "price": 799,
+    "detail": "",
+    "tag": "",
+    "image": "f005.webp",
+    "zhHans": "鲜盐牛五花",
+    "zhHant": "鮮鹽牛五花",
+    "ko": "소금 양념 소갈비",
+    "th": "เนื้อคารุบิปรุงเกลือสูตรพิเศษ"
+  },
+  {
+    "id": "F006",
+    "category": "beef",
+    "name": "牛ロース",
+    "en": "Lean beef (rosu)",
+    "price": 899,
+    "detail": "",
+    "tag": "",
+    "image": "f006-gm1216.webp",
+    "zhHans": "瘦牛肉",
+    "zhHant": "瘦牛肉",
+    "ko": "소고기 로스",
+    "th": "เนื้อแดงส่วนโรสุ"
+  },
+  {
+    "id": "F007",
+    "category": "beef",
+    "name": "うま塩牛ロース",
+    "en": "Savory salt-seasoned lean beef",
+    "price": 899,
+    "detail": "",
+    "tag": "",
+    "image": "f007-gm1216.webp",
+    "zhHans": "鲜盐瘦牛肉",
+    "zhHant": "鮮鹽瘦牛肉",
+    "ko": "소금 양념 소고기 로스",
+    "th": "เนื้อโรสุปรุงเกลือสูตรพิเศษ"
+  },
+  {
+    "id": "F008",
+    "category": "beef",
+    "name": "ドラゴンカルビ",
+    "en": "Dragon kalbi",
+    "price": 1199,
+    "detail": "",
+    "tag": "",
+    "image": "f008.webp",
+    "zhHans": "龙腾牛五花",
+    "zhHant": "龍騰牛五花",
+    "ko": "드래곤 갈비",
+    "th": "ดราก้อนคารุบิ"
+  },
+  {
+    "id": "F009",
+    "category": "beef",
+    "name": "うるとら焼きすき（卵付き）",
+    "en": "Ultra Sukiyaki-Style Beef with Egg",
+    "price": 1299,
+    "detail": "",
+    "tag": "",
+    "image": "f009.webp",
+    "zhHans": "招牌寿喜烧风味牛肉（配蛋）",
+    "zhHant": "招牌壽喜燒風味牛肉（配蛋）",
+    "ko": "우루토라 야키스키 (달걀 포함)",
+    "th": "เนื้อย่างสไตล์สุกี้ยากี้สูตรอุลตร้า พร้อมไข่"
+  },
+  {
+    "id": "F010",
+    "category": "beef",
+    "name": "うるとらハラミ",
+    "en": "Ultra harami (beef diaphragm)",
+    "price": 1199,
+    "detail": "",
+    "tag": "",
+    "image": "f010.webp",
+    "zhHans": "招牌牛横膈膜肉",
+    "zhHant": "招牌牛橫膈膜肉",
+    "ko": "우루토라 안창살",
+    "th": "ฮารามิอุลตร้า (เนื้อส่วนกะบังลม)"
+  },
+  {
+    "id": "F011",
+    "category": "beef",
+    "name": "ねぎ塩ハラミ",
+    "en": "Harami (beef diaphragm) with scallions & salt",
+    "price": 1199,
+    "detail": "",
+    "tag": "",
+    "image": "f011.webp",
+    "zhHans": "葱盐牛横膈膜",
+    "zhHant": "蔥鹽牛橫膈膜",
+    "ko": "파 소금 안창살",
+    "th": "ฮารามิปรุงเกลือและต้นหอม"
   },
   {
     "id": "F016",
@@ -153,7 +191,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f016.webp",
     "zhHans": "日本产猪五花",
-    "zhHant": "日本產豬五花"
+    "zhHant": "日本產豬五花",
+    "ko": "일본산 삼겹살",
+    "th": "หมูสามชั้นญี่ปุ่น"
   },
   {
     "id": "F017",
@@ -165,7 +205,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f017.webp",
     "zhHans": "猪颈肉",
-    "zhHant": "松阪豬"
+    "zhHant": "松阪豬",
+    "ko": "돼지 항정살",
+    "th": "แก้มหมู"
   },
   {
     "id": "F018",
@@ -177,7 +219,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f018.webp",
     "zhHans": "葱盐鸡颈肉",
-    "zhHant": "蔥鹽雞頸肉"
+    "zhHant": "蔥鹽雞頸肉",
+    "ko": "파 소금 닭목살",
+    "th": "เนื้อคอไก่ปรุงเกลือและต้นหอม"
   },
   {
     "id": "F019",
@@ -189,7 +233,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f019.webp",
     "zhHans": "蒜香酱汁鸡颈肉",
-    "zhHant": "蒜香醬汁雞頸肉"
+    "zhHant": "蒜香醬汁雞頸肉",
+    "ko": "마늘 소스 닭목살",
+    "th": "เนื้อคอไก่ซอสกระเทียม"
   },
   {
     "id": "F020",
@@ -201,7 +247,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f020.webp",
     "zhHans": "香辣味噌鸡颈肉",
-    "zhHant": "香辣味噌雞頸肉"
+    "zhHant": "香辣味噌雞頸肉",
+    "ko": "매콤한 된장 양념 닭목살",
+    "th": "เนื้อคอไก่ซอสมิโสะรสเผ็ด"
   },
   {
     "id": "F021",
@@ -213,19 +261,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f021-gm1216.webp",
     "zhHans": "拼盘A（牛五花、日本产猪五花、鸡颈肉）",
-    "zhHant": "拼盤A（牛五花、日本產豬五花、雞頸肉）"
-  },
-  {
-    "id": "F022",
-    "category": "beef",
-    "name": "盛り合わせB（黒毛和牛四種盛り）",
-    "en": "Platter B (four cuts of Japanese Black wagyu)",
-    "price": 6499,
-    "detail": "和牛カルビ・中落ちわさび・特上カルビ・和牛上赤身",
-    "tag": "",
-    "image": "f022-gm1216.webp",
-    "zhHans": "拼盘B（黑毛和牛四种拼盘）",
-    "zhHant": "拼盤B（黑毛和牛四種拼盤）"
+    "zhHant": "拼盤A（牛五花、日本產豬五花、雞頸肉）",
+    "ko": "모둠 A (소갈비·일본산 삼겹살·닭목살)",
+    "th": "ชุดรวม A (เนื้อคารุบิ หมูสามชั้นญี่ปุ่น และเนื้อคอไก่)"
   },
   {
     "id": "F026",
@@ -237,7 +275,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f026-gm1216.webp",
     "zhHans": "厚切花刀盐烤牛舌（1片）",
-    "zhHant": "厚切花刀鹽烤牛舌（1片）"
+    "zhHant": "厚切花刀鹽烤牛舌（1片）",
+    "ko": "꽃칼집 두툼한 우설 소금구이 (1장)",
+    "th": "ลิ้นวัวหั่นหนาบั้งลายดอกไม้ปรุงเกลือ (1 ชิ้น)"
   },
   {
     "id": "F027",
@@ -249,7 +289,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f027.webp",
     "zhHans": "盐烤牛舌",
-    "zhHant": "鹽烤牛舌"
+    "zhHant": "鹽烤牛舌",
+    "ko": "우설 소금구이",
+    "th": "ลิ้นวัวปรุงเกลือ"
   },
   {
     "id": "F028",
@@ -261,7 +303,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f028-gm1216.webp",
     "zhHans": "葱盐牛舌",
-    "zhHant": "蔥鹽牛舌"
+    "zhHant": "蔥鹽牛舌",
+    "ko": "파를 곁들인 우설 소금구이",
+    "th": "ลิ้นวัวปรุงเกลือและต้นหอม"
   },
   {
     "id": "F029",
@@ -273,7 +317,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f029-gm1216.webp",
     "zhHans": "盐烤猪舌",
-    "zhHant": "鹽烤豬舌"
+    "zhHant": "鹽烤豬舌",
+    "ko": "돼지 혀 소금구이",
+    "th": "ลิ้นหมูปรุงเกลือ"
   },
   {
     "id": "F031",
@@ -285,7 +331,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f031.webp",
     "zhHans": "小肠",
-    "zhHant": "小腸"
+    "zhHant": "小腸",
+    "ko": "곱창",
+    "th": "ไส้อ่อน"
   },
   {
     "id": "F032",
@@ -297,7 +345,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f032.webp",
     "zhHans": "心脏",
-    "zhHant": "心臟"
+    "zhHant": "心臟",
+    "ko": "염통",
+    "th": "หัวใจ"
   },
   {
     "id": "F033",
@@ -309,7 +359,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f033.webp",
     "zhHans": "肝脏",
-    "zhHant": "肝臟"
+    "zhHant": "肝臟",
+    "ko": "간",
+    "th": "ตับ"
   },
   {
     "id": "F034",
@@ -321,7 +373,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f034.webp",
     "zhHans": "上等牛肚",
-    "zhHant": "上等牛肚"
+    "zhHant": "上等牛肚",
+    "ko": "특양",
+    "th": "กระเพาะวัวส่วนมิโนะพรีเมียม"
   },
   {
     "id": "F035-S",
@@ -333,7 +387,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f035-gm1216.webp",
     "zhHans": "香辣内脏拼盘（单人份，请烤熟）",
-    "zhHant": "香辣內臟拼盤（單人份，請烤熟）"
+    "zhHant": "香辣內臟拼盤（單人份，請烤熟）",
+    "ko": "매운 생내장 모둠구이 (1인분)",
+    "th": "เครื่องในรวมสำหรับย่าง รสเผ็ด (1 ที่)"
   },
   {
     "id": "F035",
@@ -345,7 +401,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f035-gm1216.webp",
     "zhHans": "香辣内脏拼盘（双人份，请烤熟）",
-    "zhHant": "香辣內臟拼盤（雙人份，請烤熟）"
+    "zhHant": "香辣內臟拼盤（雙人份，請烤熟）",
+    "ko": "매운 생내장 모둠구이 (2인분)",
+    "th": "เครื่องในรวมสำหรับย่าง รสเผ็ด (2 ที่)"
   },
   {
     "id": "F037",
@@ -357,7 +415,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f037-gm1216.webp",
     "zhHans": "香肠",
-    "zhHant": "香腸"
+    "zhHant": "香腸",
+    "ko": "소시지",
+    "th": "ไส้กรอก"
   },
   {
     "id": "F038",
@@ -369,7 +429,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f038.webp",
     "zhHans": "锡纸烤蒜",
-    "zhHant": "鋁箔烤蒜"
+    "zhHant": "鋁箔烤蒜",
+    "ko": "마늘 포일구이",
+    "th": "กระเทียมย่างห่อฟอยล์"
   },
   {
     "id": "F039",
@@ -381,7 +443,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f039-gm1216.webp",
     "zhHans": "烤洋葱",
-    "zhHant": "烤洋蔥"
+    "zhHant": "烤洋蔥",
+    "ko": "양파구이",
+    "th": "หอมหัวใหญ่ย่าง"
   },
   {
     "id": "F040",
@@ -393,7 +457,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f040-gm1216.webp",
     "zhHans": "杏鲍菇",
-    "zhHant": "杏鮑菇"
+    "zhHant": "杏鮑菇",
+    "ko": "새송이버섯",
+    "th": "เห็ดออรินจิ"
   },
   {
     "id": "F042",
@@ -405,7 +471,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f042.webp",
     "zhHans": "辣白菜",
-    "zhHant": "韓式白菜泡菜"
+    "zhHant": "韓式白菜泡菜",
+    "ko": "배추김치",
+    "th": "กิมจิผักกาดขาว"
   },
   {
     "id": "F043",
@@ -417,7 +485,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f043.webp",
     "zhHans": "韩式萝卜泡菜",
-    "zhHant": "韓式蘿蔔泡菜"
+    "zhHant": "韓式蘿蔔泡菜",
+    "ko": "깍두기",
+    "th": "กิมจิหัวไชเท้าหั่นเต๋า"
   },
   {
     "id": "F044",
@@ -429,7 +499,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f044.webp",
     "zhHans": "双拼泡菜",
-    "zhHant": "兩款泡菜拼盤"
+    "zhHant": "兩款泡菜拼盤",
+    "ko": "김치 모둠 2종",
+    "th": "กิมจิรวม 2 ชนิด"
   },
   {
     "id": "F045",
@@ -441,7 +513,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f045.webp",
     "zhHans": "四种韩式凉拌菜",
-    "zhHant": "四款韓式涼拌菜"
+    "zhHant": "四款韓式涼拌菜",
+    "ko": "나물 모둠 4종",
+    "th": "ผักปรุงรสเกาหลี (นามุล) 4 ชนิด"
   },
   {
     "id": "F046",
@@ -453,7 +527,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f046.webp",
     "zhHans": "韩式生菜沙拉",
-    "zhHant": "韓式生菜沙拉"
+    "zhHant": "韓式生菜沙拉",
+    "ko": "한국식 겉절이 샐러드",
+    "th": "สลัดผักสไตล์เกาหลี"
   },
   {
     "id": "F047",
@@ -465,7 +541,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f047-gm1216.webp",
     "zhHans": "盐昆布卷心菜",
-    "zhHant": "鹽昆布高麗菜"
+    "zhHant": "鹽昆布高麗菜",
+    "ko": "소금 다시마 양배추무침",
+    "th": "กะหล่ำปลีคลุกสาหร่ายคอมบุปรุงเกลือ"
   },
   {
     "id": "F048",
@@ -477,7 +555,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f048.webp",
     "zhHans": "包肉生菜",
-    "zhHant": "包肉生菜"
+    "zhHant": "包肉生菜",
+    "ko": "쌈용 상추",
+    "th": "ผักกาดหอมสำหรับห่อเนื้อ"
   },
   {
     "id": "F049",
@@ -489,7 +569,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f049-gm1216.webp",
     "zhHans": "盐昆布黄瓜",
-    "zhHant": "鹽昆布小黃瓜"
+    "zhHant": "鹽昆布小黃瓜",
+    "ko": "소금 다시마 오이무침",
+    "th": "แตงกวาคลุกสาหร่ายคอมบุปรุงเกลือ"
   },
   {
     "id": "F050",
@@ -501,7 +583,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f050.webp",
     "zhHans": "毛豆",
-    "zhHant": "毛豆"
+    "zhHant": "毛豆",
+    "ko": "풋콩 (에다마메)",
+    "th": "ถั่วแระญี่ปุ่น"
   },
   {
     "id": "F055",
@@ -513,7 +597,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f055-egg.webp",
     "zhHans": "韩式拌饭",
-    "zhHant": "韓式拌飯"
+    "zhHant": "韓式拌飯",
+    "ko": "비빔밥",
+    "th": "บิบิมบับ (ข้าวยำเกาหลี)"
   },
   {
     "id": "F057",
@@ -525,7 +611,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f057.webp",
     "zhHans": "韩式辣牛肉汤饭",
-    "zhHant": "韓式辣牛肉湯飯"
+    "zhHant": "韓式辣牛肉湯飯",
+    "ko": "육개장 국밥",
+    "th": "ข้าวต้มซุปเนื้อเกาหลีรสเผ็ด"
   },
   {
     "id": "F058",
@@ -537,7 +625,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f058-gm1216.webp",
     "zhHans": "米饭（小）",
-    "zhHant": "白飯（小）"
+    "zhHant": "白飯（小）",
+    "ko": "공깃밥 (소)",
+    "th": "ข้าวสวย (เล็ก)"
   },
   {
     "id": "F059",
@@ -549,7 +639,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f059-gm1216.webp",
     "zhHans": "米饭（中）",
-    "zhHant": "白飯（中）"
+    "zhHant": "白飯（中）",
+    "ko": "공깃밥 (중)",
+    "th": "ข้าวสวย (กลาง)"
   },
   {
     "id": "F060",
@@ -561,7 +653,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f060-gm1216.webp",
     "zhHans": "米饭（大）",
-    "zhHant": "白飯（大）"
+    "zhHant": "白飯（大）",
+    "ko": "공깃밥 (대)",
+    "th": "ข้าวสวย (ใหญ่)"
   },
   {
     "id": "F061",
@@ -573,7 +667,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f061.webp",
     "zhHans": "韩式海苔",
-    "zhHant": "韓式海苔"
+    "zhHant": "韓式海苔",
+    "ko": "한국 김",
+    "th": "สาหร่ายเกาหลี"
   },
   {
     "id": "F063",
@@ -585,7 +681,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f063.webp",
     "zhHans": "裙带菜汤",
-    "zhHant": "海帶芽湯"
+    "zhHant": "海帶芽湯",
+    "ko": "미역국",
+    "th": "ซุปสาหร่ายวากาเมะ"
   },
   {
     "id": "F064",
@@ -597,7 +695,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f064.webp",
     "zhHans": "蛋花汤",
-    "zhHant": "蛋花湯"
+    "zhHant": "蛋花湯",
+    "ko": "달걀국",
+    "th": "ซุปไข่"
   },
   {
     "id": "F065",
@@ -609,7 +709,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f065.webp",
     "zhHans": "裙带菜蛋花汤",
-    "zhHant": "海帶芽蛋花湯"
+    "zhHant": "海帶芽蛋花湯",
+    "ko": "미역 달걀국",
+    "th": "ซุปไข่ใส่สาหร่ายวากาเมะ"
   },
   {
     "id": "F066",
@@ -621,7 +723,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f066.webp",
     "zhHans": "韩式辣牛肉汤",
-    "zhHant": "韓式辣牛肉湯"
+    "zhHant": "韓式辣牛肉湯",
+    "ko": "육개장",
+    "th": "ยุกแกจัง (ซุปเนื้อเกาหลีรสเผ็ด)"
   },
   {
     "id": "F068",
@@ -633,7 +737,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f068-gm1216.webp",
     "zhHans": "盛冈冷面",
-    "zhHant": "盛岡冷麵"
+    "zhHant": "盛岡冷麵",
+    "ko": "모리오카 냉면",
+    "th": "บะหมี่เย็นโมริโอกะ"
   },
   {
     "id": "F069",
@@ -645,7 +751,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f069.webp",
     "zhHans": "韩式辣牛肉汤拉面",
-    "zhHant": "韓式辣牛肉湯拉麵"
+    "zhHant": "韓式辣牛肉湯拉麵",
+    "ko": "육개장 라멘",
+    "th": "ราเมนซุปเนื้อเกาหลีรสเผ็ด"
   },
   {
     "id": "F071",
@@ -657,7 +765,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f071.webp",
     "zhHans": "冰淇淋",
-    "zhHant": "冰淇淋"
+    "zhHant": "冰淇淋",
+    "ko": "아이스크림",
+    "th": "ไอศกรีม"
   },
   {
     "id": "F072",
@@ -669,7 +779,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "f072-gm1216.webp",
     "zhHans": "杏仁豆腐",
-    "zhHant": "杏仁豆腐"
+    "zhHant": "杏仁豆腐",
+    "ko": "안닌도후 (행인두부)",
+    "th": "เต้าฮวยอัลมอนด์"
   },
   {
     "id": "A058",
@@ -681,7 +793,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "beer.webp",
     "zhHans": "生啤酒",
-    "zhHant": "生啤酒"
+    "zhHant": "生啤酒",
+    "ko": "생맥주",
+    "th": "เบียร์สด"
   },
   {
     "id": "A060",
@@ -693,7 +807,9 @@ window.MENU_DATA = [
     "tag": "ノンアルコール",
     "image": "a060.webp",
     "zhHans": "无酒精啤酒",
-    "zhHant": "無酒精啤酒"
+    "zhHant": "無酒精啤酒",
+    "ko": "논알코올 맥주",
+    "th": "เบียร์ไร้แอลกอฮอล์"
   },
   {
     "id": "A061",
@@ -705,7 +821,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "a061.webp",
     "zhHans": "威士忌苏打",
-    "zhHant": "威士忌蘇打"
+    "zhHant": "威士忌蘇打",
+    "ko": "위스키 하이볼",
+    "th": "วิสกี้ไฮบอล"
   },
   {
     "id": "A146",
@@ -717,7 +835,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "",
     "zhHans": "威士忌可乐",
-    "zhHant": "威士忌可樂"
+    "zhHant": "威士忌可樂",
+    "ko": "콜라 하이볼",
+    "th": "วิสกี้โค้ก"
   },
   {
     "id": "A147",
@@ -729,7 +849,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "",
     "zhHans": "威士忌姜汁汽水",
-    "zhHant": "威士忌薑汁汽水"
+    "zhHant": "威士忌薑汁汽水",
+    "ko": "진저 하이볼",
+    "th": "วิสกี้จินเจอร์เอล"
   },
   {
     "id": "A064",
@@ -741,7 +863,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "a064.webp",
     "zhHans": "柠檬沙瓦",
-    "zhHant": "檸檬沙瓦"
+    "zhHant": "檸檬沙瓦",
+    "ko": "레몬 사와",
+    "th": "เลมอนซาวร์"
   },
   {
     "id": "A121",
@@ -753,7 +877,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a121.webp",
     "zhHans": "能量沙瓦",
-    "zhHant": "能量沙瓦"
+    "zhHant": "能量沙瓦",
+    "ko": "에너지 사와",
+    "th": "ซาวร์ผสมเครื่องดื่มชูกำลัง"
   },
   {
     "id": "A122",
@@ -765,7 +891,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a122.webp",
     "zhHans": "番茄沙瓦",
-    "zhHant": "番茄沙瓦"
+    "zhHant": "番茄沙瓦",
+    "ko": "토마토 사와",
+    "th": "มะเขือเทศซาวร์"
   },
   {
     "id": "A148",
@@ -777,7 +905,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "",
     "zhHans": "可尔必思沙瓦",
-    "zhHant": "可爾必思沙瓦"
+    "zhHant": "可爾必思沙瓦",
+    "ko": "칼피스 사와",
+    "th": "คาลพิสซาวร์"
   },
   {
     "id": "A068",
@@ -789,7 +919,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "a068.webp",
     "zhHans": "乌龙茶烧酒",
-    "zhHant": "烏龍茶燒酎"
+    "zhHant": "烏龍茶燒酎",
+    "ko": "우롱하이 (우롱차 소주)",
+    "th": "โชจูผสมชาอู่หลง"
   },
   {
     "id": "A075",
@@ -801,7 +933,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "a075.webp",
     "zhHans": "红葡萄酒（杯）",
-    "zhHant": "紅葡萄酒（杯）"
+    "zhHant": "紅葡萄酒（杯）",
+    "ko": "레드 와인 (잔)",
+    "th": "ไวน์แดงแบบแก้ว"
   },
   {
     "id": "A076",
@@ -813,7 +947,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "a076.webp",
     "zhHans": "白葡萄酒（杯）",
-    "zhHant": "白葡萄酒（杯）"
+    "zhHant": "白葡萄酒（杯）",
+    "ko": "화이트 와인 (잔)",
+    "th": "ไวน์ขาวแบบแก้ว"
   },
   {
     "id": "A070",
@@ -825,7 +961,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "a070.webp",
     "zhHans": "日本清酒",
-    "zhHant": "日本清酒"
+    "zhHant": "日本清酒",
+    "ko": "사케",
+    "th": "สาเก"
   },
   {
     "id": "A128",
@@ -837,7 +975,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a128.webp",
     "zhHans": "金汤力",
-    "zhHant": "琴通寧"
+    "zhHant": "琴通寧",
+    "ko": "진토닉",
+    "th": "จินโทนิก"
   },
   {
     "id": "A127",
@@ -849,7 +989,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a127.webp",
     "zhHans": "金酒青柠苏打",
-    "zhHant": "琴酒萊姆蘇打"
+    "zhHant": "琴酒萊姆蘇打",
+    "ko": "진 리키",
+    "th": "จินริกกี้"
   },
   {
     "id": "A129",
@@ -861,7 +1003,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a129.webp",
     "zhHans": "金酒姜汁汽水",
-    "zhHant": "琴酒薑汁汽水"
+    "zhHant": "琴酒薑汁汽水",
+    "ko": "진 벅",
+    "th": "จินบั๊ก"
   },
   {
     "id": "A130",
@@ -873,7 +1017,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a130.webp",
     "zhHans": "朗姆可乐",
-    "zhHant": "蘭姆可樂"
+    "zhHant": "蘭姆可樂",
+    "ko": "럼 콕",
+    "th": "รัมโค้ก"
   },
   {
     "id": "A131",
@@ -885,7 +1031,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a131.webp",
     "zhHans": "朗姆姜汁汽水",
-    "zhHant": "蘭姆薑汁汽水"
+    "zhHant": "蘭姆薑汁汽水",
+    "ko": "럼 벅",
+    "th": "รัมบั๊ก"
   },
   {
     "id": "A132",
@@ -897,7 +1045,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a132.webp",
     "zhHans": "朗姆汤力",
-    "zhHant": "蘭姆通寧"
+    "zhHant": "蘭姆通寧",
+    "ko": "럼 토닉",
+    "th": "รัมโทนิก"
   },
   {
     "id": "A124",
@@ -909,7 +1059,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a124.webp",
     "zhHans": "龙舌兰 shot",
-    "zhHant": "龍舌蘭 shot"
+    "zhHant": "龍舌蘭 shot",
+    "ko": "테킬라 샷",
+    "th": "เตกีลาช็อต"
   },
   {
     "id": "A125",
@@ -921,7 +1073,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a125.webp",
     "zhHans": "龙舌兰橙汁",
-    "zhHant": "龍舌蘭柳橙汁"
+    "zhHant": "龍舌蘭柳橙汁",
+    "ko": "테킬라 오렌지",
+    "th": "เตกีลาน้ำส้ม"
   },
   {
     "id": "A126",
@@ -933,7 +1087,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a126.webp",
     "zhHans": "龙舌兰汤力",
-    "zhHant": "龍舌蘭通寧"
+    "zhHant": "龍舌蘭通寧",
+    "ko": "테킬라 토닉",
+    "th": "เตกีลาโทนิก"
   },
   {
     "id": "A133",
@@ -945,7 +1101,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a133.webp",
     "zhHans": "莫斯科骡子",
-    "zhHant": "莫斯科騾子"
+    "zhHant": "莫斯科騾子",
+    "ko": "모스코 뮬",
+    "th": "มอสโกมิวล์"
   },
   {
     "id": "A134",
@@ -957,7 +1115,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a134.webp",
     "zhHans": "螺丝起子（伏特加橙汁）",
-    "zhHant": "螺絲起子（伏特加柳橙汁）"
+    "zhHant": "螺絲起子（伏特加柳橙汁）",
+    "ko": "스크루드라이버",
+    "th": "สกรูไดรเวอร์"
   },
   {
     "id": "A135",
@@ -969,7 +1129,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a135.webp",
     "zhHans": "伏特加汤力",
-    "zhHant": "伏特加通寧"
+    "zhHant": "伏特加通寧",
+    "ko": "보드카 토닉",
+    "th": "วอดก้าโทนิก"
   },
   {
     "id": "A123",
@@ -981,7 +1143,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a123.webp",
     "zhHans": "能量汽水伏特加",
-    "zhHant": "能量汽水伏特加"
+    "zhHant": "能量汽水伏特加",
+    "ko": "에너지 보드카",
+    "th": "วอดก้าผสมเครื่องดื่มชูกำลัง"
   },
   {
     "id": "A097",
@@ -993,7 +1157,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "a097.webp",
     "zhHans": "黑加仑利口酒橙汁",
-    "zhHant": "黑醋栗利口酒柳橙汁"
+    "zhHant": "黑醋栗利口酒柳橙汁",
+    "ko": "카시스 오렌지",
+    "th": "เหล้าคาสซิสผสมน้ำส้ม"
   },
   {
     "id": "A136",
@@ -1005,7 +1171,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a136.webp",
     "zhHans": "黑加仑利口酒乌龙茶",
-    "zhHant": "黑醋栗利口酒烏龍茶"
+    "zhHant": "黑醋栗利口酒烏龍茶",
+    "ko": "카시스 우롱",
+    "th": "เหล้าคาสซิสผสมชาอู่หลง"
   },
   {
     "id": "A096",
@@ -1017,7 +1185,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "a096.webp",
     "zhHans": "黑加仑利口酒苏打",
-    "zhHant": "黑醋栗利口酒蘇打"
+    "zhHant": "黑醋栗利口酒蘇打",
+    "ko": "카시스 소다",
+    "th": "เหล้าคาสซิสผสมโซดา"
   },
   {
     "id": "A137",
@@ -1029,7 +1199,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a137.webp",
     "zhHans": "桃子利口酒橙汁",
-    "zhHant": "水蜜桃利口酒柳橙汁"
+    "zhHant": "水蜜桃利口酒柳橙汁",
+    "ko": "피치 오렌지",
+    "th": "เหล้าพีชผสมน้ำส้ม"
   },
   {
     "id": "A138",
@@ -1041,7 +1213,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a138.webp",
     "zhHans": "桃子利口酒乌龙茶",
-    "zhHant": "水蜜桃利口酒烏龍茶"
+    "zhHant": "水蜜桃利口酒烏龍茶",
+    "ko": "피치 우롱",
+    "th": "เหล้าพีชผสมชาอู่หลง"
   },
   {
     "id": "A073",
@@ -1053,7 +1227,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a073.webp",
     "zhHans": "赤雾岛红薯烧酒",
-    "zhHant": "赤霧島芋燒酎"
+    "zhHant": "赤霧島芋燒酎",
+    "ko": "아카키리시마 (고구마 소주)",
+    "th": "โชจูมันเทศ อากะคิริชิมะ"
   },
   {
     "id": "A139",
@@ -1065,7 +1241,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a139.webp",
     "zhHans": "Shiro 米烧酒",
-    "zhHant": "Shiro 米燒酎"
+    "zhHant": "Shiro 米燒酎",
+    "ko": "시로 (쌀 소주)",
+    "th": "โชจูข้าว ชิโระ"
   },
   {
     "id": "A072",
@@ -1077,7 +1255,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "drink-1216-a072.webp",
     "zhHans": "阎魔大麦烧酒",
-    "zhHant": "閻魔麥燒酎"
+    "zhHant": "閻魔麥燒酎",
+    "ko": "엔마 (보리 소주)",
+    "th": "โชจูข้าวบาร์เลย์ เอ็นมะ"
   },
   {
     "id": "A074",
@@ -1089,7 +1269,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "a074.webp",
     "zhHans": "梅酒",
-    "zhHant": "梅酒"
+    "zhHant": "梅酒",
+    "ko": "매실주",
+    "th": "เหล้าบ๊วย"
   },
   {
     "id": "A077",
@@ -1101,7 +1283,9 @@ window.MENU_DATA = [
     "tag": "ノンアルコール",
     "image": "a077.webp",
     "zhHans": "可乐",
-    "zhHant": "可樂"
+    "zhHant": "可樂",
+    "ko": "콜라",
+    "th": "โคล่า"
   },
   {
     "id": "A078",
@@ -1113,7 +1297,9 @@ window.MENU_DATA = [
     "tag": "ノンアルコール",
     "image": "a078.webp",
     "zhHans": "姜汁汽水",
-    "zhHant": "薑汁汽水"
+    "zhHant": "薑汁汽水",
+    "ko": "진저에일",
+    "th": "จินเจอร์เอล"
   },
   {
     "id": "A142",
@@ -1125,7 +1311,9 @@ window.MENU_DATA = [
     "tag": "ノンアルコール",
     "image": "drink-1216-a142.webp",
     "zhHans": "蜜瓜汽水",
-    "zhHant": "哈密瓜汽水"
+    "zhHant": "哈密瓜汽水",
+    "ko": "멜론 소다",
+    "th": "เมลอนโซดา"
   },
   {
     "id": "A141",
@@ -1137,7 +1325,9 @@ window.MENU_DATA = [
     "tag": "ノンアルコール",
     "image": "drink-1216-a141.webp",
     "zhHans": "Real Gold 能量汽水",
-    "zhHant": "Real Gold 能量汽水"
+    "zhHant": "Real Gold 能量汽水",
+    "ko": "리얼 골드 (에너지 탄산음료)",
+    "th": "เรียลโกลด์ (เครื่องดื่มชูกำลังอัดลม)"
   },
   {
     "id": "A140",
@@ -1149,7 +1339,9 @@ window.MENU_DATA = [
     "tag": "ノンアルコール",
     "image": "drink-1216-a140.webp",
     "zhHans": "汤力水",
-    "zhHant": "通寧水"
+    "zhHant": "通寧水",
+    "ko": "토닉워터",
+    "th": "โทนิกวอเตอร์"
   },
   {
     "id": "A079",
@@ -1161,7 +1353,9 @@ window.MENU_DATA = [
     "tag": "ノンアルコール",
     "image": "a079.webp",
     "zhHans": "橙汁",
-    "zhHant": "柳橙汁"
+    "zhHant": "柳橙汁",
+    "ko": "오렌지 주스",
+    "th": "น้ำส้ม"
   },
   {
     "id": "A143",
@@ -1173,7 +1367,9 @@ window.MENU_DATA = [
     "tag": "ノンアルコール",
     "image": "drink-1216-a143.webp",
     "zhHans": "番茄汁",
-    "zhHant": "番茄汁"
+    "zhHant": "番茄汁",
+    "ko": "토마토 주스",
+    "th": "น้ำมะเขือเทศ"
   },
   {
     "id": "A149",
@@ -1185,7 +1381,9 @@ window.MENU_DATA = [
     "tag": "",
     "image": "",
     "zhHans": "可尔必思",
-    "zhHant": "可爾必思"
+    "zhHant": "可爾必思",
+    "ko": "칼피스",
+    "th": "คาลพิส"
   },
   {
     "id": "A080",
@@ -1197,7 +1395,9 @@ window.MENU_DATA = [
     "tag": "ノンアルコール",
     "image": "a080.webp",
     "zhHans": "乌龙茶",
-    "zhHant": "烏龍茶"
+    "zhHant": "烏龍茶",
+    "ko": "우롱차",
+    "th": "ชาอู่หลง"
   },
   {
     "id": "A144",
@@ -1209,7 +1409,9 @@ window.MENU_DATA = [
     "tag": "ノンアルコール",
     "image": "drink-1216-a144.webp",
     "zhHans": "冰红茶",
-    "zhHant": "冰紅茶"
+    "zhHant": "冰紅茶",
+    "ko": "아이스티",
+    "th": "ชาเย็น"
   },
   {
     "id": "A145",
@@ -1221,7 +1423,9 @@ window.MENU_DATA = [
     "tag": "ノンアルコール",
     "image": "drink-1216-a145.webp",
     "zhHans": "冰咖啡",
-    "zhHant": "冰咖啡"
+    "zhHant": "冰咖啡",
+    "ko": "아이스커피",
+    "th": "กาแฟเย็น"
   },
   {
     "id": "A100",
@@ -1233,6 +1437,8 @@ window.MENU_DATA = [
     "tag": "ノンアルコール",
     "image": "a100.webp",
     "zhHans": "热咖啡",
-    "zhHant": "熱咖啡"
+    "zhHant": "熱咖啡",
+    "ko": "따뜻한 커피",
+    "th": "กาแฟร้อน"
   }
 ];

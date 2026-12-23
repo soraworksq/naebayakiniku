@@ -15,9 +15,9 @@ from urllib.parse import urljoin
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = {"ja": "index.html", "en": "en.html", "zh-Hans": "zh-hans.html", "zh-Hant": "zh-hant.html"}
-LOCALES = {"ja": "ja_JP", "en": "en_US", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW"}
-NAME_FIELDS = {"ja": "name", "en": "en", "zh-Hans": "zhHans", "zh-Hant": "zhHant"}
+PAGES = {"ja": "index.html", "en": "en.html", "zh-Hans": "zh-hans.html", "zh-Hant": "zh-hant.html", "ko": "ko.html", "th": "th.html"}
+LOCALES = {"ja": "ja_JP", "en": "en_US", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", "ko": "ko_KR", "th": "th_TH"}
+NAME_FIELDS = {"ja": "name", "en": "en", "zh-Hans": "zhHans", "zh-Hant": "zhHant", "ko": "ko", "th": "th"}
 PROVISIONAL_STATUS_FIELDS = {"openingHours", "priceRange",
                              "aggregateRating", "review", "geo"}
 SM = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -34,6 +34,11 @@ class Scan(HTMLParser):
         self.title = []
         self.schemas = []
         self.selected = []
+        self.options = []
+        self.hrefs = []
+        self.headings = []
+        self.in_heading = False
+        self.card_ids = []
         self.menu_cards = 0
         self.fallback_count = 0
         self.fallback_entries = []
@@ -66,11 +71,20 @@ class Scan(HTMLParser):
         if tag == "script" and self.in_head and attrs.get("type") == "application/ld+json":
             self.in_json = True
             self.buf = ""
+        if tag == "h1":
+            self.headings.append("")
+            self.in_heading = True
+        if tag == "a" and attrs.get("href"):
+            self.hrefs.append(attrs["href"])
+        if tag == "button" and "item-main" in attrs.get("class", "").split():
+            self.card_ids.append(attrs.get("data-detail"))
+        if tag == "option" and attrs.get("value") in PAGES:
+            self.options.append(attrs["value"])
         if tag == "option" and "selected" in attrs:
             self.selected.append(attrs.get("value"))
         if tag == "article" and "menu-item" in attrs.get("class", "").split():
             self.menu_cards += 1
-        if tag == "noscript" and attrs.get("id") == "seo-menu-fallback":
+        if tag == "div" and attrs.get("id") == "seo-menu-fallback":
             self.in_fallback = True
         if self.in_fallback and tag == "li":
             self.fallback_count += 1
@@ -78,6 +92,8 @@ class Scan(HTMLParser):
             self.buf = ""
 
     def handle_endtag(self, tag):
+        if tag == "h1":
+            self.in_heading = False
         if tag == "head":
             self.in_head = False
         if tag == "title" and self.in_title:
@@ -89,10 +105,12 @@ class Scan(HTMLParser):
         if tag == "li" and self.in_li:
             self.fallback_entries.append(self.buf.strip())
             self.in_li = False
-        if tag == "noscript" and self.in_fallback:
+        if tag == "div" and self.in_fallback:
             self.in_fallback = False
 
     def handle_data(self, data):
+        if self.in_heading:
+            self.headings[-1] += data
         if self.in_title or self.in_json or self.in_li:
             self.buf += data
 
@@ -154,6 +172,12 @@ def validate(root):
     menu = (root/"menu-data.js").read_text(encoding="utf-8")
     items = json.loads(re.search(r"window\.MENU_DATA\s*=\s*(\[.*?\]);", menu, re.S).group(1))
     require(items, "Menu data is empty")
+    require(len({item["id"] for item in items}) == len(items), "Duplicate menu ID")
+    for item in items:
+        for field in NAME_FIELDS.values():
+            require(item.get(field, "").strip(), f"Missing {field} translation for {item['id']}")
+    beef_ids = [item["id"] for item in items if item["category"] == "beef"]
+    require(beef_ids[:5] == ["F022","F012","F013","F014","F015"], "Wagyu platter and cuts must lead the beef menu")
     beef = sum(item["category"] == "beef" for item in items)
     seen_titles, seen_desc = set(), set()
     image_url = base+"assets/seo-og.jpg"
@@ -170,12 +194,20 @@ def validate(root):
             check(len(values)==1 and bool(values[0].strip()), f"{key}: expected 1 populated tag, got {len(values)}")
             return values[0]
         check(page.lang == lang, f"Wrong document lang: {page.lang!r}")
+        check(Counter(page.options) == Counter(PAGES.keys()), "Language picker must list each language once")
         check(page.selected == [lang], f"Wrong initially selected language: {page.selected}")
         check(len(page.title)==1 and bool(page.title[0]) and page.title[0] not in seen_titles, "Missing/duplicate localized title")
         seen_titles.add(page.title[0])
         desc = one_meta("description")
         check(desc not in seen_desc, "Description not localized")
         seen_desc.add(desc)
+        area, dish = {
+            "ja": ("苗場","黒毛和牛"), "en": ("Naeba","Wagyu"), "zh-Hans": ("苗场","和牛"),
+            "zh-Hant": ("苗場","和牛"), "ko": ("나에바","와규"), "th": ("นาเอบะ","วากิว")
+        }[lang]
+        check(len(page.headings)==1, "Each page needs a single primary heading")
+        for text in (page.title[0], desc, page.headings[0], one_meta("og:title")):
+            check(area in text and dish in text, "Missing localized Naeba/Wagyu text in "+text)
         directives = {part.strip().lower() for part in one_meta("robots").split(",")}
         check("follow" in directives and "nofollow" not in directives, "Crawler follows requirement not met")
         check(("index" in directives and "noindex" not in directives) if public else ("noindex" in directives and "index" not in directives),
@@ -187,7 +219,7 @@ def validate(root):
               {a["hreflang"]:a.get("href") for a in alternate}==expected_alt, "Incorrect reciprocal hreflang")
         footer = [a for a in page.langlinks if a.get("hreflang") in PAGES]
         check(len(footer)==len(PAGES) and {a.get("hreflang"):urljoin(urls[lang],a.get("href","")) for a in footer}==urls,
-              "Missing usable four-language links")
+              "Missing usable six-language links")
         check([a.get("hreflang") for a in footer if a.get("aria-current")=="page"]==[lang], "Current locale marker missing")
         for key,value in {
             "og:type":"website", "og:url":urls[lang], "og:locale":LOCALES[lang],
@@ -209,7 +241,15 @@ def validate(root):
         info=config["restaurant"]
         check(restaurant.get("name")==info["name"] and restaurant.get("alternateName")==info["alternateName"] and
               restaurant.get("url")==base and restaurant.get("@id")==base+"#restaurant" and
-              restaurant.get("hasMap")==info["mapUrl"] and restaurant.get("hasMenu")==base+"#menu", "Restaurant identity/links mismatch")
+              restaurant.get("hasMap")==info["mapUrl"] and info["mapUrl"] in page.hrefs, "Restaurant identity/links mismatch")
+        check(all(restaurant.get(key)==urls[lang]+"#menu" for key in ("menu", "hasMenu")) and
+              "#menu" in page.hrefs, "Localized restaurant menu target missing")
+        profile="https://www.instagram.com/yakiniku.urutora/"
+        check(profile in restaurant.get("sameAs", []) and profile in page.hrefs, "Restaurant profile link missing")
+        check(any(href.startswith("https://www.google.com/maps/dir/?api=1&destination=") for href in page.hrefs),
+              "Missing Google Maps directions")
+        check(restaurant.get("image")==[base+"assets/"+name for name in
+              ("f022-gm1216.webp","hero.webp","f012.webp")], "Incorrect restaurant images")
         address=restaurant.get("address", {})
         check(address.get("@type")=="PostalAddress" and all(address.get(key)==info[key] for key in
               ("postalCode","addressRegion","addressLocality","streetAddress","addressCountry")), "Restaurant address mismatch")
@@ -231,7 +271,9 @@ def validate(root):
             "ja":("スキーシーズン限定・期間中無休","クレジットカード","電子決済","QRコード決済","砂利の駐車場"),
             "en":("Open daily during ski season only","Credit cards","electronic payments","QR code payments","gravel lot"),
             "zh-Hans":("仅在滑雪季营业，期间每天营业","信用卡","电子支付","扫码支付","碎石停车场"),
-            "zh-Hant":("僅於滑雪季營業，期間天天營業","信用卡","電子支付","掃碼支付","碎石停車場")
+            "zh-Hant":("僅於滑雪季營業，期間天天營業","信用卡","電子支付","掃碼支付","碎石停車場"),
+            "ko":("스키 시즌에만 매일 영업","신용카드","전자결제","QR 코드","자갈 주차장"),
+            "th":("เปิดทุกวันเฉพาะช่วงฤดูสกี","บัตรเครดิต","อิเล็กทรอนิกส์","คิวอาร์โค้ด","ลานกรวด")
         }[lang]
         check(all(key in rendered_access for key in (season,card,electronic,qr,"ゲストハウスハイジ",lot)), "Localized access details incomplete")
         check(season.split("・")[0] in desc, "Season missing from search description")
@@ -248,6 +290,7 @@ def validate(root):
         check(all(n==1 for n in page.ids.values()), f"Duplicate ids: {[k for k,n in page.ids.items() if n>1]}")
         for required_id in ("menu","access","visit","menu-results","lang-toggle","seo-menu-fallback"):
             check(page.ids[required_id]==1, f"Missing required id: {required_id}")
+        check(page.card_ids==beef_ids, "Initial meal cards do not match the Wagyu-first beef menu")
         check(page.menu_cards==beef, f"Static default beef category has {page.menu_cards}, expected {beef}")
         check(page.fallback_count==len(items), f"JS-disabled menu has {page.fallback_count}, expected {len(items)}")
         expected_names = Counter(item.get(NAME_FIELDS[lang]) or item["name"] for item in items)
@@ -257,9 +300,10 @@ def validate(root):
             name = item[NAME_FIELDS[lang]]
             raw = item['price']
             total = f"¥{raw * 110 // 100:,}"
-            inc = {"ja":"（税込"+total+"）","en":"("+total+" incl. tax)","zh-Hans":"（含税"+total+"）","zh-Hant":"（含稅"+total+"）"}[lang]
+            inc = {"ja":"（税込"+total+"）","en":"("+total+" incl. tax)","zh-Hans":"（含税"+total+"）","zh-Hant":"（含稅"+total+"）",
+                   "ko":"(세금 포함 "+total+")","th":"(รวมภาษี "+total+")"}[lang]
             check(f"{name} — ¥{raw:,} {inc}" in page.fallback_entries, "Wrong price for "+name)
-        print(f"PASS {filename}: {lang}, title/metadata, reciprocal language links, JSON-LD, {beef} static cards, {len(items)} fallback dishes")
+        print(f"PASS {filename}: {lang}, title/metadata, reciprocal language links, JSON-LD, {beef} static cards, {len(items)} price-list entries")
 
     robots=(root/"robots.txt").read_text(encoding="utf-8")
     require("User-agent: *" in robots and "Allow: /" in robots and "Disallow: /" not in robots, "Robots file blocks crawling")
@@ -268,7 +312,7 @@ def validate(root):
         verify_sitemap(root/"sitemap.xml",urls)
     else:
         require("Sitemap:" not in robots and not (root/"sitemap.xml").exists(), "Pre-opening sitemap must not be advertised as active")
-    print(f"PASS robots/sitemap: publication={mode}, four-language XML validated")
+    print(f"PASS robots/sitemap: publication={mode}, six-language XML validated")
     asset=root/"assets/seo-og.jpg"
     require(asset.is_file(), "Missing assets/seo-og.jpg")
     require(jpeg_size(asset)==(1200,630), f"Wrong OG JPEG dimensions: {jpeg_size(asset)}")

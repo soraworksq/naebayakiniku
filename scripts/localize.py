@@ -9,9 +9,9 @@ from html.parser import HTMLParser
 import json
 import re
 
-LANGUAGES = ("ja", "en", "zh-Hans", "zh-Hant")
-NAME_FIELD = {"ja": "name", "en": "en", "zh-Hans": "zhHans", "zh-Hant": "zhHant"}
-LABEL = {"ja": "JP", "en": "EN", "zh-Hans": "简", "zh-Hant": "繁"}
+LANGUAGES = ("ja", "en", "zh-Hans", "zh-Hant", "ko", "th")
+NAME_FIELD = {"ja": "name", "en": "en", "zh-Hans": "zhHans", "zh-Hant": "zhHant", "ko": "ko", "th": "th"}
+LABEL = {"ja": "JP", "en": "EN", "zh-Hans": "简", "zh-Hant": "繁", "ko": "KO", "th": "TH"}
 CATEGORIES = [
     ("all", "すべて", "All"),
     ("recommended", "おすすめ", "Highlights"),
@@ -59,21 +59,23 @@ def localize_html(html, app_js, menu_js, lang):
     if lang not in LANGUAGES:
         raise ValueError("Unsupported language: " + lang)
 
-    chinese = _load_json_object(app_js, r"const\s+chinese\s*=\s*(\{.*?\});\s*const\s+languages")
-    chinese.setdefault("Draft beer", ["生啤酒", "生啤酒"])
+    translations = _load_json_object(app_js, r"const\s+translations\s*=\s*(\{.*?\});\s*const\s+languages")
     items = _load_json_object(menu_js, r"window\.MENU_DATA\s*=\s*(\[.*?\]);")
     byid = {item["id"]: item for item in items}
 
-    def t(ja, en, hans=None, hant=None):
+    def t(ja, en, hans=None, hant=None, ko=None, th=None):
         if lang == "ja":
             return ja
         if lang == "en":
             return en
-        i = 0 if lang == "zh-Hans" else 1
-        explicit = [hans, hant][i]
+        i = LANGUAGES.index(lang) - 2
+        explicit = [hans, hant, ko, th][i]
         if explicit is not None:
             return explicit
-        return chinese.get(en, [en, en])[i]
+        value = translations.get(en, [None]*4)[i]
+        if not value and en.strip():
+            raise ValueError(f"Missing {lang} translation for {en!r}")
+        return value or en
 
     def name_of(item):
         return item.get(NAME_FIELD[lang]) or item["name"]
@@ -83,7 +85,7 @@ def localize_html(html, app_js, menu_js, lang):
 
     def tax(price):
         amount = yen(price * 110 // 100)
-        return t(f"（税込{amount}）", f"({amount} incl. tax)", f"（含税{amount}）", f"（含稅{amount}）")
+        return t(f"（税込{amount}）", f"({amount} incl. tax)", f"（含税{amount}）", f"（含稅{amount}）", f"(세금 포함 {amount})", f"(รวมภาษี {amount})")
 
     def category_label(cat):
         for key, ja, en in CATEGORIES:
@@ -117,7 +119,7 @@ def localize_html(html, app_js, menu_js, lang):
             )
         return "".join(cards)
 
-    def noscript_menu():
+    def price_directory():
         message = t("JavaScriptが無効です。全メニューの名称と価格は以下で確認できます。検索と食べたいリストの利用にはJavaScriptを有効にしてください。",
                     "JavaScript is disabled. All dish names and prices are listed below. Enable JavaScript to use menu search and My picks.",
                     "JavaScript 已停用。以下列出了全部菜品名称和价格。请启用 JavaScript 以使用菜单搜索和想吃清单。",
@@ -128,10 +130,12 @@ def localize_html(html, app_js, menu_js, lang):
             if group:
                 names = "".join(f'<li>{escape(name_of(item))} — {yen(item["price"])} {escape(tax(item["price"]))}</li>' for item in group)
                 groups.append(f'<details><summary>{escape(t(ja,en))} ({len(group)})</summary><ul>{names}</ul></details>')
-        # Normal JS-enabled design is unaffected. Without JS, disclose which
-        # controls do not work and provide the complete textual menu instead.
-        return ('<style>#menu-results,#menu-tabs,#menu-count,.menu-toolbar,.menu-results-head{display:none}.reveal{opacity:1!important;transform:none!important}</style>'
-                f'<p>{escape(message)}</p>' + "".join(groups))
+        # A compact, readable price list is available with or without JavaScript.
+        title = t("全メニューの価格一覧", "All menu prices", "全部菜品价格", "完整價目表",
+                  "전체 메뉴 가격표", "ราคาทุกเมนู")
+        return ('<noscript><style>#menu-results,#menu-tabs,#menu-count,.menu-toolbar,.menu-results-head,.list-open,.signature-foot,.sharing-copy button,.copy-address,#privacy-button,.language-control{display:none!important}.reveal{opacity:1!important;transform:none!important}.mobile-bottom{grid-template-columns:repeat(3,1fr)}</style>'
+                f'<p>{escape(message)}</p></noscript><details class="price-directory"><summary>{escape(title)}</summary>'
+                + "".join(groups) + '</details>')
 
     line_starts = [0]
     for m in re.finditer("\n", html):
@@ -161,13 +165,13 @@ def localize_html(html, app_js, menu_js, lang):
         if ident == "menu-count":
             n = sum(item["category"] == "beef" for item in items)
             category = category_label("beef")
-            return escape(t(f"{category} · {n} 品", f"{category} · {n} items", f"{category} · {n} 项", f"{category} · {n} 項"))
+            return escape(t(f"{category} · {n} 品", f"{category} · {n} items", f"{category} · {n} 项", f"{category} · {n} 項", f"{category} · {n}개", f"{category} · {n} รายการ"))
         if ident == "menu-tabs":
             return menu_tabs()
         if ident == "menu-results":
             return menu_cards()
-        if tag == "noscript":  # Existing menu no-JS note; don't alter unrelated fallbacks.
-            return None
+        if ident == "seo-menu-fallback":
+            return price_directory()
         return None
 
     class Localizer(HTMLParser):
@@ -193,9 +197,6 @@ def localize_html(html, app_js, menu_js, lang):
             replacement = None
             if self.in_body:
                 replacement = target_content(attrs, tag)
-                if tag == "noscript" and (attrs.get("id") == "seo-menu-fallback" or any(frame[3].get("id") == "menu" for frame in self.stack)):
-                    modified = set_attr(modified, "id", "seo-menu-fallback")
-                    attrs["id"] = "seo-menu-fallback"
                 if tag == "img" and "data-alt-ja" in attrs:
                     en = attrs.get("data-alt-en", attrs["data-alt-ja"])
                     if en == attrs["data-alt-ja"] and en in ALT_FALLBACKS:
@@ -209,7 +210,7 @@ def localize_html(html, app_js, menu_js, lang):
                         label = name_of(byid[attrs["data-detail"]]) + t("の詳細を見る", ": view details")
                         modified = set_attr(modified, "aria-label", label)
                     elif aria in ARIALABELS:
-                        modified = set_attr(modified, "aria-label", ARIALABELS[aria][LANGUAGES.index(lang)-1])
+                        modified = set_attr(modified, "aria-label", t(aria, *ARIALABELS[aria]))
                 if attrs.get("id") == "menu-search":
                     modified = set_attr(modified, "placeholder", t("カルビ、冷麺、ビール…", "Search kalbi, noodles, beer…", "搜索牛五花、冷面、啤酒…", "搜尋牛五花、冷麵、啤酒…"))
                 if tag == "option" and attrs.get("value") in LANGUAGES:
@@ -233,10 +234,6 @@ def localize_html(html, app_js, menu_js, lang):
                 saved_tag, begin, replacement, attrs = self.stack[idx]
                 self.stack = self.stack[:idx]
                 old = html[begin:stop]
-                # Localize precisely the menu's existing no-JS fallback, not
-                # language links or another fallback inserted by the builder.
-                if tag == "noscript" and (attrs.get("id") == "seo-menu-fallback" or "メニューの検索・全品表示にはJavaScriptを有効にしてください" in old):
-                    replacement = noscript_menu()
                 if replacement is not None and replacement != old:
                     patches.append((begin, stop, replacement))
             if tag == "body":

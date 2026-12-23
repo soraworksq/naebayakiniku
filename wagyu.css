@@ -1,0 +1,112 @@
+/* Black Wagyu platter. Preserve the full photo on mobile. */
+:root{--coal:#181511;--gold:#efc189}
+.wagyu-hero{isolation:isolate;position:relative;overflow:hidden;background:var(--coal);color:#fff9ee}
+.wagyu-inner{width:min(87%,1380px);margin:auto;position:relative;padding-block:clamp(60px,6.4vw,102px);z-index:1}
+.wagyu-media{position:absolute;inset:0 0 0 37%}
+.wagyu-media img{display:block;width:100%;height:100%;object-fit:cover}
+.wagyu-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--coal),rgba(24,21,17,.66) 12%,transparent 45%),linear-gradient(0deg,#130b065c,transparent 20%)}
+.wagyu-media>span{position:absolute;bottom:15px;right:22px;color:white;z-index:1;font-size:11px;text-shadow:0 1px 4px #000}
+.wagyu-overline{color:var(--gold);display:flex;align-items:center;gap:13px;font:600 11px/1.6 Arial,sans-serif;letter-spacing:.21em}
+.wagyu-overline i{display:block;height:1px;width:33px;background:currentColor}
+.wagyu-hero h1{font:800 clamp(37px,4.65vw,79px)/1.32 var(--serif);margin:21px 0 20px;letter-spacing:.02em}
+.wagyu-hero h1 span{display:inline-block}
+.wagyu-hero:lang(en) h1{font:normal clamp(43px,6.1vw,94px)/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+.wagyu-hero:lang(en) h1 span:last-child{font-style:italic}
+.wagyu-place{font-size:clamp(14px,1.12vw,17px);line-height:1.6;max-width:46%;color:#f3eade}
+.wagyu-feature{display:flex;align-items:center;justify-content:space-between;width:min(440px,46%);gap:16px;margin:32px 0 27px;padding:18px 0;border-block:1px solid #e8d0aa59}
+.wagyu-feature:hover{border-color:#efc189}
+.wagyu-feature strong,.wagyu-feature>span>span{display:block}
+.wagyu-feature strong{font-size:clamp(16px,1.38vw,21px);font-weight:600;line-height:1.4}
+.wagyu-feature strong+span{font-size:13px;color:#d8c9b5;line-height:1.45;margin-top:5px}
+.wagyu-amount{white-space:nowrap;text-align:right}
+.wagyu-amount>span{font:600 23px/1.2 Arial,sans-serif}
+.wagyu-actions{display:flex;gap:12px}
+.wagyu-actions .btn{min-width:141px;min-height:52px;padding:12px 23px;line-height:1.35}
+.wagyu-actions .btn-red{background:#b32c27}
+.wagyu-actions .btn-red:hover{background:var(--red-dark)}
+.wagyu-actions .btn-light-outline{border-color:#f4e7d3a6}
+.wagyu-actions .btn-light-outline:hover{background:#fff1}
+.route-pair{display:flex;gap:25px;align-items:center;flex-wrap:wrap;margin-block:18px}
+.route-pair a,.feedback a{font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.feedback{margin-top:25px;font-size:14px;line-height:1.7}
+.feedback a{display:inline-block;padding:5px}
+.signature-title,.sharing-price-row{flex-wrap:wrap}
+.sharing-photo img{position:absolute;inset:0}
+.sharing .sharing-copy h2{font-size:clamp(31px,3vw,50px);line-height:1.3;white-space:normal}
+.signature-body{display:flex;flex-direction:column;flex:1}
+.signature-foot{margin-top:auto}
+.with-tax,.menu-item-price .with-tax,.product-price .with-tax,.sharing-price .with-tax{display:block;margin:4px 0 0;font-family:var(--sans);font-size:.74rem;font-weight:500;line-height:1.4;letter-spacing:0;white-space:nowrap;color:inherit}
+.menu-item-price .with-tax,.product-price .with-tax{color:#57534e}
+.wagyu-amount .with-tax{color:#f2d7b4}
+.wagyu-hero a:focus-visible,.feedback a:focus-visible{outline:3px solid white;outline-offset:4px}
+html[lang=ko]{--serif:"Noto Serif CJK KR","AppleMyungjo",serif;--sans:"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+html[lang=th]{--serif:"Thonburi","Noto Sans Thai",sans-serif;--sans:"Thonburi","Noto Sans Thai",sans-serif;overflow-wrap:break-word}
+html[lang=th] :is(h1,h2,h3,p,span,a,button,summary,dt,dd):not(.brand-name,.brand-name span,.brand-seal,.eyebrow,.wagyu-overline){letter-spacing:normal}
+html[lang=th] :is(h2,h3,p,button,dd,dt,summary){line-height:1.55}
+html[lang=th] .brand-name,html[lang=th] .brand-seal{font-family:"Yu Mincho","Noto Serif CJK JP",serif;line-height:1.12}
+html:is([lang=ko],[lang=th]) .signature-title{gap:7px}
+html:is([lang=ko],[lang=th]) :is(.section-head,.story-heading,.drink-copy,.visit-inner,.faq) h2{font-size:clamp(26px,3vw,42px);white-space:normal;overflow-wrap:anywhere}
+html[lang=ko] .wagyu-hero h1{font-size:clamp(34px,4.1vw,71px)}
+html[lang=th] .access-info dl>div{grid-template-columns:30% 1fr}
+html[lang=th] .menu-item-title{line-height:1.52}
+html .header-actions .language-control{min-height:44px;gap:6px;white-space:nowrap}
+.header-actions .language-control svg:first-child{height:18px;width:18px}
+@media(max-width:1200px){
+  .header-list>span:not(.list-count){display:none!important}
+  .site-header .main-nav{gap:16px}
+}
+@media(min-width:961px) and (max-width:1100px){
+  .site-header{padding-inline:18px;gap:12px}
+  .site-header .main-nav>a{font-size:13px}
+  .site-header .main-nav,.header-actions{gap:12px}
+  .header-visit{white-space:nowrap}
+}
+@media(max-width:960px){
+  .wagyu-inner{width:90%;padding-block:52px}
+  .wagyu-media{left:40%}
+  .wagyu-feature{width:45vw}
+  .wagyu-actions .btn{padding:10px 20px;min-width:124px}
+  .sharing-photo img{min-height:0}
+  .sharing .sharing-price-row{flex-wrap:wrap}
+}
+@media(max-width:760px){
+  .wagyu-hero{display:flex;flex-direction:column}
+  .wagyu-media{position:relative;inset:auto;height:clamp(172px,53vw,340px)}
+  .wagyu-media:after{background:linear-gradient(0deg,var(--coal) 1%,#18151180 18%,transparent 45%)}
+  .wagyu-media>span{bottom:30px;right:5%;font-size:10px}
+  .wagyu-inner{width:88%;padding:0 0 32px;margin:-15px auto 0}
+  .wagyu-overline{font-size:10px;letter-spacing:.19em;gap:10px}
+  .wagyu-hero h1,html[lang=ko] .wagyu-hero h1,html[lang=th] .wagyu-hero h1{font-size:clamp(33px,8.3vw,43px);line-height:1.25;margin:12px 0 11px}
+  .wagyu-hero:lang(en) h1{font-size:clamp(40px,10.6vw,54px);line-height:1.02;margin:12px 0}
+  .wagyu-place{max-width:none;font-size:14px}
+  .wagyu-feature{width:100%;margin:18px 0;padding:14px 0;gap:9px}
+  .wagyu-actions .btn{min-width:0;flex:1;padding:9px 7px;min-height:47px;font-size:14px}
+  .wagyu-amount>span{font-size:21px}
+  .wagyu-feature strong+span{font-size:12px}
+  .wagyu-amount .with-tax{font-size:11px}
+  .announcement{letter-spacing:0;line-height:1.6;font-size:clamp(10px,2.88vw,12px);padding-inline:6px}
+}
+@media(max-width:640px){
+  .mobile-bottom{grid-template-columns:1fr 1.3fr 1fr 1fr}
+  .mobile-bottom>a,.mobile-bottom>button{font-size:clamp(10px,2.9vw,12px);padding-inline:1px}
+  .mobile-bottom .list-count{display:flex;align-items:center;justify-content:center}
+  .header-actions{gap:15px}
+  .site-header{padding-inline:5%}
+  .site-header .language-control{font-size:13px}
+  .site-header .language-control>svg:first-child{display:block}
+  html[lang=th] .access-info dl>div{grid-template-columns:28% 1fr;gap:8px}
+  .menu-item .menu-item-price .with-tax{font-size:11px}
+  .menu-item-title{overflow-wrap:anywhere}
+  .menu-item-body{min-width:0}
+  .sharing-photo{height:60vw}
+  .sharing .sharing-copy{padding-inline:6%}
+}
+@media print{.wagyu-hero,.feedback,.route-pair{display:none}}
+
+
+.price-directory{margin-top:26px;border-block:1px solid var(--line);font-size:.9rem}
+.price-directory summary{padding:14px 4px;cursor:pointer;color:var(--red-dark);font-weight:700}
+.price-directory details{border-top:1px solid var(--line);padding-left:10px}
+.price-directory details summary{color:var(--ink)}
+.price-directory ul{list-style:none;padding:0 0 20px;line-height:1.65;columns:2 24rem;column-gap:36px}
+.price-directory li{break-inside:avoid;padding:7px 0;border-bottom:1px dashed var(--line)}
