@@ -31,17 +31,17 @@ LANGS = {
     },
     "zh-Hans": {
         "file": "zh-hans.html", "path": "zh-hans.html", "locale": "zh_CN", "label": "简体中文",
-        "title": "苗场滑雪场附近的黑毛和牛烤肉｜焼肉うるとら Yakiniku Ultra",
-        "description": "滑雪后到苗场滑雪场附近的 J-TRIP 主楼 2 层享用晚餐，尝尝黑毛和牛四拼。仅在滑雪季营业，期间每天营业，16:30–23:30（最后点餐 23:00）。查看含税菜单和停车信息，订位请致电 +81 50-1786-1515。",
-        "og_title": "苗场黑毛和牛烤肉｜焼肉うるとら Yakiniku Ultra",
+        "title": "苗场滑雪场附近的日式烤肉・黑毛和牛｜焼肉うるとら 中文菜单",
+        "description": "日本新潟县汤泽町苗场滑雪场附近的日式烤肉店。品尝黑毛和牛四拼，查看简体中文菜单、含税价格及日文导航地址。J-TRIP 主楼2层，滑雪季每天16:30–23:30（最后点餐23:00）。电话订位 +81 50-1786-1515。",
+        "og_title": "新潟汤泽・苗场日式烤肉与黑毛和牛｜焼肉うるとら",
         "image_alt": "烤制牛五花的示意图片",
         "footer_label": "选择语言"
     },
     "zh-Hant": {
         "file": "zh-hant.html", "path": "zh-hant.html", "locale": "zh_TW", "label": "繁體中文",
-        "title": "苗場滑雪場附近的黑毛和牛燒肉｜焼肉うるとら Yakiniku Ultra",
-        "description": "滑雪後到苗場滑雪場附近的 J-TRIP 主樓 2 樓享用晚餐，品嚐黑毛和牛四種拼盤。僅於滑雪季營業，期間天天營業，16:30–23:30（最後點餐 23:00）。查看含稅菜單與停車資訊，訂位請致電 +81 50-1786-1515。",
-        "og_title": "苗場黑毛和牛燒肉｜焼肉うるとら Yakiniku Ultra",
+        "title": "苗場滑雪場附近的日式燒肉・黑毛和牛｜焼肉うるとら 中文菜單",
+        "description": "日本新潟縣湯澤町苗場滑雪場附近的日式燒肉店。品嚐黑毛和牛四種拼盤，查看繁體中文菜單、含稅價格及日文導航地址。J-TRIP 主樓2樓，滑雪季天天16:30–23:30（最後點餐23:00）。電話訂位 +81 50-1786-1515。",
+        "og_title": "新潟湯澤・苗場日式燒肉與黑毛和牛｜焼肉うるとら",
         "image_alt": "烤製牛五花的示意圖片",
         "footer_label": "選擇語言"
     },
@@ -94,7 +94,8 @@ def seo_head(config, lang, public):
              "address": {"@type":"PostalAddress", **{key:details[key] for key in ["postalCode","addressRegion","addressLocality","streetAddress","addressCountry"]}},
              "servesCuisine":["Japanese barbecue (yakiniku)", "焼肉"],
              "hasMap": details["mapUrl"], "menu":url+"#menu", "hasMenu":url+"#menu",
-             "sameAs":["https://www.instagram.com/yakiniku.urutora/"],
+             "sameAs":["https://www.instagram.com/yakiniku.urutora/","https://maps.google.com/maps?cid=3652170324023538954"],
+             "currenciesAccepted":"JPY",
              "image":[base+"assets/grand/04-platter-b.webp", base+"assets/grand/12-wagyu-kalbi.webp", base+"assets/grand/11-wagyu-tokujo-kalbi.webp", base+"assets/grand/13-wagyu-jo-akami.webp", base+"assets/grand/14-wagyu-nakaochi-wasabi.webp"],
              "telephone":details["telephone"], "acceptsReservations":details["acceptsReservations"],
              "description":current["description"], "paymentAccepted":details["paymentAccepted"]},
