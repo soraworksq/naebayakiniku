@@ -689,20 +689,68 @@
     }
     renderMenu();
   });
+  // The Instagram bio links to the Japanese home page. Make each menu a single tap
+  // away without changing the visitor's language, deep links or regular site visits.
+  const languagePaths = { ja: './', en: 'en.html', 'zh-Hans': 'zh-hans.html', 'zh-Hant': 'zh-hant.html', ko: 'ko.html', th: 'th.html' };
+  function languageUrl(next, hash) {
+    const here = new URL(window.location.href);
+    const destination = new URL(languagePaths[next], here);
+    destination.hash = hash;
+    for (const key of ['utm_source','utm_medium','utm_campaign','utm_content']) {
+      if (here.searchParams.has(key)) destination.searchParams.set(key, here.searchParams.get(key));
+    }
+    return destination;
+  }
+
+  function offerInstagramMenus() {
+    const here = new URL(window.location.href);
+    if (here.hash || !$('main') || !$('menu')) return;
+    const source = here.searchParams.get('utm_source') || '';
+    let fromInstagram = /^(instagram|ig)$/i.test(source) || /\bInstagram\b/i.test(navigator.userAgent);
+    if (!fromInstagram && document.referrer) {
+      try { fromInstagram = /(^|\.)instagram\.com$/i.test(new URL(document.referrer).hostname); } catch (_) {}
+    }
+    if (!fromInstagram) return;
+    const nav = document.createElement('nav');
+    nav.className = 'ig-menus';
+    nav.setAttribute('aria-label', t('言語別メニュー', 'Menus by language', '选择菜单语言', '選擇菜單語言', '언어별 메뉴', 'เลือกภาษาเมนู'));
+    const style = document.createElement('style');
+    style.textContent = `
+      .ig-menus{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;
+        background:#e5ded4;border-block:1px solid #e5ded4;max-width:1100px;margin:auto}
+      .ig-menus a{display:grid;place-items:center;color:#871f19;background:#fffaf2;
+        font:600 14px/1.45 var(--sans);letter-spacing:0;padding:6px 2px;min-height:44px;text-align:center}
+      .ig-menus a:hover,.ig-menus a:focus-visible{background:#8e201d;color:white;outline-offset:-3px}
+      @media(max-width:760px){.ig-menus{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      @media(max-width:360px){.ig-menus a{font-size:12px}}
+    `;
+    document.head.appendChild(style);
+    const labels = { en:'English menu', ko:'한국어 메뉴', th:'เมนูภาษาไทย', 'zh-Hans':'简体中文菜单', 'zh-Hant':'繁體中文菜單', ja:'日本語メニュー' };
+    for (const [code, label] of Object.entries(labels)) {
+      const link = document.createElement('a');
+      link.lang = link.hreflang = code;
+      link.textContent = label;
+      if (code === lang) link.href = '#menu';
+      else {
+        const target = languageUrl(code, '#menu');
+        if (!source) {
+          target.searchParams.set('utm_source','instagram');
+          if (!target.searchParams.has('utm_medium')) target.searchParams.set('utm_medium','social');
+        }
+        link.href = target.href;
+      }
+      nav.appendChild(link);
+    }
+    $('main').prepend(nav);
+  }
+  offerInstagramMenus();
   $('lang-toggle')?.addEventListener('change', event => {
     if (!languages.includes(event.target.value)) return;
-    const paths = { ja: './', en: 'en.html', 'zh-Hans': 'zh-hans.html', 'zh-Hant': 'zh-hant.html', ko: 'ko.html', th: 'th.html' };
     const next = event.target.value;
     if (next === lang) return;
     // Store the selection, but a direct localized URL must always control rendering.
     try { localStorage.setItem(languageKey, next); } catch (_) {}
-    const destination = new URL(paths[next], window.location.href);
-    destination.hash = window.location.hash;
-    const here = new URL(window.location.href);
-    for (const key of ['utm_source','utm_medium','utm_campaign','utm_content']) {
-      if (here.searchParams.has(key)) destination.searchParams.set(key, here.searchParams.get(key));
-    }
-    window.location.assign(destination.href);
+    window.location.assign(languageUrl(next, window.location.hash).href);
   });
   $('mobile-menu-toggle')?.addEventListener('click', () => {
     const open = $('mobile-menu-toggle').getAttribute('aria-expanded') !== 'true';
