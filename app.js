@@ -277,14 +277,14 @@
     "Platter A": ["拼盘A", "拼盤A", "모둠 A", "ชุดรวม A"],
     "Three cuts of beef, pork & chicken": ["牛、猪、鸡三种烤肉", "牛、豬、雞三種燒肉", "소고기·돼지고기·닭고기 3종", "เนื้อย่าง 3 อย่าง ทั้งเนื้อวัว หมู และไก่"],
     "Beef kalbi, Japanese pork belly & chicken neck": ["牛五花、日本产猪五花、鸡颈肉", "牛五花、日本產豬五花、雞頸肉", "소갈비·일본산 삼겹살·닭목살", "เนื้อคารุบิ หมูสามชั้นญี่ปุ่น และเนื้อคอไก่"],
-    "56 dishes and 45 drinks. 101 choices in all.": ["56款菜品，45款饮品，共101款。", "56款餐點，45款飲品，共101款。", "음식 56종과 음료·주류 45종, 총 101종입니다.", "อาหาร 56 รายการ เครื่องดื่ม 45 รายการ รวม 101 รายการ"],
+    "54 dishes and 45 drinks. 99 choices in all.": ["54款菜品，45款饮品，共99款。","54款餐點，45款飲品，共99款。","음식 54종과 음료·주류 45종, 총 99종입니다.","อาหาร 54 รายการ เครื่องดื่ม 45 รายการ รวม 99 รายการ"],
     "1 · Two signature dishes": ["1 · 两大招牌菜", "1 · 兩大招牌菜", "1 · 대표 메뉴 2종", "1 · สองเมนูขึ้นชื่อ"],
-    "2 · Sharing platters": ["2 · 拼盘", "2 · 拼盤", "2 · 모둠 메뉴", "2 · ชุดเนื้อรวม"],
-    "3 · Kalbi, rosu and harami": ["3 · 牛五花、牛里脊和横膈膜", "3 · 牛五花、牛里肌和橫膈膜", "3 · 갈비·로스·안창살", "3 · คารุบิ โรสุ และฮารามิ"],
-    "4 · Wagyu beef": ["4 · 和牛", "4 · 和牛", "4 · 와규", "4 · เนื้อวากิว"],
+    "4 · Sharing platters": ["4 · 拼盘","4 · 拼盤","4 · 모둠 메뉴","4 · ชุดเนื้อรวม"],
+    "2 · Kalbi, rosu and harami": ["2 · 牛五花、牛里脊和横膈膜","2 · 牛五花、牛里肌和橫膈膜","2 · 갈비·로스·안창살","2 · คารุบิ โรสุ และฮารามิ"],
+    "3 · Wagyu beef": ["3 · 和牛","3 · 和牛","3 · 와규","3 · เนื้อวากิว"],
     "5 · Tongue and sausages": ["5 · 舌肉和香肠", "5 · 舌肉與香腸", "5 · 우설·돼지 혀·소시지", "5 · ลิ้นและไส้กรอก"],
-    "6 · Chicken neck and pork": ["6 · 鸡颈肉和烤猪肉", "6 · 雞頸肉與烤豬肉", "6 · 닭목살·돼지고기", "6 · เนื้อคอไก่และหมูย่าง"],
-    "7 · Grilled offal": ["7 · 烤内脏", "7 · 烤內臟", "7 · 곱창·내장 구이", "7 · เครื่องในย่าง"],
+    "7 · Chicken neck and pork": ["7 · 鸡颈肉和烤猪肉","7 · 雞頸肉與烤豬肉","7 · 닭목살·돼지고기","7 · เนื้อคอไก่และหมูย่าง"],
+    "6 · Grilled offal": ["6 · 烤内脏","6 · 烤內臟","6 · 곱창·내장 구이","6 · เครื่องในย่าง"],
     "8 · Kimchi, salads and sides": ["8 · 泡菜、沙拉和小菜", "8 · 泡菜、沙拉與小菜", "8 · 김치·샐러드·곁들임 요리", "8 · กิมจิ สลัด และเครื่องเคียง"],
     "9 · Rice dishes and soups": ["9 · 米饭和汤", "9 · 飯類與湯品", "9 · 밥·국물 요리", "9 · ข้าวและซุป"],
     "10 · Noodles and desserts": ["10 · 面食和甜品", "10 · 麵食與甜點", "10 · 면·디저트", "10 · เมนูเส้นและของหวาน"],
@@ -342,7 +342,7 @@
     "Illustration of beef kalbi sizzling on a grill": [null, null, "불판 위에서 노릇하게 구워지는 소갈비 연출 이미지", "ภาพประกอบเนื้อคารุบิย่างบนเตา"],
     "Illustration of chilled draft beer": [null, null, "시원한 생맥주 연출 이미지", "ภาพประกอบเบียร์สดเย็น ๆ"],
     "JavaScript is disabled. All dish names and prices are listed below. Enable JavaScript to use menu search and My picks.": [null, null, "JavaScript가 꺼져 있습니다. 아래에서 전체 메뉴와 가격을 확인할 수 있습니다. 메뉴 검색과 찜 목록을 이용하려면 JavaScript를 켜 주세요.", "JavaScript ปิดอยู่ ดูชื่อเมนูและราคาทั้งหมดได้ด้านล่าง เปิด JavaScript เพื่อค้นหาเมนูและใช้รายการของฉัน"],
-    "Wagyu kalbi, wasabi rib meat, deluxe kalbi & premium lean wagyu": [null, null, "와규 갈비·와사비 와규 갈빗살·와규 특상 갈비·와규 상급 살코기", "คารุบิวากิว เนื้อร่องซี่โครงวากิวกับวาซาบิ คารุบิวากิวเกรดพิเศษ และเนื้อแดงวากิวพรีเมียม"],
+    "Wagyu brisket, wasabi rib meat, premium short rib & premium lean wagyu": ["和牛胸肉、山葵牛肋条、特选和牛五花、上等和牛瘦肉","和牛胸肉、山葵牛肋條、特選和牛五花、上等和牛赤身","와규 갈비·와사비 와규 갈빗살·와규 특상 갈비·와규 상급 살코기","คารุบิวากิว เนื้อร่องซี่โครงวากิวกับวาซาบิ คารุบิวากิวเกรดพิเศษ และเนื้อแดงวากิวพรีเมียม"],
     "Daily in ski season · 4:30–11:30 pm · Last orders 11 pm": ["滑雪季每天营业　16:30–23:30（最后点餐 23:00）", "滑雪季天天營業　16:30–23:30（最後點餐 23:00）", "스키 시즌 매일 16:30–23:30 · 주문 마감 23:00", "เปิดทุกวันช่วงฤดูสกี 16:30–23:30 น. รับออเดอร์สุดท้าย 23:00 น."],
     "Wagyu": ["黑毛和牛", "黑毛和牛", "와규", "วากิว"],
     "Wagyu platter": ["四拼", "四種拼盤", "와규 모둠", "ชุดวากิว"],
@@ -356,19 +356,19 @@
     "Directions": ["查看路线", "查看路線", "길찾기", "เส้นทาง"],
     "Wagyu by the plate": ["单点和牛", "和牛單點", "한 접시씩 즐기는 와규", "วากิวแบบแยกจาน"],
     "Pick a favorite cut or share all four on Platter B.": ["喜欢油花还是瘦肉？选一份，或来一盘四拼。", "喜歡油花還是瘦肉？可單點，也可選四種拼盤。", "취향에 따라 한 접시씩 골라 보세요. 네 가지를 모두 맛보려면 모둠 B를 추천합니다.", "เลือกเนื้อที่ชอบทีละจาน หรือสั่งชุดรวม B เพื่อลองครบทั้ง 4 แบบ"],
-    "Wagyu kalbi on a plate, illustrative image": ["和牛五花示意图", "和牛五花示意圖", "와규 갈비 연출 이미지", "คารุบิวากิว (ภาพประกอบ)"],
-    "Wagyu kalbi": ["和牛五花", "和牛五花", "와규 갈비", "คารุบิวากิว"],
+    "Wagyu Brisket on a plate, illustrative image": ["和牛胸肉示意图","和牛胸肉示意圖","와규 갈비 연출 이미지","คารุบิวากิว (ภาพประกอบ)"],
+    "Wagyu Brisket": ["和牛胸肉","和牛胸肉","와규 갈비","คารุบิวากิว"],
     "Pair the rich, marbled beef with a bowl of hot rice.": ["烤到表面焦香，配一碗热米饭。", "烤至表面焦香，配一碗熱飯。", "노릇하게 구운 와규 갈비에 따뜻한 밥을 곁들여 보세요.", "ย่างคารุบิวากิวให้หอม กินคู่กับข้าวสวยร้อน ๆ"],
-    "Deluxe Wagyu kalbi over the grill, illustrative image": ["特上和牛五花示意图", "特上和牛五花示意圖", "와규 특상 갈비 연출 이미지", "คารุบิวากิวเกรดพิเศษ (ภาพประกอบ)"],
-    "Deluxe wagyu kalbi": ["特上和牛五花", "特上和牛五花", "와규 특상 갈비", "คารุบิวากิวเกรดพิเศษ"],
+    "A5 Premium Wagyu Short Rib over the grill, illustrative image": ["A5 特选和牛五花示意图","A5 特選和牛五花示意圖","A5 와규 특상 갈비 연출 이미지","คารุบิวากิวเกรดพิเศษ A5 (ภาพประกอบ)"],
+    "A5 Premium Wagyu Short Rib": ["A5 特选和牛五花","A5 特選和牛五花","A5 와규 특상 갈비","คารุบิวากิวเกรดพิเศษ A5"],
     "Fine marbling gives this cut a rich, buttery finish.": ["细腻的雪花纹，入口能尝到油脂的甘甜。", "細緻的油花，入口能嚐到脂香與甘甜。", "섬세한 마블링과 고소한 풍미를 즐겨 보세요.", "ไขมันแทรกละเอียด ให้รสหวานมันและกลิ่นหอม"],
     "Premium lean wagyu on a plate, illustrative image": ["上等和牛瘦肉示意图", "上等和牛赤身示意圖", "와규 상급 살코기 연출 이미지", "เนื้อแดงวากิวพรีเมียม (ภาพประกอบ)"],
     "Premium lean wagyu": ["上等和牛瘦肉", "上等和牛赤身", "와규 상급 살코기", "เนื้อแดงวากิวพรีเมียม"],
     "A leaner choice with a deep beef flavor.": ["油脂较少，牛肉风味浓郁。", "油脂較少，牛肉風味濃郁。", "기름기가 적고 소고기의 진한 맛이 살아 있어요.", "ไขมันน้อยกว่า เหมาะกับคนที่ชอบรสเนื้อเข้มข้น"],
     "Four cuts to share": ["一盘尝遍四种和牛", "一盤品嚐四種和牛", "와규 4종 맛보기", "ชิมวากิว 4 แบบ"],
-    "From marbled kalbi to rib fingers with wasabi, grill each piece at your table and compare the flavors.": ["从经典和牛五花到山葵牛肋条，在桌上逐片烤制，品尝不同部位的口感。", "從經典和牛五花到山葵牛肋條，在桌邊一片片烤，品嚐不同部位的口感。", "기본 와규 갈비부터 와사비 와규 갈빗살까지, 테이블에서 한 점씩 구우며 부위마다 다른 맛을 비교해 보세요.", "ตั้งแต่คารุบิไปจนถึงเนื้อร่องซี่โครงกับวาซาบิ ลองย่างทีละชิ้นที่โต๊ะแล้วเทียบรสชาติและสัมผัสของแต่ละส่วน"],
+    "From marbled wagyu brisket to rib fingers with wasabi, grill each piece at your table and compare the flavors.": ["从经典和牛胸肉到山葵牛肋条，在桌上逐片烤制，品尝不同部位的口感。","從經典和牛胸肉到山葵牛肋條，在桌邊一片片烤，品嚐不同部位的口感。","기본 와규 갈비부터 와사비 와규 갈빗살까지, 테이블에서 한 점씩 구우며 부위마다 다른 맛을 비교해 보세요.","ตั้งแต่คารุบิไปจนถึงเนื้อร่องซี่โครงกับวาซาบิ ลองย่างทีละชิ้นที่โต๊ะแล้วเทียบรสชาติและสัมผัสของแต่ละส่วน"],
     "Platter B · Price per plate": ["拼盘 B · 每盘价格", "拼盤 B · 每盤價格", "모둠 B · 한 접시 가격", "ชุดรวม B · ราคาต่อจาน"],
-    "Wagyu kalbi · Wasabi rib fingers · Deluxe kalbi · Premium lean Wagyu": ["和牛五花、山葵牛肋条、特上和牛五花、上等和牛瘦肉", "和牛五花、山葵牛肋條、特上和牛五花、上等和牛赤身", "와규 갈비 · 와사비 와규 갈빗살 · 와규 특상 갈비 · 와규 상급 살코기", "คารุบิวากิว · เนื้อร่องซี่โครงวากิวกับวาซาบิ · คารุบิวากิวเกรดพิเศษ · เนื้อแดงวากิวพรีเมียม"],
+    "Wagyu brisket · Wasabi rib fingers · Premium short rib · Premium lean Wagyu": ["和牛胸肉、山葵牛肋条、特选和牛五花、上等和牛瘦肉","和牛胸肉、山葵牛肋條、特選和牛五花、上等和牛赤身","와규 갈비 · 와사비 와규 갈빗살 · 와규 특상 갈비 · 와규 상급 살코기","คารุบิวากิว · เนื้อร่องซี่โครงวากิวกับวาซาบิ · คารุบิวากิวเกรดพิเศษ · เนื้อแดงวากิวพรีเมียม"],
     "Can I have a late dinner in Naeba?": ["在苗场晚上还可以吃烤肉吗？", "在苗場晚上還可以吃燒肉嗎？", "나에바에서 늦게 저녁을 먹을 수 있나요?", "มื้อค่ำที่นาเอบะสั่งได้ถึงกี่โมง"],
     "We serve dinner daily during ski season from 4:30 pm to 11:30 pm. Last orders are at 11 pm. Call us to check availability.": ["滑雪季每天 16:30 至 23:30 营业，最后点餐时间为 23:00。请致电确认空位。", "滑雪季每天 16:30 至 23:30 營業，最後點餐時間為 23:00。請來電確認座位。", "스키 시즌에는 매일 16:30부터 23:30까지 영업하며 주문 마감은 23:00입니다. 빈자리는 전화로 확인해 주세요.", "เปิดทุกวันช่วงฤดูสกี 16:30–23:30 น. รับออเดอร์สุดท้าย 23:00 น. กรุณาโทรสอบถามที่นั่งว่าง"],
     "Can I dine solo?": ["一个人也可以来吃烤肉吗？", "一個人也可以來吃燒肉嗎？", "혼자서도 식사할 수 있나요?", "มาคนเดียวได้ไหม"],
@@ -394,7 +394,8 @@
       people = clamp(saved.people || 2, 1, 12);
       if (saved.items && typeof saved.items === 'object') {
         for (const [id, count] of Object.entries(saved.items)) {
-          if (byId.has(id) && Number.isFinite(Number(count)) && Number(count) > 0) meal[id] = clamp(count, 1, 99);
+          const currentId = ['F019','F020'].includes(id) ? 'F018' : id;
+          if (byId.has(currentId) && Number.isFinite(Number(count)) && Number(count) > 0) meal[currentId] = clamp((meal[currentId] || 0) + Number(count), 1, 99);
         }
       }
     }
@@ -409,7 +410,7 @@
   const nameField = { ja:'name', en:'en', 'zh-Hans':'zhHans', 'zh-Hant':'zhHant', ko:'ko', th:'th' }[lang];
   const nameOf = item => item[nameField] || item.name;
   const portionOf = item => item.id === 'F022'
-    ? t(item.detail, 'Wagyu kalbi, wasabi rib meat, deluxe kalbi & premium lean wagyu', '和牛五花、山葵牛肋条、特上和牛五花、上等和牛瘦肉', '和牛五花、山葵牛肋條、特上和牛五花、上等和牛赤身')
+    ? t(item.detail, 'Wagyu brisket, wasabi rib meat, premium short rib & premium lean wagyu', '和牛胸肉、山葵牛肋条、特选和牛五花、上等和牛瘦肉', '和牛胸肉、山葵牛肋條、特選和牛五花、上等和牛赤身')
     : t(item.detail, detailEnglish[item.detail] || item.detail);
   const tagOf = item => t(item.tag, tagEnglish[item.tag] || item.tag);
   const categoryOf = key => {
@@ -877,3 +878,4 @@
     document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
   }
 })();
+

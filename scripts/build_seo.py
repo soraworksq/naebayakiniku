@@ -92,6 +92,7 @@ def seo_head(config, lang, public):
             {"@type": "Restaurant", "@id": base+"#restaurant", "name":details["name"],
              "alternateName": details["alternateName"], "url":base,
              "address": {"@type":"PostalAddress", **{key:details[key] for key in ["postalCode","addressRegion","addressLocality","streetAddress","addressCountry"]}},
+             "geo":{"@type":"GeoCoordinates","latitude":36.7896068,"longitude":138.7893387},
              "servesCuisine":["Japanese barbecue (yakiniku)", "焼肉"],
              "hasMap": details["mapUrl"], "menu":url+"#menu", "hasMenu":url+"#menu",
              "sameAs":["https://www.instagram.com/yakiniku.urutora/","https://maps.google.com/maps?cid=3652170324023538954"],
@@ -202,3 +203,4 @@ def main():
 
 if __name__=="__main__":
     main()
+
