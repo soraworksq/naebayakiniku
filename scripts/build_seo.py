@@ -16,7 +16,7 @@ LANGS = {
     "ja": {
         "file": "index.html", "path": "", "locale": "ja_JP", "label": "日本語",
         "title": "苗場の焼肉うるとら｜苗場スキー場近くで黒毛和牛の夕食",
-        "description": "苗場スキー場近くの焼肉うるとらで、黒毛和牛四種盛りを食べ比べ。湯沢町三国のJ-TRIP本館2階。スキーシーズン限定・期間中無休、16:30〜23:30（L.O. 23:00）。税込メニューと駐車場のご案内。電話予約は050-1786-1515。",
+        "description": "苗場スキー場近くの焼肉うるとらで、黒毛和牛四種盛りを食べ比べ。湯沢町三国のJ-TRIP本館2階。スキーシーズン限定・期間中無休、16:30〜21:30（L.O. 21:00）。税込メニューと駐車場のご案内。電話予約は050-1786-1515。",
         "og_title": "苗場で黒毛和牛の焼肉｜焼肉うるとら",
         "image_alt": "焼き上がる牛カルビのイメージ",
         "footer_label": "言語を選択"
@@ -24,7 +24,7 @@ LANGS = {
     "en": {
         "file": "en.html", "path": "en.html", "locale": "en_US", "label": "English",
         "title": "Wagyu BBQ near Naeba Ski Resort | Yakiniku Ultra",
-        "description": "Share four cuts of Japanese Black Wagyu for dinner near Naeba Ski Resort. Open daily during ski season only, 4:30–11:30 pm. Last orders at 11 pm. View the menu or call to book.",
+        "description": "Share four cuts of Japanese Black Wagyu for dinner near Naeba Ski Resort. Open daily during ski season only, 4:30–9:30 pm. Last orders at 9 pm. View the menu or call to book.",
         "og_title": "Japanese Black Wagyu BBQ in Naeba | Yakiniku Ultra",
         "image_alt": "An illustrative image of beef kalbi grilling",
         "footer_label": "Choose language"
@@ -32,7 +32,7 @@ LANGS = {
     "zh-Hans": {
         "file": "zh-hans.html", "path": "zh-hans.html", "locale": "zh_CN", "label": "简体中文",
         "title": "苗场滑雪场附近的日式烤肉・黑毛和牛｜焼肉うるとら 中文菜单",
-        "description": "日本新潟县汤泽町苗场滑雪场附近的日式烤肉店。品尝黑毛和牛四拼，查看简体中文菜单、含税价格及日文导航地址。J-TRIP 主楼2层，滑雪季每天16:30–23:30（最后点餐23:00）。电话订位 +81 50-1786-1515。",
+        "description": "日本新潟县汤泽町苗场滑雪场附近的日式烤肉店。品尝黑毛和牛四拼，查看简体中文菜单、含税价格及日文导航地址。J-TRIP 主楼2层，滑雪季每天16:30–21:30（最后点餐21:00）。电话订位 +81 50-1786-1515。",
         "og_title": "新潟汤泽・苗场日式烤肉与黑毛和牛｜焼肉うるとら",
         "image_alt": "烤制牛五花的示意图片",
         "footer_label": "选择语言"
@@ -40,7 +40,7 @@ LANGS = {
     "zh-Hant": {
         "file": "zh-hant.html", "path": "zh-hant.html", "locale": "zh_TW", "label": "繁體中文",
         "title": "苗場滑雪場附近的日式燒肉・黑毛和牛｜焼肉うるとら 中文菜單",
-        "description": "日本新潟縣湯澤町苗場滑雪場附近的日式燒肉店。品嚐黑毛和牛四種拼盤，查看繁體中文菜單、含稅價格及日文導航地址。J-TRIP 主樓2樓，滑雪季天天16:30–23:30（最後點餐23:00）。電話訂位 +81 50-1786-1515。",
+        "description": "日本新潟縣湯澤町苗場滑雪場附近的日式燒肉店。品嚐黑毛和牛四種拼盤，查看繁體中文菜單、含稅價格及日文導航地址。J-TRIP 主樓2樓，滑雪季天天16:30–21:30（最後點餐21:00）。電話訂位 +81 50-1786-1515。",
         "og_title": "新潟湯澤・苗場日式燒肉與黑毛和牛｜焼肉うるとら",
         "image_alt": "烤製牛五花的示意圖片",
         "footer_label": "選擇語言"
@@ -48,7 +48,7 @@ LANGS = {
     "ko": {
         "file": "ko.html", "path": "ko.html", "locale": "ko_KR", "label": "한국어",
         "title": "나에바 스키장 근처 와규 야키니쿠 | 야키니쿠 우루토라",
-        "description": "나에바 스키장 근처 J-TRIP 본관 2층에서 저녁으로 구로게 와규 4종 모둠을 즐겨 보세요. 스키 시즌에만 매일 영업합니다. 16:30~23:30, 주문 마감 23:00. 메뉴와 주차 안내를 확인하고 전화로 예약하세요.",
+        "description": "나에바 스키장 근처 J-TRIP 본관 2층에서 저녁으로 구로게 와규 4종 모둠을 즐겨 보세요. 스키 시즌에만 매일 영업합니다. 16:30~21:30, 주문 마감 21:00. 메뉴와 주차 안내를 확인하고 전화로 예약하세요.",
         "og_title": "나에바에서 즐기는 구로게 와규 | 야키니쿠 우루토라",
         "image_alt": "불판에 굽는 소갈비 연출 이미지",
         "footer_label": "언어 선택"
@@ -56,7 +56,7 @@ LANGS = {
     "th": {
         "file": "th.html", "path": "th.html", "locale": "th_TH", "label": "ไทย",
         "title": "ปิ้งย่างวากิวใกล้นาเอบะสกีรีสอร์ต | Yakiniku Ultra",
-        "description": "มื้อเย็นใกล้นาเอบะสกีรีสอร์ต ลองชุดเนื้อคุโรเกะวากิว 4 แบบที่อาคารหลัก J-TRIP ชั้น 2 เปิดทุกวันเฉพาะช่วงฤดูสกี 16:30–23:30 น. รับออเดอร์สุดท้าย 23:00 น. ดูเมนูและโทรจองโต๊ะ",
+        "description": "มื้อเย็นใกล้นาเอบะสกีรีสอร์ต ลองชุดเนื้อคุโรเกะวากิว 4 แบบที่อาคารหลัก J-TRIP ชั้น 2 เปิดทุกวันเฉพาะช่วงฤดูสกี 16:30–21:30 น. รับออเดอร์สุดท้าย 21:00 น. ดูเมนูและโทรจองโต๊ะ",
         "og_title": "มื้อเย็นกับปิ้งย่างวากิวที่นาเอบะ | Yakiniku Ultra",
         "image_alt": "ภาพประกอบเนื้อคารุบิบนเตาย่าง",
         "footer_label": "เลือกภาษา"
